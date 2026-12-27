@@ -6,7 +6,7 @@ const production=location.protocol==='https:'&&location.hostname==='islam-n222.g
 const validGa=v=>typeof v==='string'&&/^G-[A-Z0-9]{5,20}$/.test(v);
 const validForm=v=>typeof v==='string'&&/^[a-z0-9]{6,32}$/.test(v);
 const noAds={ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'};
-const eligible=/^\/llc-nurmatov\/(?:index\.html|(?:about|projects|better-you|downloads|news)\/(?:[a-z0-9-]+\/)*(?:index\.html)?)?$/.test(location.pathname);
+const eligible=!location.search&&!location.hash&&/^\/llc-nurmatov\/(?:index\.html|(?:about|projects|better-you|downloads|news)\/(?:[a-z0-9-]+\/)*(?:index\.html)?)?$/.test(location.pathname);
 let settings={},loadedId='',choice='',formBusy=false,feedbackKey='';
 try{choice=localStorage.getItem(key)||''}catch{}
 function consent(v){
@@ -28,11 +28,12 @@ function startAnalytics(){
  window.gtag=function(){window.dataLayer.push(arguments)};
  window.gtag('consent','default',{...noAds});
  window.gtag('consent','update',{...noAds,analytics_storage:'granted'});
+ // Use just the config-generated pageview, not a second manual event.
+ // Set sanitized defaults before initialization, including for lifecycle events.
+ const page={page_location:location.origin+location.pathname,page_referrer:'',page_title:document.body.dataset.page||'page'};
+ window.gtag('set',page);
  window.gtag('js',new Date());
- window.gtag('config',id,{send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,ads_data_redaction:true});
- // Do not transmit query strings, fragments, referrers, form fields or tool inputs.
- const url=location.origin+location.pathname;
- window.gtag('event','page_view',{page_location:url,page_referrer:'',page_title:document.body.dataset.page||'page',send_to:id});
+ window.gtag('config',id,{...page,send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,ads_data_redaction:true});
  const script=document.createElement('script');script.async=true;script.src='https://www.googletagmanager.com/gtag/js?id='+encodeURIComponent(id);
  script.referrerPolicy='no-referrer';document.head.append(script);
 }
