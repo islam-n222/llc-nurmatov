@@ -59,14 +59,4 @@ all('[data-reading-size]').forEach(select=>{
  select.value=get('ln-reading-size')==='large'?'large':'normal';
  select.addEventListener('change',update);update();
 });
-const form=one('[data-contact-form]');
-if(form){
- const preview=one('[data-contact-preview]');one('button[type=submit]',form).disabled=false;
- form.addEventListener('submit',event=>{
-  event.preventDefault();const data=new FormData(form);
-  one('[data-message]',preview).textContent=[data.get('name'),data.get('email'),'',data.get('message')].join('\n');
-  preview.hidden=false;
- });
- form.addEventListener('input',()=>{preview.hidden=true;one('[data-message]',preview).textContent=''});
-}
 })();

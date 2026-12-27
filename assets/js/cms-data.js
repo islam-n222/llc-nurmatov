@@ -122,6 +122,7 @@ async function load(){
  window.LN_BOOKMARKS=known;
  all('[data-cms-list]').filter(x=>!x.closest('[data-cms-detail]')).forEach(renderList);
  all('[data-cms-detail]').forEach(renderDetail);
+ window.LN_SITE_SETTINGS=settings;
  if(window.LN_REFRESH_SITE)window.LN_REFRESH_SITE(settings);
  document.dispatchEvent(new CustomEvent('ln:cms-content'));
 }

@@ -2301,6 +2301,170 @@ content:
       type: text
       label: Обложка
       required: true
+    - name: privacy
+      type: text
+      label: "Конфиденциальность"
+      required: true
+    - name: consentSettings
+      type: text
+      label: "Настройки аналитики"
+      required: true
+    - name: analyticsNotice
+      type: text
+      label: "Разрешить необязательную статистику Google Analytics? Она помогает понять,"
+      required: true
+    - name: analyticsUnavailable
+      type: text
+      label: "Аналитика на этой странице не активирована или отключена настройками прива"
+      required: true
+    - name: analyticsAllow
+      type: text
+      label: "Разрешить"
+      required: true
+    - name: analyticsDeny
+      type: text
+      label: "Отказаться"
+      required: true
+    - name: analyticsClose
+      type: text
+      label: "Закрыть"
+      required: true
+    - name: analyticsReady
+      type: text
+      label: "Идентификатор GA4 задан; поступление данных проверяется в Google Analytics"
+      required: true
+    - name: analyticsOff
+      type: text
+      label: "Не подключено — идентификатор GA4 ещё не задан."
+      required: true
+    - name: analyticsDashboard
+      type: text
+      label: "Открыть Google Analytics"
+      required: true
+    - name: formConnected
+      type: text
+      label: "Заполните форму, чтобы отправить обращение владельцу через Formspree."
+      required: true
+    - name: formPending
+      type: text
+      label: "Приватная отправка пока не подключена. Можно подготовить и скопировать обр"
+      required: true
+    - name: formSend
+      type: text
+      label: "Отправить сообщение"
+      required: true
+    - name: formSending
+      type: text
+      label: "Отправляем…"
+      required: true
+    - name: formSent
+      type: text
+      label: "Сервис принял ваше сообщение. Спасибо!"
+      required: true
+    - name: formError
+      type: text
+      label: "Не удалось подтвердить отправку. Проверьте соединение и повторите позже. Т"
+      required: true
+    - name: formRate
+      type: text
+      label: "Слишком много запросов. Попробуйте позже."
+      required: true
+    - name: formOffline
+      type: text
+      label: "Нет подключения к интернету. Сообщение не отправлено."
+      required: true
+    - name: formInvalid
+      type: text
+      label: "Проверьте имя, электронную почту и текст сообщения."
+      required: true
+    - name: formDisclosure
+      type: text
+      label: "При отправке имя, email и текст будут переданы Formspree для доставки влад"
+      required: true
+    - name: formCopy
+      type: text
+      label: "Скопировать текст"
+      required: true
+    - name: formCopied
+      type: text
+      label: "Черновик скопирован. Он не отправлен."
+      required: true
+    - name: publicFeedback
+      type: text
+      label: "Публичный отзыв"
+      required: true
+    - name: publicFeedbackDesc
+      type: text
+      label: "Сообщите об ошибке или предложите улучшение в GitHub Issues. Нужен аккаунт"
+      required: true
+    - name: publicFeedbackOpen
+      type: text
+      label: "Оставить публичный отзыв"
+      required: true
+    - name: contactReady
+      type: text
+      label: "ID формы задан; доставку необходимо подтвердить тестовым сообщением."
+      required: true
+    - name: contactWaiting
+      type: text
+      label: "Публичные отзывы доступны. Приватная форма ожидает ID Formspree."
+      required: true
+    - name: manageFeedback
+      type: text
+      label: "Управление обратной связью"
+      required: true
+    - name: viewFeedback
+      type: text
+      label: "Открыть GitHub Issues"
+      required: true
+    - name: backupTitle
+      type: text
+      label: "Резервные копии"
+      required: true
+    - name: backupDesc
+      type: text
+      label: "История и архивы GitHub Actions. Еженедельный запуск включится после публи"
+      required: true
+    - name: backupOpen
+      type: text
+      label: "Открыть архивы и проверки"
+      required: true
+    - name: privacyIntro
+      type: text
+      label: "Как сайт обрабатывает данные и как изменить свой выбор."
+      required: true
+    - name: privacyLocalTitle
+      type: text
+      label: "Локальные настройки"
+      required: true
+    - name: privacyLocalText
+      type: text
+      label: "Язык, тема, закладки, избранное и сохранённые результаты инструментов хран"
+      required: true
+    - name: privacyGaTitle
+      type: text
+      label: "Необязательная статистика"
+      required: true
+    - name: privacyGaText
+      type: text
+      label: "Если GA4 подключён, аналитика запускается только после вашего согласия на "
+      required: true
+    - name: privacyContactTitle
+      type: text
+      label: "Обратная связь"
+      required: true
+    - name: privacyContactText
+      type: text
+      label: "Если приватная форма подключена, при отправке имя, email и сообщение перед"
+      required: true
+    - name: privacyHostingTitle
+      type: text
+      label: "Хостинг и сторонние сервисы"
+      required: true
+    - name: privacyHostingText
+      type: text
+      label: "Сайт размещён на GitHub Pages. Хостинг и внешние сервисы могут обрабатыват"
+      required: true
     operations:
       create: false
       delete: false
@@ -3469,6 +3633,170 @@ content:
     - name: cmsMediaImage
       type: text
       label: Обложка
+      required: true
+    - name: privacy
+      type: text
+      label: "Конфиденциальность"
+      required: true
+    - name: consentSettings
+      type: text
+      label: "Настройки аналитики"
+      required: true
+    - name: analyticsNotice
+      type: text
+      label: "Разрешить необязательную статистику Google Analytics? Она помогает понять,"
+      required: true
+    - name: analyticsUnavailable
+      type: text
+      label: "Аналитика на этой странице не активирована или отключена настройками прива"
+      required: true
+    - name: analyticsAllow
+      type: text
+      label: "Разрешить"
+      required: true
+    - name: analyticsDeny
+      type: text
+      label: "Отказаться"
+      required: true
+    - name: analyticsClose
+      type: text
+      label: "Закрыть"
+      required: true
+    - name: analyticsReady
+      type: text
+      label: "Идентификатор GA4 задан; поступление данных проверяется в Google Analytics"
+      required: true
+    - name: analyticsOff
+      type: text
+      label: "Не подключено — идентификатор GA4 ещё не задан."
+      required: true
+    - name: analyticsDashboard
+      type: text
+      label: "Открыть Google Analytics"
+      required: true
+    - name: formConnected
+      type: text
+      label: "Заполните форму, чтобы отправить обращение владельцу через Formspree."
+      required: true
+    - name: formPending
+      type: text
+      label: "Приватная отправка пока не подключена. Можно подготовить и скопировать обр"
+      required: true
+    - name: formSend
+      type: text
+      label: "Отправить сообщение"
+      required: true
+    - name: formSending
+      type: text
+      label: "Отправляем…"
+      required: true
+    - name: formSent
+      type: text
+      label: "Сервис принял ваше сообщение. Спасибо!"
+      required: true
+    - name: formError
+      type: text
+      label: "Не удалось подтвердить отправку. Проверьте соединение и повторите позже. Т"
+      required: true
+    - name: formRate
+      type: text
+      label: "Слишком много запросов. Попробуйте позже."
+      required: true
+    - name: formOffline
+      type: text
+      label: "Нет подключения к интернету. Сообщение не отправлено."
+      required: true
+    - name: formInvalid
+      type: text
+      label: "Проверьте имя, электронную почту и текст сообщения."
+      required: true
+    - name: formDisclosure
+      type: text
+      label: "При отправке имя, email и текст будут переданы Formspree для доставки влад"
+      required: true
+    - name: formCopy
+      type: text
+      label: "Скопировать текст"
+      required: true
+    - name: formCopied
+      type: text
+      label: "Черновик скопирован. Он не отправлен."
+      required: true
+    - name: publicFeedback
+      type: text
+      label: "Публичный отзыв"
+      required: true
+    - name: publicFeedbackDesc
+      type: text
+      label: "Сообщите об ошибке или предложите улучшение в GitHub Issues. Нужен аккаунт"
+      required: true
+    - name: publicFeedbackOpen
+      type: text
+      label: "Оставить публичный отзыв"
+      required: true
+    - name: contactReady
+      type: text
+      label: "ID формы задан; доставку необходимо подтвердить тестовым сообщением."
+      required: true
+    - name: contactWaiting
+      type: text
+      label: "Публичные отзывы доступны. Приватная форма ожидает ID Formspree."
+      required: true
+    - name: manageFeedback
+      type: text
+      label: "Управление обратной связью"
+      required: true
+    - name: viewFeedback
+      type: text
+      label: "Открыть GitHub Issues"
+      required: true
+    - name: backupTitle
+      type: text
+      label: "Резервные копии"
+      required: true
+    - name: backupDesc
+      type: text
+      label: "История и архивы GitHub Actions. Еженедельный запуск включится после публи"
+      required: true
+    - name: backupOpen
+      type: text
+      label: "Открыть архивы и проверки"
+      required: true
+    - name: privacyIntro
+      type: text
+      label: "Как сайт обрабатывает данные и как изменить свой выбор."
+      required: true
+    - name: privacyLocalTitle
+      type: text
+      label: "Локальные настройки"
+      required: true
+    - name: privacyLocalText
+      type: text
+      label: "Язык, тема, закладки, избранное и сохранённые результаты инструментов хран"
+      required: true
+    - name: privacyGaTitle
+      type: text
+      label: "Необязательная статистика"
+      required: true
+    - name: privacyGaText
+      type: text
+      label: "Если GA4 подключён, аналитика запускается только после вашего согласия на "
+      required: true
+    - name: privacyContactTitle
+      type: text
+      label: "Обратная связь"
+      required: true
+    - name: privacyContactText
+      type: text
+      label: "Если приватная форма подключена, при отправке имя, email и сообщение перед"
+      required: true
+    - name: privacyHostingTitle
+      type: text
+      label: "Хостинг и сторонние сервисы"
+      required: true
+    - name: privacyHostingText
+      type: text
+      label: "Сайт размещён на GitHub Pages. Хостинг и внешние сервисы могут обрабатыват"
       required: true
     operations:
       create: false
@@ -4639,6 +4967,170 @@ content:
       type: text
       label: Обложка
       required: true
+    - name: privacy
+      type: text
+      label: "Конфиденциальность"
+      required: true
+    - name: consentSettings
+      type: text
+      label: "Настройки аналитики"
+      required: true
+    - name: analyticsNotice
+      type: text
+      label: "Разрешить необязательную статистику Google Analytics? Она помогает понять,"
+      required: true
+    - name: analyticsUnavailable
+      type: text
+      label: "Аналитика на этой странице не активирована или отключена настройками прива"
+      required: true
+    - name: analyticsAllow
+      type: text
+      label: "Разрешить"
+      required: true
+    - name: analyticsDeny
+      type: text
+      label: "Отказаться"
+      required: true
+    - name: analyticsClose
+      type: text
+      label: "Закрыть"
+      required: true
+    - name: analyticsReady
+      type: text
+      label: "Идентификатор GA4 задан; поступление данных проверяется в Google Analytics"
+      required: true
+    - name: analyticsOff
+      type: text
+      label: "Не подключено — идентификатор GA4 ещё не задан."
+      required: true
+    - name: analyticsDashboard
+      type: text
+      label: "Открыть Google Analytics"
+      required: true
+    - name: formConnected
+      type: text
+      label: "Заполните форму, чтобы отправить обращение владельцу через Formspree."
+      required: true
+    - name: formPending
+      type: text
+      label: "Приватная отправка пока не подключена. Можно подготовить и скопировать обр"
+      required: true
+    - name: formSend
+      type: text
+      label: "Отправить сообщение"
+      required: true
+    - name: formSending
+      type: text
+      label: "Отправляем…"
+      required: true
+    - name: formSent
+      type: text
+      label: "Сервис принял ваше сообщение. Спасибо!"
+      required: true
+    - name: formError
+      type: text
+      label: "Не удалось подтвердить отправку. Проверьте соединение и повторите позже. Т"
+      required: true
+    - name: formRate
+      type: text
+      label: "Слишком много запросов. Попробуйте позже."
+      required: true
+    - name: formOffline
+      type: text
+      label: "Нет подключения к интернету. Сообщение не отправлено."
+      required: true
+    - name: formInvalid
+      type: text
+      label: "Проверьте имя, электронную почту и текст сообщения."
+      required: true
+    - name: formDisclosure
+      type: text
+      label: "При отправке имя, email и текст будут переданы Formspree для доставки влад"
+      required: true
+    - name: formCopy
+      type: text
+      label: "Скопировать текст"
+      required: true
+    - name: formCopied
+      type: text
+      label: "Черновик скопирован. Он не отправлен."
+      required: true
+    - name: publicFeedback
+      type: text
+      label: "Публичный отзыв"
+      required: true
+    - name: publicFeedbackDesc
+      type: text
+      label: "Сообщите об ошибке или предложите улучшение в GitHub Issues. Нужен аккаунт"
+      required: true
+    - name: publicFeedbackOpen
+      type: text
+      label: "Оставить публичный отзыв"
+      required: true
+    - name: contactReady
+      type: text
+      label: "ID формы задан; доставку необходимо подтвердить тестовым сообщением."
+      required: true
+    - name: contactWaiting
+      type: text
+      label: "Публичные отзывы доступны. Приватная форма ожидает ID Formspree."
+      required: true
+    - name: manageFeedback
+      type: text
+      label: "Управление обратной связью"
+      required: true
+    - name: viewFeedback
+      type: text
+      label: "Открыть GitHub Issues"
+      required: true
+    - name: backupTitle
+      type: text
+      label: "Резервные копии"
+      required: true
+    - name: backupDesc
+      type: text
+      label: "История и архивы GitHub Actions. Еженедельный запуск включится после публи"
+      required: true
+    - name: backupOpen
+      type: text
+      label: "Открыть архивы и проверки"
+      required: true
+    - name: privacyIntro
+      type: text
+      label: "Как сайт обрабатывает данные и как изменить свой выбор."
+      required: true
+    - name: privacyLocalTitle
+      type: text
+      label: "Локальные настройки"
+      required: true
+    - name: privacyLocalText
+      type: text
+      label: "Язык, тема, закладки, избранное и сохранённые результаты инструментов хран"
+      required: true
+    - name: privacyGaTitle
+      type: text
+      label: "Необязательная статистика"
+      required: true
+    - name: privacyGaText
+      type: text
+      label: "Если GA4 подключён, аналитика запускается только после вашего согласия на "
+      required: true
+    - name: privacyContactTitle
+      type: text
+      label: "Обратная связь"
+      required: true
+    - name: privacyContactText
+      type: text
+      label: "Если приватная форма подключена, при отправке имя, email и сообщение перед"
+      required: true
+    - name: privacyHostingTitle
+      type: text
+      label: "Хостинг и сторонние сервисы"
+      required: true
+    - name: privacyHostingText
+      type: text
+      label: "Сайт размещён на GitHub Pages. Хостинг и внешние сервисы могут обрабатыват"
+      required: true
     operations:
       create: false
       delete: false
@@ -4676,6 +5168,14 @@ content:
       - value: light
         label: Светлая
     default: auto
+  - name: analyticsMeasurementId
+    type: text
+    label: Google Analytics 4 — Measurement ID
+    description: Публичный ID G-…; оставьте пустым до настройки и проверки GA4.
+  - name: contactFormId
+    type: text
+    label: Formspree — ID формы
+    description: Публичный ID формы (не адрес почты, не API-ключ). Пусто — только локальный предпросмотр.
   operations:
     create: false
     delete: false
