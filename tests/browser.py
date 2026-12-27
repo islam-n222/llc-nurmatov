@@ -133,6 +133,29 @@ def interactions(browser, base):
     p.locator("textarea[name=message]").fill("Local preview only")
     p.locator("[data-contact-form] button[type=submit]").click()
     expect(p.locator("[data-contact-preview]")).to_contain_text("Local preview only")
+    # Both links must use the same validated release. Never install or fetch an APK in UI tests.
+    release=next(x for x in json.loads((ROOT/"content/downloads.json").read_text()) if x["id"]=="willowbrook")
+    if release["stage"]=="available" and release["status"]=="published":
+        for path in ("projects/willowbrook/index.html","downloads/read/index.html?id=willowbrook"):
+            open_page(p,base,path)
+            button=p.locator('[data-download-id="willowbrook"]')
+            expect(button).to_be_visible()
+            expect(button).to_have_attribute("href",release["releaseUrl"])
+            assert release["releaseUrl"].startswith("https://github.com/islam-n222/") and release["releaseUrl"].endswith(".apk")
+            expect(p.locator(".willowbrook-check code")).to_have_text(release["sha256"])
+            for code in ("ru","ky","en"):
+                p.locator("#language").select_option(code)
+                strings=json.loads((ROOT/"lang"/(code+".json")).read_text())
+                expect(button).to_contain_text(strings["willowDownload"])
+                policy=p.locator(".willowbrook-actions a").last
+                assert policy.get_attribute("href")==base+"willowbrook-privacy.html#"+("en" if code=="en" else "ru")
+                expect(p.locator(f'[data-cms-lang="{code}"]')).to_be_visible()
+            assert p.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+3")
+        open_page(p,base,"willowbrook-privacy.html#ru")
+        expect(p.locator("article#ru")).to_be_visible()
+        p.locator('nav a[href="#en"]').click()
+        expect(p.locator("article#en")).to_be_visible()
+        print("PASS: Willowbrook project, download, 3 site languages and bilingual privacy", flush=True)
     open_page(p,base,"downloads/grade-journal/index.html")
     p.locator("[data-verify-file]").set_input_files(ROOT/"downloads/files/LLC-Nurmatov-grades.html")
     expect(p.locator("[data-hash-feedback]")).to_have_attribute("data-hash-key","hashMatch")

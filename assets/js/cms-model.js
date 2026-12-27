@@ -21,7 +21,7 @@ function rows(kind,input){
   if(!title.ru||!summary.ru)continue;
   const date=typeof raw.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw.date)&&Number.isFinite(Date.parse(raw.date))&&new Date(raw.date).toISOString().slice(0,10)===raw.date?raw.date:'';
   const stage=raw.stage==='available'?'available':'development';
-  out.push({kind,id:raw.id,category:raw.category,status:raw.status,date,title,summary,body,cover:cover(raw.cover),pinned:raw.pinned===true,featured:raw.featured===true,stage,version:text(raw.version,100),releaseUrl:release(raw.releaseUrl),path:path(kind,raw.id),bookmark:bookmark(kind,raw.id)});
+  out.push({kind,id:raw.id,category:raw.category,status:raw.status,date,title,summary,body,cover:cover(raw.cover),pinned:raw.pinned===true,featured:raw.featured===true,stage,version:text(raw.version,100),releaseUrl:release(raw.releaseUrl),sha256:typeof raw.sha256==='string'&&/^[a-f0-9]{64}$/i.test(raw.sha256)?raw.sha256.toLowerCase():'',path:path(kind,raw.id),bookmark:bookmark(kind,raw.id)});
  }
  return out;
 }

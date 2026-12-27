@@ -1123,6 +1123,10 @@ content:
     - name: version
       type: string
       label: Версия
+    - name: sha256
+      type: string
+      label: SHA-256
+      description: Контрольная сумма файла APK из 64 шестнадцатеричных цифр. При обновлении замените её вместе со ссылкой.
     - name: releaseUrl
       type: string
       label: Ссылка на публичный GitHub Release

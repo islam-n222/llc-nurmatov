@@ -1,18 +1,18 @@
 {
   "ru": {
-    "downloadIntro": "Здесь будут размещаться готовые приложения, инструкции и другие файлы.",
+    "downloadIntro": "Скачайте приложение для Android или автономный журнал оценок для браузера. На странице каждого файла есть инструкция.",
     "gradeReq": "Браузер с поддержкой JavaScript. Для списка учеников нужна возможность локального хранения.",
     "gradeGuide": "Скачайте HTML, откройте в браузере, укажите количество оценок. Печать / PDF доступна в журнале. Для хранения данных сохраняйте резервную копию отчёта.",
     "fileIssueDesc": "Если файл не открывается, попробуйте другой браузер. О проблемах можно рассказать через раздел контактов."
   },
   "en": {
-    "downloadIntro": "Finished apps, guides and other files will be available here.",
+    "downloadIntro": "Download the Android app or the offline grade journal for your browser. Each download includes instructions.",
     "gradeReq": "A browser with JavaScript support. Student records require browser local storage.",
     "gradeGuide": "Download HTML, open it in a browser, and enter grade counts. Print / PDF is available in the journal. Keep a report backup for your records.",
     "fileIssueDesc": "If the file will not open, try another browser. Report problems via Contacts."
   },
   "ky": {
-    "downloadIntro": "Бул жерде даяр тиркемелер, нускамалар жана башка файлдар жайгашат.",
+    "downloadIntro": "Android тиркемесин же браузерде интернетсиз иштеген баалар журналын жүктөп алыңыз. Ар бир файлдын барагында нускама бар.",
     "gradeReq": "JavaScript колдогон браузер. Окуучулардын тизмеси үчүн жергиликтүү сактоо керек.",
     "gradeGuide": "HTML жүктөп, браузерде ачып, баалардын санын киргизиңиз. Журналда басып чыгаруу / PDF бар. Отчёттун камдык көчүрмөсүн сактаңыз.",
     "fileIssueDesc": "Файл ачылбаса, башка браузерди колдонуп көрүңүз. Көйгөй тууралуу Байланыш бөлүмүндө билдирсеңиз болот."

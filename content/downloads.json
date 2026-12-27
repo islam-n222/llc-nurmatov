@@ -35,18 +35,19 @@
       "ky": "Willowbrook Time Management"
     },
     "summary": {
-      "ru": "Публичный файл APK пока не размещён. Когда выпуск будет готов, он появится в разделе загрузок.",
-      "en": "A public APK has not been posted yet. When a release is ready, it will appear in Downloads.",
-      "ky": "Ачык APK файлы азырынча жайгаштырыла элек. Чыгарылыш даяр болгондо Жүктөөлөр бөлүмүнө кошулат."
+      "ru": "Подписанный APK для Android 14 и новее. Приложение работает без интернета. Интерфейс и инструкции доступны на русском и английском.",
+      "en": "Signed APK for Android 14 or later. The app works offline, with menus and guides in English and Russian.",
+      "ky": "Android 14 жана андан кийинки версиялар үчүн кол коюлган APK. Тиркеме интернетсиз иштейт. Менюсу жана нускамалары орус жана англис тилдеринде."
     },
     "body": {
-      "ru": "Публичный файл APK пока не размещён. Когда выпуск будет готов, он появится в разделе загрузок.",
-      "en": "A public APK has not been posted yet. When a release is ready, it will appear in Downloads.",
-      "ky": "Ачык APK файлы азырынча жайгаштырыла элек. Чыгарылыш даяр болгондо Жүктөөлөр бөлүмүнө кошулат."
+      "ru": "# Как установить\n\n1. Откройте эту страницу на телефоне с Android 14 или новее и нажмите **Скачать APK**.\n2. Откройте файл в папке «Загрузки». Если Android запросит разрешение на установку из этого источника, проверьте, что файл скачан из репозитория **islam-n222/llc-nurmatov** на GitHub.\n3. Нажмите «Установить» или «Обновить». После установки можно отозвать разрешение у браузера или файлового менеджера.\n\n**Уже пользуетесь приложением?** Сначала сохраните резервную копию базы в отдельной папке. Если обновление не устанавливается, сохраните текущую версию и её данные. Контакты поддержки указаны в политике конфиденциальности.",
+      "en": "# How to install\n\n1. Open this page on a phone running Android 14 or later and tap **Download APK**.\n2. Open the file in Downloads. If Android asks to allow installs from this source, first check that the file came from the **islam-n222/llc-nurmatov** repository on GitHub.\n3. Tap Install or Update. You can revoke the browser or file manager’s install permission afterwards.\n\n**Already using the app?** Save a database backup in a separate folder first. If the update fails, keep the current app and its data. You can find support details in the privacy policy.",
+      "ky": "# Кантип орнотсо болот\n\n1. Бул баракты Android 14 же андан кийинки версиясы орнотулган телефондон ачып, **APK жүктөп алуу** баскычын басыңыз.\n2. Файлды «Жүктөөлөр» папкасынан ачыңыз. Android бул булактан орнотууга уруксат сураса, файл GitHub сайтындагы **islam-n222/llc-nurmatov** репозиторийинен жүктөлгөнүн текшериңиз.\n3. «Орнотуу» же «Жаңыртуу» баскычын басыңыз. Андан кийин браузерге же файл башкаргычка берилген уруксатты алып салсаңыз болот.\n\n**Тиркемени колдонуп жатасызбы?** Алгач маалымат базасынын камдык көчүрмөсүн өзүнчө папкага сактаңыз. Жаңыртуу орнотулбаса, учурдагы тиркемени жана андагы маалыматтарды өчүрбөңүз. Колдоо кызматынын дареги купуялык саясатында көрсөтүлгөн."
     },
-    "cover": "",
-    "stage": "development",
-    "version": "",
-    "releaseUrl": ""
+    "cover": "assets/media/willowbrook.webp",
+    "stage": "available",
+    "version": "1.0 (2) · Android 14+ · 23.46 MB",
+    "releaseUrl": "https://github.com/islam-n222/llc-nurmatov/releases/download/willowbrook-1.0-2/Willowbrook-Time-Management-1.0-2.apk",
+    "sha256": "1e016978e308a20aad85507c5785b3c1ad08d06d39dae8059b61b12c36a40dfd"
   }
 ]

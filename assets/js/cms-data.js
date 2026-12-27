@@ -73,6 +73,25 @@ function markdown(container,source){
  flush();
 }
 function setText(e,k){if(e){e.dataset.i18n=k;e.textContent=tr(k)}}
+function willowbrookRelease(box,actions,file){
+ const heading=one('.page-heading',box);
+ const version=el('p','notice');
+ version.append(i18('span','version'),document.createTextNode(' '+file.version));
+ const a=el('a','button primary');
+ a.href=file.releaseUrl;a.rel='noopener noreferrer';a.dataset.downloadId=file.id;
+ a.append(document.createTextNode('↓ '),i18('span','willowDownload'));
+ const policy=link('willowbrook-privacy.html','willowPrivacy','button');
+ const syncPolicy=()=>{policy.hash=lang()==='en'?'en':'ru'};
+ syncPolicy();document.addEventListener('ln:language',syncPolicy);
+ const row=el('div','actions willowbrook-actions');
+ row.append(a,policy);heading.append(version,row);
+ if(file.sha256){
+  const check=el('details','willowbrook-check');
+  check.append(el('summary','','SHA-256'),el('code','',file.sha256));heading.append(check);
+ }
+ const counter=el('p','notice'),total=el('strong','','0');total.dataset.downloadCount='';
+ counter.append(i18('span','localDownloads'),document.createTextNode(': '),total);actions.append(counter);
+}
 function renderDetail(box){
  const kind=box.dataset.cmsDetail,id=box.dataset.cmsId||new URL(location.href).searchParams.get('id');
  const row=records[kind]?.find(x=>x.id===id),entry=one('[data-cms-entry]',box),status=one('[data-cms-status]',box);
@@ -90,15 +109,19 @@ function renderDetail(box){
  const bm=one('[data-bookmark]',box);if(bm)bm.dataset.bookmark=row.bookmark;
  const view=one('[data-view-id]',box);if(view)view.dataset.viewId=row.bookmark;
  const actions=one('[data-cms-actions]',box);actions.replaceChildren();
- if(kind==='projects'){
+ const app=row.id==='willowbrook'&&(kind==='downloads'||kind==='projects');
+ const file=app&&records.downloads?.find(x=>x.id===row.id&&x.stage==='available'&&x.status==='published'&&x.releaseUrl);
+ if(file&&row.stage==='available'){
+  willowbrookRelease(box,actions,file);
+ }else if(kind==='projects'){
   if(row.id==='grade-journal')actions.append(link('tools/grades/index.html','openGrade','button primary'));
   if(row.id==='willowbrook')actions.append(link('downloads/index.html','downloads','button primary'));
   if(row.id==='llc-nurmatov')actions.append(link('news/index.html','news','button primary'));
  }
- if(kind==='downloads'&&row.stage==='available'&&row.releaseUrl){
+ if(!app&&kind==='downloads'&&row.stage==='available'&&row.releaseUrl){
   const a=el('a','button primary');a.href=row.releaseUrl;a.rel='noopener noreferrer';a.dataset.downloadId=row.id;a.append(i18('span','cmsReleaseOpen'),document.createTextNode(' ↗'));actions.append(a);const counter=el('p','notice');const total=el('strong','','0');total.dataset.downloadCount='';counter.append(i18('span','localDownloads'),document.createTextNode(': '),total);actions.append(counter);
  }
- if(row.version){const p=el('p','notice');p.append(i18('span','version'),document.createTextNode(': '+row.version));actions.append(p)}
+ if(!file&&row.version){const p=el('p','notice');p.append(i18('span','version'),document.createTextNode(': '+row.version));actions.append(p)}
  const related=one('[data-cms-list]',box);if(related){related.dataset.cmsExclude=row.id;renderList(related)}
 }
 async function get(path){
