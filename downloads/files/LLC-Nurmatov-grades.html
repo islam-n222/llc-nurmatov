@@ -1,0 +1,733 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#1f1539">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Узнайте средний балл и оценку за четверть. Достаточно указать, сколько раз ученик получил каждую оценку.">
+<title>Журнал оценок · LLC Nurmatov</title>
+<style>
+:root{
+  font:100%/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  color:#201e33;background:#f5f5fb;
+  --ink:#201e33;--muted:#65647a;--rule:#e7e6f0;--purple:#653cda;--lavender:#f1ecff;
+  --danger:#b42646;--round:19px;
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,p,fieldset{margin:0}
+body{min-width:300px;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit;min-width:0}
+button,a,summary,label{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button,a,summary{cursor:pointer}
+button,.brand{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+button{border:0;background:none;padding:0;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #9374ff;outline-offset:3px}
+button:active:not(:disabled){transform:translateY(1px)}
+svg.ico{display:inline-block;width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;vertical-align:middle}
+[hidden],.print-only{display:none!important}
+.wrap{width:min(1140px,92%);margin-inline:auto}
+header{color:white;background:radial-gradient(ellipse at 90% 125%,#6135ab 0,transparent 52%),linear-gradient(110deg,#19132e,#322054);position:relative}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(#d7c4ff14 1px,transparent 1px),linear-gradient(90deg,#d7c4ff14 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(110deg,transparent 39%,black)}
+header .wrap{position:relative;padding:20px 0 58px}
+.top,.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.brand{font-size:1.1rem;font-weight:750;letter-spacing:-.35px}
+.brand em{color:#ccb1ff;font-style:normal}
+.brand .logo{display:grid;place-items:center;border-radius:10px;width:34px;height:34px;background:linear-gradient(140deg,#ab83ff,#6935e2);box-shadow:inset 0 1px 1px #ffffff36}
+.brand .ico{width:22px;height:22px}
+#language{font-size:.9rem;font-weight:550;border-radius:24px;padding:8px 14px;color:#faf9ff;border:1px solid #ffffff40;background:#ffffff0c;min-height:40px}
+#language:hover{background:#ffffff24}
+#language .ico{width:18px;height:18px}
+h1{font-size:clamp(2rem,3.7vw,2.7rem);line-height:1.14;letter-spacing:-.038em;font-weight:750;margin:25px 0 8px}
+header p{color:#dfd7f4;max-width:55em;font-size:1.04rem}
+main{position:relative;margin-top:-28px;padding-bottom:42px;display:grid;grid-template-columns:minmax(370px,.84fr) minmax(495px,1.16fr);gap:24px;align-items:start}
+.panel{background:white;border:1px solid #e8e6f1;box-shadow:0 5px 23px #241a5709,0 1px 2px #1f164708;border-radius:var(--round);overflow:hidden}
+#entry{padding:24px 26px}
+h2{font-size:1.23rem;line-height:1.3;letter-spacing:-.026em;font-weight:700}
+h3,.label{font-size:1rem;font-weight:650;letter-spacing:-.012em}
+#editMessage{padding:0 0 15px;color:var(--purple)}
+.namebox{position:relative;display:flex;align-items:center;margin-top:8px}
+.namebox .ico{position:absolute;left:14px;color:#85839a;pointer-events:none}
+#name{padding:12px 14px 12px 43px;width:100%;height:48px;background:#fdfdff;border:1px solid #d9d8e7;border-radius:11px;font-weight:450}
+#name::placeholder{color:#78788a}
+input:focus-visible{border-color:#845af2!important;box-shadow:0 0 0 3px #7740ff21;outline:none}
+[aria-invalid=true]{border-color:var(--danger)!important}
+.warning{margin-top:8px;color:var(--danger);font-size:.92rem}
+#normalTitle{margin:20px 0 7px}
+#entry>.between{min-height:28px}
+#entry,#roster{scroll-margin-top:12px}
+#reset{min-height:28px;padding:0}
+.link{color:var(--purple);padding:4px 0;font-size:.9rem;font-weight:600}
+.link:hover{text-decoration:underline}
+.countrow{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:51px}
+.countrow+.countrow{border-top:1px solid #efeff6}
+.countrow label{display:inline-flex;align-items:center;gap:12px;cursor:pointer;font-weight:550;min-height:42px}
+.grade{display:inline-grid;place-items:center;border-radius:10px;width:33px;height:33px;font-size:1.08rem;line-height:1;font-weight:700;color:#68617b;background:#efeef6;flex:none}
+[data-mark="5"]{color:#0c7558;background:#d9f7ec}
+[data-mark="4"]{color:#215bba;background:#e4efff}
+[data-mark="3"]{color:#925007;background:#fff0cc}
+[data-mark="2"]{color:#b32b48;background:#ffe3e9}
+[data-mark="1"]{color:#7c405c;background:#f6e6f1}
+.step{display:flex;align-items:center;gap:4px}
+.step button,.square{width:40px;height:40px;border-radius:11px;color:var(--purple);background:var(--lavender)}
+.step button:first-child{background:#f2f3f8;color:#53536b}
+.step .ico{width:18px;stroke-width:2.2}
+.step button:disabled{opacity:.65;color:#86859b}
+.step input{width:56px;height:39px;border-radius:9px;text-align:center;padding:3px;border:1px solid transparent;background:transparent;font-weight:650;font-size:1.11rem}
+.step input:hover{border-color:#d8d5e5}
+.step input:not(:placeholder-shown){color:#5935be;background:#f6f4ff}
+.step input::placeholder{color:#656579;opacity:1}
+#paper{border-block:1px solid var(--rule);margin-top:9px}
+summary{list-style:none;display:flex;align-items:center;gap:9px;color:#5132ba;padding:13px 0;font-weight:600;min-height:48px}
+summary::-webkit-details-marker{display:none}
+summary .caret{margin-left:auto;transition:transform .15s}
+details[open]>summary .caret{transform:rotate(180deg)}
+summary .qty{background:#ede8fc;font-size:.86rem;padding:1px 8px;border-radius:12px}
+#paper p,.subtle{color:var(--muted);font-size:.91rem}
+#written{margin:6px 0}
+#result{display:grid;grid-template-columns:1fr 1.4fr 1.15fr;align-items:stretch;background:#f3f0ff;border-radius:13px;margin-top:17px;padding:11px 4px}
+#result div{display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;gap:3px;padding:0 4px}
+#result div+div{border-left:1px solid #dcd6f4}
+#result span{font-weight:500;font-size:.86rem;line-height:1.25;color:#5a507e}
+#result strong{font-size:1.43rem;line-height:1.22;letter-spacing:-.02em}
+#result #mark{color:#6232d0;font-size:1.65rem}
+#math{margin-top:4px;font-size:.91rem}
+#math summary{font-size:.89rem;min-height:40px;padding:5px 0}
+#math div{padding:7px 12px;background:#f9f8fe;border-radius:12px;color:#51496a;overflow-wrap:anywhere}
+#math p{margin-block:6px}
+.primary,.secondary{border-radius:12px;min-height:48px;padding:11px 16px}
+.primary{color:white;background:#683bdb;box-shadow:0 2px 4px #5b36a323}
+.primary:hover{background:#5630bd}
+.secondary{background:#f4f3fa;color:#4a4169}
+.actions{display:flex;gap:10px;margin-top:15px}
+.actions .primary{flex:1}
+#math:not([hidden])+.actions{margin-top:6px}
+#roster{scroll-margin-top:18px}
+.panel-head{padding:21px 24px;min-height:80px;border-bottom:1px solid var(--rule)}
+.panel-head h2{display:flex;align-items:center;gap:10px}
+#size{display:inline-grid;place-items:center;border-radius:20px;color:#6035ce;background:var(--lavender);font-size:.95rem;min-width:28px;height:27px;padding:0 8px}
+#listTools{display:flex;gap:8px;align-items:center}
+.outline{font-size:.9rem;color:#514c65;padding:9px 12px;min-height:40px;border:1px solid #e1dfeb;border-radius:11px}
+#empty{text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:58px 22px 76px;min-height:420px}
+.drawing{width:min(65%,244px);height:auto;margin-bottom:18px;display:block}
+#empty h3{font-size:1.2rem;margin:0 0 8px;font-weight:650;letter-spacing:-.02em}
+#empty p{max-width:345px;color:var(--muted);line-height:1.5}
+.private{display:flex;align-items:flex-start;gap:8px;color:#68647e;font-size:.89rem;padding:16px 24px;border-top:1px solid var(--rule);background:#fcfcff}
+.private .ico{width:17px;height:17px}
+#privacy.error{background:#fff0eb;color:#8b3f18}
+#jump{display:none}
+#rosterList{padding:0;margin:0;list-style:none;counter-reset:row}
+.person{display:flex;align-items:center;gap:11px;border-bottom:1px solid var(--rule);padding:15px 20px;counter-increment:row}
+.person:before{content:counter(row);font-size:.9rem;color:var(--muted);min-width:1.6em;text-align:center}
+.person.editing{background:#f9f6ff}
+.who{min-width:0;flex:1;overflow-wrap:anywhere}
+.who>button{text-align:left;display:inline-block;max-width:100%;white-space:normal;overflow-wrap:anywhere;padding-bottom:2px}
+.who>button:hover{color:var(--purple)}
+.who p{font-size:.88rem;color:var(--muted)}
+.person .grade{height:38px;width:38px;font-size:1.25rem}
+.rowActions{display:flex;gap:1px}
+.plain{width:39px;height:42px;color:#635c79;border-radius:10px}
+.plain .ico{width:18px;height:18px}
+@media(hover:hover){
+  .step button:hover:not(:disabled),.outline:hover,.secondary:hover,.plain:hover{background:#e8e1ff;color:#5533ba}
+  .remove:hover{color:#b72545;background:#ffedf1}
+}
+#summary{display:flex;align-items:center;gap:12px;padding:17px 24px;color:#514570;background:#f6f4ff}
+#summary strong{font-size:1.3rem;color:#5432af;margin-left:auto}
+#undoPanel{background:#fff8e9;padding:10px 17px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+#undoPanel .link{min-height:38px}
+#message{display:flex;align-items:center;justify-content:center;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;padding:12px 18px;border-radius:14px;background:#261b42;color:white;box-shadow:0 4px 20px #25184133;z-index:3;pointer-events:none}
+dialog{max-width:min(400px,92%);padding:23px;border:none;border-radius:18px;background:white;color:var(--ink);box-shadow:0 15px 50px #18093133}
+dialog::backdrop{background:#15102d80}
+dialog p{margin:10px 0 18px;color:var(--muted);overflow-wrap:anywhere}
+dialog .between{justify-content:flex-end;flex-wrap:wrap}
+#confirm{background:var(--danger)}
+@media(min-width:781px) and (max-width:1030px){#print .print-label{display:none}}
+@media(max-width:990px){
+  .wrap{width:94%}
+  main{grid-template-columns:minmax(340px,.95fr) minmax(360px,1.05fr);gap:16px}
+  .panel-head,#entry{padding:18px}
+  .person{gap:5px;padding:12px 10px}
+  .person:before{min-width:1.3em}
+  .private,#summary{padding:15px 18px}
+}
+@media(max-width:780px){
+  .wrap{width:min(94%,590px)}
+  header .wrap{padding:14px 0 40px}
+  main{grid-template-columns:1fr;margin-top:-21px;padding-bottom:28px}
+  h1{margin:13px 0 5px;font-size:1.9rem}
+  header p{font-size:1rem}
+  .top{gap:6px}
+  #jump{display:flex;gap:5px;font-weight:600;font-size:.9rem;margin-left:auto;align-items:center;padding:7px;color:#efe8ff}
+  #language{padding:7px 10px;font-size:.88rem}
+  .brand{font-size:1rem;gap:7px}
+  .brand .logo{width:30px;height:30px}
+  #entry{padding:17px 18px}
+  #normalTitle{margin:15px 0 6px}
+  .countrow{min-height:49px}
+  .panel-head{min-height:65px;padding-block:12px}
+  #empty{min-height:0;padding:28px 20px 36px}
+  .drawing{width:160px;margin-bottom:12px}
+  #empty h3{font-size:1.06rem}
+  .private{font-size:.87rem}
+  #result{margin-top:14px}
+  .actions{margin-top:13px}
+  #roster:has(.person) .panel-head{flex-wrap:wrap}
+  #newStudent{display:inline-flex}
+}
+@media(min-width:781px){#newStudent{display:none}}
+@media(max-width:460px){
+  .wrap{width:calc(100% - 24px)}
+  header .wrap{padding-inline:5px}
+  .brand{font-size:.96rem}
+  #language{gap:5px}
+  #language .ico{width:16px}
+  .person:before{display:none}
+  #entry{padding:16px}
+  #result span{font-size:.82rem}
+  .panel-head h2{font-size:1.1rem;gap:6px}
+  .panel-head{padding-inline:14px}
+  .outline{padding:8px}
+  #print .print-label,#jump .jump-label{display:none}
+  .who p{font-size:.84rem}
+  .panel{border-radius:16px}
+}
+@media(max-width:365px){
+  .step{gap:2px}
+  .step input{width:45px}
+  .countrow label{gap:7px;font-size:.96rem}
+  .countrow .grade{width:29px;height:30px}
+  #entry{padding:13px}
+  #language .ico{display:none}
+  #jump{padding:4px}
+  #result{grid-template-columns:1fr 1.15fr 1.15fr}
+  .person{flex-wrap:wrap}
+  .plain{width:35px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@page{size:A4 portrait;margin:13mm 11mm}
+@media print{
+  body,html{background:white!important;color:#131123;font-size:10pt}
+  body>*:not(#printSheet){display:none!important}
+  #printSheet{display:block!important}
+  #printSheet h2{font-size:17pt;margin:0 0 12pt}
+  table{width:100%;border-collapse:collapse;table-layout:fixed}
+  th,td{border:1px solid #b7b7c5;text-align:center;padding:4pt 3pt;line-height:1.19;overflow-wrap:anywhere}
+  th{font-weight:600}
+  th:first-child{width:6%}th:nth-child(2){width:36%}th:last-child{width:13%}
+  tr{break-inside:avoid}
+  td:nth-child(2){text-align:left}
+  td:last-child{font-weight:bold}
+  #printSummary{margin:10pt 0;font-weight:600;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M3 5Q7 3 12 6Q17 3 21 5V19Q16 17 12 20Q8 17 3 19ZM12 6V20"/></symbol>
+  <symbol id="i-world" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M3 12H21"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21v-1.5a7.5 5.5 0 0 1 15 0V21"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a6.5 5 0 0 1 13 0v1M16 5a3.5 3.5 0 0 1 0 6.5M18 14c2.3.6 3.5 2 3.5 5v1"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 15 12-12q1-1 2 0l3 3q1 1 0 2L9 20l-6 1Zm10-10 5 5M4 15l5 5"/></symbol>
+  <symbol id="i-bin" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 14q0 1 1 1h10q1 0 1-1l1-14M10 10v7M14 10v7"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="11" rx="2.5"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14v3"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H3a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-3M6 14h12v7H6zM17 12h1"/></symbol>
+</svg>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="https://islam-n222.github.io/llc-nurmatov/">
+        <span class="logo"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></span>
+        <span>LLC <em>Nurmatov</em></span>
+      </a>
+      <a id="jump" href="#roster" hidden><svg class="ico" aria-hidden="true"><use href="#i-people"/></svg><span class="jump-label" data-t="list"></span><span id="mobileSize"></span></a>
+      <button type="button" id="language"><svg class="ico" aria-hidden="true"><use href="#i-world"/></svg><span lang="ky">Кыргызча</span></button>
+    </div>
+    <h1 data-t="title">Журнал оценок</h1>
+    <p data-t="intro">Впишите количество каждой оценки или нажимайте «+».</p>
+  </div>
+</header>
+<noscript>Включите JavaScript, чтобы рассчитывать оценки.</noscript>
+<main class="wrap">
+  <form id="entry" class="panel" autocomplete="off" novalidate>
+    <h2 id="editMessage" data-t="editing" hidden></h2>
+    <div class="between">
+      <label for="name" class="label" data-t="name">ФИО ученика</label>
+      <button type="button" id="reset" class="link" data-t="reset" hidden></button>
+    </div>
+    <div class="namebox">
+      <svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>
+      <input id="name" type="text" maxlength="150" required autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="nameNote">
+    </div>
+    <p id="nameNote" class="warning" role="alert" hidden></p>
+    <h3 id="normalTitle" data-t="ordinary">Обычные оценки</h3>
+    <div id="ordinary" role="group" aria-labelledby="normalTitle"></div>
+    <details id="paper">
+      <summary>
+        <svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>
+        <span id="paperTitle" data-t="written">Письменные работы</span>
+        <span id="paperCount" class="qty" hidden></span>
+        <svg class="ico caret" aria-hidden="true"><use href="#i-drop"/></svg>
+      </summary>
+      <p data-t="hint"></p>
+      <div id="written" role="group" aria-labelledby="paperTitle"></div>
+    </details>
+    <p id="countNote" class="warning" role="alert" hidden></p>
+    <div id="result" role="status" aria-atomic="true">
+      <div><span data-t="count">Оценок</span><strong id="count">0</strong></div>
+      <div><span data-t="average">Средний балл</span><strong id="average">—</strong></div>
+      <div><span data-t="quarter">За четверть</span><strong id="mark">—</strong></div>
+    </div>
+    <details id="math" hidden>
+      <summary><span data-t="how"></span><svg class="ico caret" aria-hidden="true"><use href="#i-drop"/></svg></summary>
+      <div id="details"></div>
+    </details>
+    <div class="actions">
+      <button type="button" class="secondary" id="cancel" data-t="cancel" hidden></button>
+      <button type="submit" class="primary" id="save">
+        <svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="add">Добавить в список</span>
+      </button>
+    </div>
+  </form>
+  <section id="roster" class="panel" aria-labelledby="listTitle" tabindex="-1">
+    <div class="between panel-head">
+      <h2><span id="listTitle" data-t="list">Список класса</span><span id="size">0</span></h2>
+      <div id="listTools" hidden>
+        <button id="print" class="outline"><svg class="ico" aria-hidden="true"><use href="#i-print"/></svg><span class="print-label" data-t="print"></span></button>
+        <button id="clear" class="plain remove"><svg class="ico" aria-hidden="true"><use href="#i-bin"/></svg></button>
+      </div>
+    </div>
+    <div id="undoPanel" hidden><span id="undoMessage"></span><button class="link" id="undo" data-t="undo"></button></div>
+    <div id="empty">
+      <svg viewBox="0 0 244 168" class="drawing" aria-hidden="true">
+        <defs>
+          <linearGradient id="cover" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#a785ff"/><stop offset="1" stop-color="#6040cb"/></linearGradient>
+          <linearGradient id="sheet" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#f8f6ff"/></linearGradient>
+        </defs>
+        <ellipse cx="122" cy="152" rx="83" ry="8" fill="#f1eefb"/>
+        <path d="M40 120C11 82 58 57 96 32s98-19 113 34-25 86-84 86-70-11-85-32" fill="#f3f0ff"/>
+        <g fill="#ad92fa"><path d="M41 42q1 9 9 10-8 1-9 10-2-9-10-10 8-1 10-10M177 9q1 7 8 8-7 1-8 8-1-7-8-8 7-1 8-8M212 102q1 6 7 7-6 1-7 7-1-6-7-7 6-1 7-7"/><circle cx="27" cy="100" r="3"/><circle cx="193" cy="31" r="2"/></g>
+        <g transform="rotate(-9 115 85)">
+          <rect x="67" y="23" width="101" height="125" rx="11" fill="#4d349a"/>
+          <rect x="62" y="19" width="103" height="126" rx="11" fill="url(#cover)"/>
+          <rect x="68" y="20" width="91" height="119" rx="8" fill="#d5c9f7"/>
+          <rect x="68" y="17" width="91" height="119" rx="8" fill="url(#sheet)" stroke="#d5c9f7" stroke-width="1.5"/>
+          <path d="M86 35h43" stroke="#9975f3" stroke-width="5" stroke-linecap="round"/>
+          <path d="M87 46h59" stroke="#dfd7f3" stroke-width="2"/>
+          <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M65 34h10M65 51h10M65 68h10M65 85h10M65 102h10M65 119h10" stroke="#51349f" stroke-width="5"/>
+            <path d="M64 33h10M64 50h10M64 67h10M64 84h10M64 101h10M64 118h10" stroke="#b4a2ec" stroke-width="2"/>
+            <path d="M106 61h35M106 80h35M106 99h29M106 118h18" stroke="#dcd5f7" stroke-width="4"/>
+            <path d="m87 60 4 4 7-8m-11 23 4 4 7-8m-11 23 4 4 7-8" stroke="#41be96" stroke-width="3.5"/>
+            <circle cx="92" cy="117" r="5" stroke="#dcd5f7" stroke-width="2"/>
+          </g>
+        </g>
+        <g transform="translate(187 42) rotate(32)">
+          <path d="M0 10Q0 4 5 4h9q5 0 5 6v92l-9.5 19L0 102Z" fill="#362567" opacity=".13" transform="translate(2 3)"/>
+          <rect x="0" width="18" height="21" rx="5" fill="#fb9fa5"/>
+          <path d="M0 16h18v83H0" fill="#f7b446"/><path d="M0 16h6v83H0" fill="#ffda77"/><path d="M13 16h5v83h-5" fill="#dd8d31"/>
+          <path d="M0 11h18v7H0" fill="#7551c9"/><path d="M0 99h18l-9 19z" fill="#ffd3ac"/><path d="M5 110h8l-4 8z" fill="#342359"/>
+        </g>
+      </svg>
+      <h3 data-t="empty"></h3>
+      <p data-t="emptyHint"></p>
+    </div>
+    <ol id="rosterList"></ol>
+    <div id="summary" hidden><span data-t="classAverage"></span><strong id="classMean"></strong></div>
+    <div id="newStudent" hidden style="padding:0 18px 12px"><button class="link" id="toForm"><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg><span data-t="new"></span></button></div>
+    <div class="private" id="privacy">
+      <svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg><span id="privacyText"></span>
+    </div>
+  </section>
+</main>
+<dialog id="ask" aria-labelledby="question" aria-describedby="explain">
+  <h2 id="question"></h2><p id="explain"></p>
+  <div class="between"><button id="decline" class="secondary" data-t="cancel" autofocus></button><button id="confirm" class="primary"></button></div>
+</dialog>
+<div id="message" role="status" hidden></div>
+<div id="printSheet" class="print-only">
+  <h2 data-t="title"></h2>
+  <table><thead><tr><th>№</th><th data-t="name"></th><th data-t="ordinary"></th><th data-t="written"></th><th data-t="average"></th><th data-t="quarter"></th></tr></thead><tbody id="printRows"></tbody></table>
+  <p id="printSummary"></p>
+</div>
+<script>
+'use strict';
+(()=>{
+const words = {
+  ru: {
+    title:'Журнал оценок', intro:'Впишите количество каждой оценки или нажимайте «+».',
+    name:'ФИО ученика',placeholder:'Фамилия, имя и отчество', ordinary:'Обычные оценки', written:'Письменные работы',
+    labels:['Пятёрок','Четвёрок','Троек','Двоек','Единиц'],
+    hint:'Здесь укажите только письменные работы. Каждая из них весит как 1,5 обычной оценки. Не учитывайте её дважды.',
+    count:'Оценок', average:'Средний балл', quarter:'За четверть',how:'Как посчитано?',
+    total:'Сумма баллов с учётом веса',weight:'Общий вес оценок',
+    round:'Округляем средний балл до целого. Если получилось ровно 3,5, за четверть выходит 4.',
+    add:'Добавить в список', list:'Список класса', empty:'Здесь появятся ученики',
+    emptyHint:'Введите имя и количество оценок, затем нажмите «Добавить в список».',
+    print:'Печать / PDF', reset:'Очистить', clear:'Очистить список', cancel:'Отмена', save:'Сохранить',
+    edit:'Изменить', editing:'Изменение данных',remove:'Удалить',new:'Добавить ученика',back:'Вернуться к вводу',
+    classAverage:'Средняя оценка за четверть по классу', privacy:'Список сохраняется только в этом браузере.',
+    noStore:'Браузер не сохраняет список. Перед закрытием страницы распечатайте его или сохраните в PDF.',
+    removeAll:'Очистить весь список?',lost:'Имена и оценки всех учеников будут удалены из этого браузера.',
+    removed:'Ученик удалён', undo:'Вернуть', added:'Ученик добавлен',edited:'Изменения сохранены',
+    askName:'Введите имя ученика.',askCount:'Укажите хотя бы одну оценку кнопкой «+» или введите количество.',
+    invalid:'Введите целое число от 0 до 999.',more:'Увеличить',less:'Уменьшить',
+    replace:'Перейти к другому ученику?',unsaved:'Несохранённые данные в форме будут потеряны.',
+    go:'Перейти',resetAsk:'Очистить форму?',score:'Средний балл', items:'Всего оценок',
+    storageChanged:'Список изменился в другой вкладке. Обновите страницу перед редактированием.'
+  },
+  ky: {
+    title:'Баалар журналы',intro:'Ар бир баанын санын жазыңыз же «+» баскычын басыңыз.',
+    name:'Окуучунун аты-жөнү',placeholder:'Окуучунун аты-жөнү',ordinary:'Жөнөкөй баалар',written:'Жазуу иштери',
+    labels:['Беш','Төрт','Үч','Эки','Бир'],
+    hint:'Бул жерге жазуу иштеринин бааларын гана киргизиңиз. Ар биринин салмагы 1,5 жөнөкөй баага барабар. Бир бааны эки жолу эсептебеңиз.',
+    count:'Баалардын саны',average:'Орточо балл',quarter:'Чейректик баа',how:'Кантип эсептелди?',
+    total:'Салмагын эске алгандагы баллдардын суммасы',weight:'Баалардын жалпы салмагы',
+    round:'Орточо баллды бүтүн санга тегеректейбиз. Эгер так 3,5 чыкса, чейректик баа 4 болот.',
+    add:'Тизмеге кошуу',list:'Класстын тизмеси',empty:'Бул жерде окуучулар көрүнөт',
+    emptyHint:'Аты-жөнүн жана баалардын санын киргизип, «Тизмеге кошуу» баскычын басыңыз.',
+    print:'Басып чыгаруу / PDF',reset:'Тазалоо',clear:'Тизмени тазалоо',cancel:'Жокко чыгаруу',save:'Сактоо',
+    edit:'Өзгөртүү',editing:'Маалыматты өзгөртүү',remove:'Өчүрүү',new:'Окуучу кошуу',back:'Киргизүүгө кайтуу',
+    classAverage:'Класстын чейректик орточо баасы',privacy:'Тизме ушул браузерде гана сакталат.',
+    noStore:'Браузер тизмени сактабайт. Баракты жабуудан мурун тизмени басып чыгарыңыз же PDF түрүндө сактаңыз.',
+    removeAll:'Тизме толугу менен тазалансынбы?',lost:'Бардык окуучулардын аты-жөнү жана баалары ушул браузерден өчүрүлөт.',
+    removed:'Окуучу тизмеден өчүрүлдү',undo:'Кайтаруу',added:'Окуучу кошулду',edited:'Өзгөртүүлөр сакталды',
+    askName:'Окуучунун аты-жөнүн жазыңыз.',askCount:'«+» баскычы менен жок дегенде бир баа кошуңуз же санын жазыңыз.',
+    invalid:'0дөн 999га чейинки бүтүн санды киргизиңиз.',more:'Көбөйтүү',less:'Азайтуу',
+    replace:'Башка окуучуга өтөсүзбү?',unsaved:'Сакталбаган маалыматтар жоголот.',
+    go:'Өтүү',resetAsk:'Форманы тазалайсызбы?',score:'Орточо балл',items:'Баалардын саны',
+    storageChanged:'Тизме башка өтмөктө өзгөрдү. Түзөтүүдөн мурун баракты жаңыртыңыз.'
+  }
+};
+const $=id=>document.getElementById(id);
+const grades=[5,4,3,2,1];
+const key='llc-nurmatov.grades.v1';
+const langKey=key+'.language';
+let language='ru', students=[], editing=-1, trash=null, storageOK=true, lastSaved=null, conflict=false;
+const tr=id=>words[language][id];
+const limits=n=>Number.isInteger(n)&&n>=0&&n<=999;
+const validSet=set=>Array.isArray(set)&&set.length===grades.length&&set.every(limits);
+function validRow(row){
+  return row && typeof row.name==='string' && row.name.trim() && row.name.length<=150 &&
+    validSet(row.ordinary) && validSet(row.written) && [...row.ordinary,...row.written].some(Boolean);
+}
+function loadList(){
+  try{
+    if(localStorage.getItem(langKey)==='ky')language='ky';
+    lastSaved=localStorage.getItem(key);
+    const rows=JSON.parse(lastSaved||'[]');
+    if(!Array.isArray(rows)||!rows.every(validRow))throw new Error('Invalid list');
+    students=rows;
+  }catch(error){storageOK=false}
+}
+function privacy(){
+  $('privacy').classList.toggle('error',conflict||!storageOK);
+  $('privacyText').textContent=tr(conflict?'storageChanged':storageOK?'privacy':'noStore');
+}
+function persist(){
+  if(storageOK){
+    try{
+      if(students.length){
+        lastSaved=JSON.stringify(students);
+        localStorage.setItem(key,lastSaved);
+      }else{
+        lastSaved=null;
+        localStorage.removeItem(key);
+      }
+    }catch(error){storageOK=false}
+  }
+  privacy();
+}
+function canChange(){
+  if(storageOK){
+    try{if(localStorage.getItem(key)!==lastSaved)conflict=true}catch(error){storageOK=false}
+  }
+  if(conflict){notify(tr('storageChanged'));return false}
+  return true;
+}
+window.addEventListener('storage',e=>{
+  if(e.key!==key&&e.key!==null)return;
+  if(e.newValue===lastSaved)return;
+  if(editing!==-1||$('ask').open){conflict=true;privacy();return}
+  trash=null;loadList();renderList();
+});
+
+const sum=values=>values.reduce((total,n)=>total+n,0);
+function group(counts){
+  return {count:sum(counts),points:sum(counts.map((n,i)=>n*grades[i]))};
+}
+// Удвоенные веса позволяют округлять исходное число без промежуточного округления.
+function calculate(row){
+  const a=group(row.ordinary), b=group(row.written);
+  const points=2*a.points+3*b.points, weight=2*a.count+3*b.count;
+  return {a,b,count:a.count+b.count,points:points/2,weight:weight/2,
+    mean:weight?points/weight:null,mark:weight?Math.round(points/weight):null};
+}
+function decimal(n){return String(n).replace('.',',')}
+function fixed(n){
+  if(n==null)return '—';
+  const rounded=Math.round(n*100+1e-9)/100;
+  // Округление для показа не должно менять смысл четвертной оценки на границе.
+  return Math.round(n)===Math.round(rounded)?rounded.toFixed(2).replace('.',','):decimal(Math.floor(n*1000)/1000);
+}
+function node(tag,cls='',text=''){
+  const el=document.createElement(tag);
+  if(cls)el.className=cls;
+  if(text!=='')el.textContent=text;
+  return el;
+}
+function icon(name){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  const use=document.createElementNS(svg.namespaceURI,'use');
+  svg.setAttribute('class','ico');svg.setAttribute('aria-hidden','true');
+  use.setAttribute('href','#i-'+name);svg.append(use);return svg;
+}
+function describe(button,text){
+  button.setAttribute('aria-label',text);button.title=text;
+}
+function button(kind,cls,action){
+  const btn=node('button',cls);btn.type='button';btn.append(icon(kind));
+  btn.addEventListener('click',action);return btn;
+}
+const groups=['ordinary','written'];
+const controls={ordinary:[],written:[]};
+function buildCounters(){
+  for(const category of groups){
+    grades.forEach((mark,i)=>{
+      const row=node('div','countrow'), label=node('label'),badge=node('span','grade',mark);
+      badge.dataset.mark=mark;badge.setAttribute('aria-hidden','true');
+      const caption=node('span'),step=node('div','step'),input=node('input');
+      input.type='text';input.id=category+'-'+mark;label.htmlFor=input.id;
+      input.inputMode='numeric';input.pattern='[0-9]{1,3}';input.placeholder='0';input.autocomplete='off';
+      input.setAttribute('aria-describedby','countNote');
+      input.addEventListener('focus',()=>input.select());
+      input.addEventListener('input',()=>{clearCountError();refresh()});
+      input.addEventListener('blur',()=>{if(input.validity.valid)input.value=Number(input.value)||''});
+      function change(delta){
+        if(!input.validity.valid){input.focus();return}
+        input.value=Math.max(0,Math.min(999,Number(input.value)+delta))||'';
+        clearCountError();refresh();
+      }
+      const minus=button('minus','',()=>change(-1)),plus=button('plus','',()=>change(1));
+      controls[category].push({label,caption,input,minus,plus});
+      label.append(badge,caption);step.append(minus,input,plus);row.append(label,step);
+      $(category).append(row);
+    });
+  }
+}
+function refreshCaptions(){
+  document.documentElement.lang=language;
+  document.title=tr('title')+' · LLC Nurmatov';
+  document.querySelectorAll('[data-t]').forEach(el=>el.textContent=tr(el.dataset.t));
+  $('name').placeholder=tr('placeholder');
+  const toggle=$('language').querySelector('span');
+  toggle.textContent=language==='ru'?'Кыргызча':'Русский';toggle.lang=language==='ru'?'ky':'ru';
+  for(const id of ['print','clear'])describe($(id),tr(id));
+  groups.forEach(k=>controls[k].forEach(({caption,input,minus,plus},i)=>{
+    caption.textContent=tr('labels')[i];
+    const text=tr(k)+', '+tr('labels')[i].toLowerCase();
+    input.setAttribute('aria-label',text);
+    describe(minus,tr('less')+' · '+text);describe(plus,tr('more')+' · '+text);
+  }));
+  clearNameError();clearCountError();refresh();renderList();
+}
+function readRow(){
+  const values=k=>controls[k].map(({input})=>input.validity.valid?Number(input.value):null);
+  return {name:$('name').value.trim(),ordinary:values('ordinary'),written:values('written')};
+}
+const anyValues=row=>!!row.name||[...row.ordinary,...row.written].some(v=>v!==0);
+function isDirty(){
+  const row=readRow();
+  return editing<0?anyValues(row):JSON.stringify(row)!==JSON.stringify(students[editing]);
+}
+function resetForm(){
+  editing=-1;$('name').value='';
+  groups.forEach(k=>controls[k].forEach(({input})=>input.value=''));
+  $('paper').open=false;$('math').open=false;clearNameError();clearCountError();
+  refresh();
+}
+function clearNameError(){
+  $('nameNote').hidden=true;$('name').removeAttribute('aria-invalid');
+}
+function clearCountError(){$('countNote').hidden=true}
+function countError(key){
+  $('countNote').textContent=tr(key);$('countNote').hidden=false;
+}
+const chain=counts=>counts.map((n,i)=>n?n+' × '+grades[i]:'').filter(Boolean).join(' + ');
+function explain(row,res){
+  const lines=[];
+  if(res.a.count)lines.push(tr('ordinary')+' · '+chain(row.ordinary)+' = '+res.a.points);
+  if(res.b.count){
+    lines.push(tr('written')+' · ('+chain(row.written)+') × 1,5 = '+decimal(1.5*res.b.points));
+    lines.push(tr('total')+' · '+res.a.points+' + '+decimal(1.5*res.b.points)+' = '+decimal(res.points));
+    lines.push(tr('weight')+' · '+res.a.count+' + '+res.b.count+' × 1,5 = '+decimal(res.weight));
+  }
+  lines.push(tr('average')+' · '+decimal(res.points)+' ÷ '+decimal(res.weight)+' ≈ '+fixed(res.mean));
+  lines.push(tr('round'));
+  $('details').replaceChildren(...lines.map(line=>node('p','',line)));
+}
+function refresh(){
+  const row=readRow();
+  let invalid=false;
+  for(const k of groups)controls[k].forEach(({minus,plus,input},i)=>{
+    const v=row[k][i];
+    minus.disabled=v===null||v===0;plus.disabled=v===null||v===999;
+    input.setAttribute('aria-invalid',String(v===null));if(v===null)invalid=true;
+  });
+  const res=invalid?null:calculate(row);
+  if(invalid)countError('invalid');
+  $('count').textContent=res?.count??'—';
+  $('average').textContent=fixed(res?.mean);
+  $('mark').textContent=res?.mark??'—';
+  $('paperCount').hidden=!res?.b.count;
+  $('paperCount').textContent=res?.b.count||'';
+  $('math').hidden=!res?.count;
+  if(res?.count)explain(row,res);
+  $('reset').hidden=editing!==-1||!anyValues(row);
+  $('cancel').hidden=$('editMessage').hidden=editing===-1;
+  $('save').querySelector('svg').style.display=editing===-1?'':'none';
+  $('save').querySelector('span').textContent=tr(editing===-1?'add':'save');
+  $('toForm').querySelector('span').textContent=tr(anyValues(row)||editing!==-1?'back':'new');
+}
+
+
+let notified;
+function notify(text){
+  clearTimeout(notified);
+  $('message').textContent=text;$('message').hidden=false;
+  notified=setTimeout(()=>$('message').hidden=true,2300);
+}
+let confirmed=null;
+function ask(title,info,label,action){
+  $('question').textContent=title;$('explain').textContent=info;$('confirm').textContent=label;
+  confirmed=action;$('ask').showModal();
+}
+$('decline').onclick=()=>$('ask').close();
+$('confirm').onclick=()=>{$('ask').close();if(confirmed&&canChange())confirmed();confirmed=null};
+function focusEntry(focusName=true){
+  if(focusName)$('name').focus({preventScroll:true});
+  $('entry').scrollIntoView({block:'start'});
+}
+function edit(index){
+  if(!canChange())return;
+  if(editing===index){focusEntry();return}
+  const student=students[index];
+  function open(){
+    resetForm();editing=index;$('name').value=student.name;
+    groups.forEach(k=>controls[k].forEach(({input},i)=>input.value=student[k][i]||''));
+    $('paper').open=student.written.some(Boolean);
+    refresh();renderList();focusEntry(false);
+  }
+  if(isDirty())ask(tr('replace'),tr('unsaved'),tr('go'),open);else open();
+}
+function remove(index){
+  if(!canChange())return;
+  const run=()=>{
+    trash={row:students[index],index};
+    students.splice(index,1);
+    if(editing===index)resetForm();else if(editing>index)editing--;
+    persist();renderList();
+  };
+  if(index===editing&&isDirty())ask(tr('remove')+'?',tr('unsaved'),tr('remove'),run);else run();
+}
+$('undo').onclick=()=>{
+  if(!trash||!canChange())return;
+  students.splice(trash.index,0,trash.row);
+  if(editing>=trash.index)editing++;
+  trash=null;persist();renderList();
+};
+$('clear').onclick=()=>{
+  if(canChange())ask(tr('removeAll'),tr('lost'),tr('clear'),()=>{
+    students=[];trash=null;resetForm();persist();renderList();
+  });
+};
+function renderList(){
+  const n=students.length;
+  $('size').textContent=$('mobileSize').textContent=n;
+  $('jump').setAttribute('aria-label',tr('list')+' · '+n);
+  $('listTools').hidden=$('jump').hidden=$('summary').hidden=$('newStudent').hidden=!n;
+  $('empty').hidden=n!==0;
+  $('undoPanel').hidden=!trash;
+  $('undoMessage').textContent=tr('removed');
+  let total=0;
+  const list=document.createDocumentFragment();
+  students.forEach((student,i)=>{
+    const r=calculate(student);
+    total+=r.mark;
+    const li=node('li','person'+(i===editing?' editing':''));
+    const info=node('div','who'),name=node('button','',student.name);
+    name.type='button';name.onclick=()=>edit(i);name.title=tr('edit');
+    info.append(name,node('p','',tr('score')+' '+fixed(r.mean)+' · '+tr('count').toLowerCase()+' '+r.count));
+    const grade=node('span','grade',r.mark);
+    grade.dataset.mark=r.mark;grade.title=tr('quarter');grade.setAttribute('role','img');
+    grade.setAttribute('aria-label',tr('quarter')+' '+r.mark);
+    const buttons=node('div','rowActions');
+    const pencil=button('edit','plain',()=>edit(i)),bin=button('bin','plain remove',()=>remove(i));
+    describe(pencil,tr('edit')+' · '+student.name);describe(bin,tr('remove')+' · '+student.name);
+    buttons.append(pencil,bin);li.append(info,grade,buttons);list.append(li);
+  });
+  $('rosterList').replaceChildren(list);
+  $('classMean').textContent=n?fixed(total/n):'—';
+  privacy();
+}
+function buildPrint(){
+  const rows=document.createDocumentFragment();
+  students.forEach((s,i)=>{
+    const r=calculate(s),row=node('tr');
+    for(const value of [i+1,s.name,r.a.count,r.b.count,fixed(r.mean),r.mark])row.append(node('td','',value));
+    rows.append(row);
+  });
+  $('printRows').replaceChildren(rows);
+  $('printSummary').textContent=tr('classAverage')+' · '+$('classMean').textContent;
+}
+$('print').onclick=()=>{buildPrint();window.print()};
+window.addEventListener('beforeprint',buildPrint);
+window.addEventListener('afterprint',()=>$('printRows').replaceChildren());
+$('name').oninput=()=>{clearNameError();refresh()};
+$('entry').addEventListener('submit',event=>{
+  event.preventDefault();
+  if(!canChange())return;
+  const row=readRow();
+  if(!row.name){
+    $('nameNote').textContent=tr('askName');$('nameNote').hidden=false;
+    $('name').setAttribute('aria-invalid','true');$('name').focus();return;
+  }
+  const invalid=$('entry').querySelector('.step input:invalid');
+  if(invalid){
+    if($('paper').contains(invalid))$('paper').open=true;
+    countError('invalid');invalid.focus();return;
+  }
+  if(!validRow(row)){
+    countError('askCount');$('ordinary-5').focus();return;
+  }
+  const fresh=editing===-1,index=fresh?students.length:editing;
+  students[index]=row;
+  trash=null;persist();resetForm();renderList();notify(tr(fresh?'added':'edited'));
+  if(matchMedia('(max-width:780px)').matches){
+    document.activeElement?.blur();
+    if(students.length<=3)$('roster').scrollIntoView({block:'nearest'});
+    else $('rosterList').children[index].scrollIntoView({block:'center'});
+  }else{
+    $('name').focus({preventScroll:true});
+  }
+});
+$('reset').onclick=()=>ask(tr('resetAsk'),tr('unsaved'),tr('reset'),()=>{resetForm();focusEntry()});
+$('cancel').onclick=()=>{resetForm();renderList()};
+$('toForm').onclick=()=>focusEntry();
+$('language').onclick=()=>{
+  language=language==='ru'?'ky':'ru';
+  try{localStorage.setItem(langKey,language)}catch(error){/* Доступен текущий сеанс. */}
+  $('message').hidden=true;refreshCaptions();
+};
+loadList();
+buildCounters();
+refreshCaptions();
+})();
+</script>
+</body>
+</html>

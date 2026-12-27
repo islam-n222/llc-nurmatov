@@ -8,15 +8,16 @@ const put=(k,v)=>{try{localStorage.setItem(k,v);return true}catch{return false}}
 const normalized=s=>s.toLocaleLowerCase().trim();
 function filter(catalog){
  const search=one('[data-search]',catalog),select=one('[data-filter]',catalog),empty=one('[data-no-results]',catalog);
- const cards=all('[data-kind]',catalog);
+ const cards=all('[data-kind]',catalog),favorites=one('[data-favorites-only]',catalog),sort=one('[data-sort]',catalog),items=one('[data-items]',catalog);
  const update=()=>{
   const q=normalized(search.value),kind=select.value;
   let n=0;for(const card of cards){
-   const match=(kind==='all'||kind===card.dataset.kind)&&normalized(card.textContent).includes(q);
+   const match=(kind==='all'||kind===card.dataset.kind)&&normalized(card.textContent).includes(q)&&(!favorites?.checked||card.dataset.favoriteActive==='true');
    card.hidden=!match;if(match)n++;
   }empty.hidden=n!==0;
+  if(sort&&items){const sorted=[...cards].sort((a,b)=>{const pinned=Number(b.dataset.pinned==='true')-Number(a.dataset.pinned==='true');if(pinned)return pinned;if(sort.value==='az')return d(a.dataset.titleKey).localeCompare(d(b.dataset.titleKey),lang());const dates=(a.dataset.date||'').localeCompare(b.dataset.date||'');return sort.value==='oldest'?dates:-dates});for(const card of sorted)items.appendChild(card);}
  };
- search.addEventListener('input',update);select.addEventListener('change',update);
+ search.addEventListener('input',update);select.addEventListener('change',update);favorites?.addEventListener('change',update);sort?.addEventListener('change',update);document.addEventListener('ln:favorites',update);
  document.addEventListener('ln:language',update);update();
 }
 all('[data-catalog]').forEach(filter);

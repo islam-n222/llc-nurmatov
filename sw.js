@@ -1,0 +1,33 @@
+const VERSION="ln-v2-54-20261227";
+const FILES=["404.html","about/index.html","admin/index.html","assets/css/site.css","assets/fonts/inter-bold.ttf","assets/fonts/inter-regular.ttf","assets/js/content.js","assets/js/enhancements.js","assets/js/math.js","assets/js/preferences.js","assets/js/pwa.js","assets/js/site.js","assets/js/tools.js","assets/js/translations.js","assets/logo/orbit.svg","assets/pwa/grade-qr.svg","assets/pwa/icon-192.png","assets/pwa/icon-512.png","better-you/index.html","better-you/lifehacks/index.html","better-you/lifehacks/small-list/index.html","better-you/psychology/index.html","better-you/psychology/pause/index.html","better-you/self-development/daily-step/index.html","better-you/self-development/index.html","better-you/spirituality/index.html","better-you/spirituality/values/index.html","contacts/index.html","downloads/files/LLC-Nurmatov-grades.html","downloads/grade-journal/index.html","downloads/index.html","grades.html","index.html","lang/en.json","lang/ky.json","lang/ru.json","manifest.webmanifest","news/index.html","news/llc-nurmatov-2/index.html","offline.html","projects/grade-journal/index.html","projects/index.html","projects/llc-nurmatov/index.html","projects/willowbrook/index.html","tools/area/index.html","tools/budget/index.html","tools/convert/index.html","tools/grades/index.html","tools/index.html","tools/ohm/index.html","tools/percent/index.html","tools/planner/index.html","tools/sleep/index.html","tools/yield/index.html"];
+const scope=self.registration.scope;
+const cacheName=VERSION+'-'+new URL(scope).pathname;
+const allowed=new Set(FILES.map(p=>new URL(p,scope).href));
+self.addEventListener('install',event=>event.waitUntil((async()=>{
+ const cache=await caches.open(cacheName);
+ await cache.addAll([...allowed].map(url=>new Request(url,{cache:'reload'})));
+ await self.skipWaiting();
+})()));
+self.addEventListener('activate',event=>event.waitUntil((async()=>{
+ const suffix='-'+new URL(scope).pathname;
+ for(const key of await caches.keys())if(key.startsWith('ln-v2-')&&key.endsWith(suffix)&&key!==cacheName)await caches.delete(key);
+ await self.clients.claim();
+})()));
+function canonical(url){
+ const u=new URL(url);if(!u.href.startsWith(scope))return null;
+ u.hash='';u.search='';
+ if(u.pathname.endsWith('/'))u.pathname+='index.html';
+ return allowed.has(u.href)?u.href:null;
+}
+self.addEventListener('fetch',event=>{
+ const req=event.request;if(req.method!=='GET'||!req.url.startsWith(scope))return;
+ const key=canonical(req.url);
+ if(req.mode==='navigate'){
+  event.respondWith((async()=>{
+   const cache=await caches.open(cacheName);
+   try{const response=await fetch(req);if(response.ok)return response;return (key&&await cache.match(key))||response}
+   catch{return (key&&await cache.match(key))||await cache.match(new URL('offline.html',scope).href)||Response.error()}
+  })());return;
+ }
+ if(key)event.respondWith((async()=>{const cache=await caches.open(cacheName);return (await cache.match(key))||fetch(req)})());
+});
