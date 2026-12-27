@@ -49,5 +49,30 @@
     "version": "1.0 (2) · Android 14+ · 23.46 MB",
     "releaseUrl": "https://github.com/islam-n222/llc-nurmatov/releases/download/willowbrook-1.0-2/Willowbrook-Time-Management-1.0-2.apk",
     "sha256": "1e016978e308a20aad85507c5785b3c1ad08d06d39dae8059b61b12c36a40dfd"
+  },
+  {
+    "id": "willowbrook-guide",
+    "category": "documents",
+    "status": "published",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "Willowbrook Time Management — руководство пользователя",
+      "en": "Willowbrook Time Management — user guide",
+      "ky": "Willowbrook Time Management — колдонуучу үчүн нускама"
+    },
+    "summary": {
+      "ru": "Пошаговые инструкции со скриншотами на русском и английском. В каждом PDF 36 страниц и интерактивное оглавление.",
+      "en": "Step-by-step instructions with screenshots in English and Russian. Each 36-page PDF includes a clickable table of contents.",
+      "ky": "Орус жана англис тилдериндеги сүрөттүү нускамалар. Ар бир PDF файлында 36 бет бар. Мазмундан керектүү бөлүмгө түз өтө аласыз."
+    },
+    "body": {
+      "ru": "Нажмите **«Открыть»**, чтобы читать в браузере, или **«Скачать»**, чтобы сохранить PDF на устройстве.\n\nНа второй странице выберите нужную тему. Например, таймеры описаны на странице **12**, хронометраж — на **24**, отчёты и экспорт — на **29**.",
+      "en": "Choose **Open** to read in your browser or **Download** to save a copy for offline use.\n\nUse the contents on page 2 to jump to a topic. Stage timers start on page **12**, time studies on page **24**, and reports and exports on page **29**.",
+      "ky": "Браузерден окуу үчүн **«Ачуу»**, түзмөккө сактоо үчүн **«Жүктөп алуу»** баскычын басыңыз.\n\nЭкинчи беттеги мазмундан керектүү бөлүмдү тандаңыз. Таймерлер **12-беттен**, убакытты өлчөө **24-беттен**, отчёттор жана экспорт **29-беттен** башталат."
+    },
+    "cover": "",
+    "stage": "available",
+    "version": "1.0 · PDF · RU / EN",
+    "releaseUrl": ""
   }
 ]

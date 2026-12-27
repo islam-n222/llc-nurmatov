@@ -73,6 +73,29 @@ function markdown(container,source){
  flush();
 }
 function setText(e,k){if(e){e.dataset.i18n=k;e.textContent=tr(k)}}
+function willowbrookGuides(box,standalone){
+ const group=el('section','willowbrook-guides');
+ if(!standalone)group.append(i18('h2','willowGuideHeading'));
+ const grid=el('div','guide-grid');
+ for(const [code,name,info] of [['ru','Русский','willowGuideRu'],['en','English','willowGuideEn']]){
+  const filename='willowbrook-guide-'+code+'.pdf';
+  const tile=el('div','guide-tile'),cover=el('img');
+  cover.src=url('assets/media/willowbrook-guide-'+code+'.jpg');cover.alt='';cover.width=64;cover.height=90;
+  const text=el('div'),title=el('strong','',name),buttons=el('div','guide-links');
+  title.lang=code;title.id='guide-language-'+code;
+  for(const save of [false,true]){
+   const a=i18('a',save?'willowGuideSave':'willowGuideOpen','text-link');
+   a.href=url('downloads/files/'+filename);a.hreflang=code;a.type='application/pdf';
+   a.id='guide-'+code+(save?'-save':'-read');
+   a.setAttribute('aria-labelledby',a.id+' '+title.id);
+   if(save)a.download=filename;
+   else{a.target='_blank';a.rel='noopener noreferrer'}
+   buttons.append(a);
+  }
+  text.append(title,i18('span',info,'guide-size'),buttons);tile.append(cover,text);grid.append(tile);
+ }
+ group.append(grid);one('.page-heading',box).append(group);
+}
 function willowbrookRelease(box,actions,file){
  const heading=one('.page-heading',box);
  const version=el('p','notice');
@@ -118,10 +141,15 @@ function renderDetail(box){
   if(row.id==='willowbrook')actions.append(link('downloads/index.html','downloads','button primary'));
   if(row.id==='llc-nurmatov')actions.append(link('news/index.html','news','button primary'));
  }
- if(!app&&kind==='downloads'&&row.stage==='available'&&row.releaseUrl){
+ const guidePage=kind==='downloads'&&row.id==='willowbrook-guide';
+ if((app||guidePage)&&records.downloads?.some(x=>x.id==='willowbrook-guide'&&x.status==='published'&&x.stage==='available')){
+  willowbrookGuides(box,guidePage);
+  if(guidePage)actions.append(link('projects/willowbrook/index.html','willow','button'));
+ }
+ if(!app&&!guidePage&&kind==='downloads'&&row.stage==='available'&&row.releaseUrl){
   const a=el('a','button primary');a.href=row.releaseUrl;a.rel='noopener noreferrer';a.dataset.downloadId=row.id;a.append(i18('span','cmsReleaseOpen'),document.createTextNode(' ↗'));actions.append(a);const counter=el('p','notice');const total=el('strong','','0');total.dataset.downloadCount='';counter.append(i18('span','localDownloads'),document.createTextNode(': '),total);actions.append(counter);
  }
- if(!file&&row.version){const p=el('p','notice');p.append(i18('span','version'),document.createTextNode(': '+row.version));actions.append(p)}
+ if(!file&&!guidePage&&row.version){const p=el('p','notice');p.append(i18('span','version'),document.createTextNode(': '+row.version));actions.append(p)}
  const related=one('[data-cms-list]',box);if(related){related.dataset.cmsExclude=row.id;renderList(related)}
 }
 async function get(path){

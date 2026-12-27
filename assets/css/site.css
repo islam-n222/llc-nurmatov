@@ -41,3 +41,14 @@
 .willowbrook-check summary{cursor:pointer;width:fit-content}
 .willowbrook-check code{display:block;overflow-wrap:anywhere;margin-top:8px;user-select:all}
 @media(max-width:550px){.willowbrook-actions .button{width:100%;padding-inline:10px}}
+
+.willowbrook-guides{max-width:800px;margin-top:24px}
+.willowbrook-guides h2{font-size:1.15rem;line-height:1.35;margin-bottom:12px}
+.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr));gap:14px}
+.guide-tile{display:flex;align-items:center;gap:16px;padding:16px 16px 10px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.guide-tile img{flex:none;border-radius:5px;border:1px solid var(--line);align-self:flex-start}
+.guide-size{display:block;font-size:.84rem;color:var(--muted);margin-top:3px}
+.guide-links{display:flex;align-items:center;gap:0 20px;flex-wrap:wrap}
+.guide-links a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.guide-links a:hover{text-decoration-thickness:2px}
+@media(max-width:390px){.guide-tile{gap:12px;padding:12px 10px 6px}.guide-tile img{width:52px;height:auto}.guide-links{column-gap:14px}}

@@ -86,11 +86,11 @@
   "toolsIntro": "Practical tools you can use directly in your browser.",
   "online": "Online tools",
   "coming": "Planned",
-  "downloadIntro": "Download the Android app or the offline grade journal for your browser. Each download includes instructions.",
+  "downloadIntro": "Download Willowbrook for Android, the PDF user guide or the offline grade journal for your browser.",
   "apps": "Apps",
   "documents": "Documents",
   "guides": "Guides",
-  "guidesDesc": "Guides will be added together with finished projects.",
+  "guidesDesc": "Step-by-step instructions with screenshots in English and Russian. Each 36-page PDF includes a clickable table of contents.",
   "newsIntro": "Project updates and the development of LLC Nurmatov.",
   "siteNews": "LLC Nurmatov 2.0: a new architecture",
   "siteNewsDesc": "Development has begun on the new site, with separate sections, adaptive layouts and three languages.",
@@ -373,5 +373,10 @@
   "privacyHostingTitle": "Hosting and third-party services",
   "privacyHostingText": "The site is hosted on GitHub Pages. Hosting and external services may process technical data under their own terms.",
   "willowDownload": "Download APK",
-  "willowPrivacy": "Privacy policy"
+  "willowPrivacy": "Privacy policy",
+  "willowGuideHeading": "User guide",
+  "willowGuideOpen": "Open",
+  "willowGuideSave": "Download",
+  "willowGuideRu": "PDF · 36 pages · 8.88 MB",
+  "willowGuideEn": "PDF · 36 pages · 8.76 MB"
 }

@@ -52,5 +52,11 @@ console.log('PASS: 3 matching dictionaries, '+files.length+' precache files, man
  assert.equal((await get('not-cached/')).url,base+'offline.html');
  assert.equal((await get('assets/js/math.js','same-origin')).source,'cache');
  assert.equal(await get('unknown.js','same-origin'),null);
+ for(const language of ['ru','en']){
+  const pdf='downloads/files/willowbrook-guide-'+language+'.pdf';
+  assert(!files.includes(pdf));
+  assert.equal(await get(pdf),null);
+  assert(fs.readFileSync(path.join(root,pdf)).subarray(0,5).equals(Buffer.from('%PDF-')));
+ }
  console.log('PASS: precache install and simulated offline navigation, fallback and assets.');
 })().catch(e=>{console.error(e);process.exitCode=1});

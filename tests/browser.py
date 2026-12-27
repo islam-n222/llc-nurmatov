@@ -156,6 +156,33 @@ def interactions(browser, base):
         p.locator('nav a[href="#en"]').click()
         expect(p.locator("article#en")).to_be_visible()
         print("PASS: Willowbrook project, download, 3 site languages and bilingual privacy", flush=True)
+    # The same public PDFs are available from the app and the document catalogue.
+    open_page(p,base,"downloads/index.html")
+    p.locator("[data-filter]").select_option("documents")
+    guides=p.locator('[data-items] a[href$="?id=willowbrook-guide"]')
+    expect(guides).to_be_visible()
+    guides.click()
+    expect(p.locator(".willowbrook-guides")).to_be_visible()
+    for path in ("downloads/read/index.html?id=willowbrook-guide","projects/willowbrook/index.html","downloads/read/index.html?id=willowbrook"):
+        open_page(p,base,path)
+        for code in ("ru","en"):
+            name=f"willowbrook-guide-{code}.pdf"
+            href=base+"downloads/files/"+name
+            view=p.locator(f"#guide-{code}-read")
+            save=p.locator(f"#guide-{code}-save")
+            expect(view).to_be_visible()
+            expect(save).to_be_visible()
+            expect(view).to_have_attribute("href",href)
+            expect(save).to_have_attribute("href",href)
+            expect(save).to_have_attribute("download",name)
+            if path.endswith("willowbrook-guide"):
+                with p.expect_download() as pending:
+                    save.click()
+                item=pending.value
+                assert item.suggested_filename==name
+                assert item.path().read_bytes()==(ROOT/"downloads"/"files"/name).read_bytes()
+        assert p.evaluate("document.documentElement.scrollWidth <= document.documentElement.clientWidth+3")
+    print("PASS: both PDF guides match the site files on download, all three entry points",flush=True)
     open_page(p,base,"downloads/grade-journal/index.html")
     p.locator("[data-verify-file]").set_input_files(ROOT/"downloads/files/LLC-Nurmatov-grades.html")
     expect(p.locator("[data-hash-feedback]")).to_have_attribute("data-hash-key","hashMatch")
