@@ -1,0 +1,74 @@
+[
+  {
+    "id": "willowbrook",
+    "category": "android",
+    "status": "published",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "Willowbrook Time Management",
+      "en": "Willowbrook Time Management",
+      "ky": "Willowbrook Time Management"
+    },
+    "summary": {
+      "ru": "Android-приложение для замера времени и анализа производственных процессов.",
+      "en": "An Android app for timing and analysing production processes.",
+      "ky": "Өндүрүш процесстеринин убактысын өлчөө жана талдоо үчүн Android тиркеме."
+    },
+    "body": {
+      "ru": "Замеры времени по отдельным этапам производственного процесса.\n\nРаботники, продукция и единицы измерения в одном месте.\n\nСводки по этапам, партиям и среднему времени, включая PDF-отчёты в плане разработки.\n\nПубличный файл APK пока не размещён. Когда выпуск будет готов, он появится в разделе загрузок.",
+      "en": "Time individual stages of a production process.\n\nWorkers, products and units in one place.\n\nStage, batch and average-time summaries, with PDF reports on the development roadmap.\n\nA public APK has not been posted yet. When a release is ready, it will appear in Downloads.",
+      "ky": "Өндүрүш процессинин ар бир этабынын убактысын өлчөө.\n\nКызматкерлер, продукциялар жана өлчөө бирдиктери бир жерде.\n\nЭтаптар, партиялар жана орточо убакыт боюнча жыйынтыктар, PDF отчёттор иштеп чыгуу планында.\n\nАчык APK файлы азырынча жайгаштырыла элек. Чыгарылыш даяр болгондо Жүктөөлөр бөлүмүнө кошулат."
+    },
+    "cover": "",
+    "stage": "development",
+    "featured": true
+  },
+  {
+    "id": "llc-nurmatov",
+    "category": "web",
+    "status": "published",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "LLC Nurmatov 2.0",
+      "en": "LLC Nurmatov 2.0",
+      "ky": "LLC Nurmatov 2.0"
+    },
+    "summary": {
+      "ru": "Новая версия личной платформы: проекты, онлайн-инструменты и материалы для развития.",
+      "en": "A new personal platform for projects, online tools and personal growth.",
+      "ky": "Долбоорлор, онлайн куралдар жана өнүгүү материалдары үчүн жеке платформанын жаңы версиясы."
+    },
+    "body": {
+      "ru": "В новой структуре будут проекты, личное развитие, инструменты, загрузки, новости и контакты. Разработка ведётся отдельно от действующего сайта, чтобы не мешать его работе.\n\nСледующие этапы — завершение функций, настройка управления контентом и проверка перед публикацией.",
+      "en": "The new structure includes projects, personal growth, tools, downloads, news and contacts. Development takes place separately from the live site to avoid disrupting it.\n\nNext steps include completing functionality, setting up content management and testing before publication.",
+      "ky": "Жаңы түзүмгө долбоорлор, жеке өнүгүү, куралдар, жүктөөлөр, жаңылыктар жана байланыш кирет. Иштеп чыгуу учурдагы сайтка тоскоол болбош үчүн өзүнчө жүрөт.\n\nКийинки этаптар — функцияларды бүтүрүү, контентти башкарууну жөндөө жана жарыялоодон мурун текшерүү."
+    },
+    "cover": "",
+    "stage": "development",
+    "featured": false
+  },
+  {
+    "id": "grade-journal",
+    "category": "web",
+    "status": "published",
+    "date": "2026-12-22",
+    "title": {
+      "ru": "Калькулятор школьных оценок",
+      "en": "School grade calculator",
+      "ky": "Мектеп бааларын эсептөө"
+    },
+    "summary": {
+      "ru": "Введите количество оценок каждого вида, чтобы рассчитать средний балл и четвертную оценку.",
+      "en": "Enter the number of each grade to calculate the average and term grade.",
+      "ky": "Ар бир баанын санын киргизип, орточо баллды жана чейректик бааны эсептеңиз."
+    },
+    "body": {
+      "ru": "Инструмент сохранён в исходном виде на русском и кыргызском языках. Данные учеников остаются в браузере.",
+      "en": "The original tool is preserved in Russian and Kyrgyz. Student records stay in the browser.",
+      "ky": "Курал орусча жана кыргызча түп нускасында сакталды. Окуучулардын маалыматтары браузерде калат."
+    },
+    "cover": "",
+    "stage": "available",
+    "featured": false
+  }
+]

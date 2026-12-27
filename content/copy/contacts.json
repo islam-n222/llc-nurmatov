@@ -1,0 +1,17 @@
+{
+  "ru": {
+    "contactIntro": "Вопросы о проектах, обратная связь и предложения о сотрудничестве.",
+    "contactGitDesc": "Открытый репозиторий сайта и история изменений.",
+    "formPending": "Отправка через форму будет подключена позже. Сейчас можно подготовить текст обращения; он никуда не отправляется."
+  },
+  "en": {
+    "contactIntro": "Project questions, feedback and collaboration proposals.",
+    "contactGitDesc": "The public website repository and its change history.",
+    "formPending": "Form delivery will be connected later. You can prepare a message now; nothing is sent."
+  },
+  "ky": {
+    "contactIntro": "Долбоорлор боюнча суроолор, пикирлер жана кызматташуу сунуштары.",
+    "contactGitDesc": "Сайттын ачык репозиторийи жана өзгөртүүлөр тарыхы.",
+    "formPending": "Форма аркылуу жөнөтүү кийин кошулат. Азыр билдирүүнүн текстин даярдоого болот; эч жакка жөнөтүлбөйт."
+  }
+}

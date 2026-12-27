@@ -6,6 +6,7 @@ function applyLang(l){if(!valid.includes(l))l=detected; const d=window.LN_TRANSL
 document.querySelectorAll('[data-i18n]').forEach(e=>{const v=d[e.dataset.i18n];if(v)e.textContent=v});
 document.querySelectorAll('[data-label]').forEach(e=>{const v=d[e.dataset.label];if(v)e.setAttribute('aria-label',v)});
 document.querySelectorAll('[data-placeholder]').forEach(e=>{const v=d[e.dataset.placeholder];if(v)e.setAttribute('placeholder',v)});
+document.querySelectorAll('[data-cms-lang]').forEach(e=>{e.hidden=e.dataset.cmsLang!==l});
 document.title=(d[document.body.dataset.page]||'LLC Nurmatov')+' | LLC Nurmatov';document.dispatchEvent(new CustomEvent('ln:language',{detail:l}));}
 function applyTheme(v){if(!['auto','dark','light'].includes(v))v='auto';theme.value=v;if(v==='auto')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=v;}
 function close(){menu.setAttribute('aria-expanded','false');nav.classList.remove('open');menu.textContent='☰'}
@@ -14,5 +15,5 @@ theme.addEventListener('change',()=>{set('ln-theme',theme.value);applyTheme(them
 menu.addEventListener('click',()=>{if(nav.classList.contains('open'))close();else{menu.setAttribute('aria-expanded','true');nav.classList.add('open');menu.textContent='×'}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){close();menu.focus()}});
 nav.addEventListener('click',e=>{if(e.target.closest('a'))close()});window.addEventListener('resize',()=>{if(innerWidth>=1050)close()});
-applyLang(get('ln-language')||detected);applyTheme(get('ln-theme')||'auto');document.querySelector('#year').textContent=new Date().getFullYear();
+window.LN_REFRESH_SITE=(settings)=>{const configured=settings?.language;const defaultLanguage=valid.includes(configured)?configured:detected;const configuredTheme=['light','dark','auto'].includes(settings?.theme)?settings.theme:'auto';applyLang(get('ln-language')||defaultLanguage);applyTheme(get('ln-theme')||configuredTheme)};window.LN_REFRESH_SITE();document.querySelector('#year').textContent=new Date().getFullYear();
 })();

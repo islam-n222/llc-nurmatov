@@ -1,0 +1,4685 @@
+# LLC Nurmatov 2.0 — edit only development-v2 until publication.
+media:
+- name: images
+  label: Публичные изображения
+  input: assets/media
+  output: /llc-nurmatov/assets/media
+  extensions:
+  - jpg
+  - jpeg
+  - png
+  - webp
+  maxsize: 5MB
+  rename: safe
+content:
+- name: pages
+  label: Страницы
+  type: group
+  items:
+  - name: copy_home
+    label: Главная
+    type: file
+    path: content/copy/home.json
+    format: json
+    fields:
+    - name: ru
+      type: object
+      label: Русский
+      fields:
+      - name: welcome
+        type: text
+        label: Добро пожаловать
+        required: true
+      - name: tagline
+        type: text
+        label: Технологии. Развитие. Возможности.
+        required: true
+      - name: intro
+        type: text
+        label: Пространство для проектов, полезных инструментов и личного развития.
+        required: true
+      - name: directions
+        type: text
+        label: Основные направления
+        required: true
+      - name: featured
+        type: text
+        label: Избранный проект
+        required: true
+      - name: latest
+        type: text
+        label: Последние новости
+        required: true
+      - name: online
+        type: text
+        label: Онлайн-инструменты
+        required: true
+    - name: en
+      type: object
+      label: English
+      fields:
+      - name: welcome
+        type: text
+        label: Добро пожаловать
+        required: true
+      - name: tagline
+        type: text
+        label: Технологии. Развитие. Возможности.
+        required: true
+      - name: intro
+        type: text
+        label: Пространство для проектов, полезных инструментов и личного развития.
+        required: true
+      - name: directions
+        type: text
+        label: Основные направления
+        required: true
+      - name: featured
+        type: text
+        label: Избранный проект
+        required: true
+      - name: latest
+        type: text
+        label: Последние новости
+        required: true
+      - name: online
+        type: text
+        label: Онлайн-инструменты
+        required: true
+    - name: ky
+      type: object
+      label: Кыргызча
+      fields:
+      - name: welcome
+        type: text
+        label: Добро пожаловать
+        required: true
+      - name: tagline
+        type: text
+        label: Технологии. Развитие. Возможности.
+        required: true
+      - name: intro
+        type: text
+        label: Пространство для проектов, полезных инструментов и личного развития.
+        required: true
+      - name: directions
+        type: text
+        label: Основные направления
+        required: true
+      - name: featured
+        type: text
+        label: Избранный проект
+        required: true
+      - name: latest
+        type: text
+        label: Последние новости
+        required: true
+      - name: online
+        type: text
+        label: Онлайн-инструменты
+        required: true
+    operations:
+      create: false
+      delete: false
+  - name: copy_about
+    label: Обо мне
+    type: file
+    path: content/copy/about.json
+    format: json
+    fields:
+    - name: ru
+      type: object
+      label: Русский
+      fields:
+      - name: name
+        type: text
+        label: Ислам Нурматов
+        required: true
+      - name: bio
+        type: text
+        label: Разработки и практические идеи
+        required: true
+      - name: bioText
+        type: text
+        label: LLC Nurmatov — мой личный сайт о программных разработках, полезных онлайн-инструментах и п
+        required: true
+      - name: focus
+        type: text
+        label: Направления работы
+        required: true
+      - name: androidDesc
+        type: text
+        label: Мобильные приложения и автоматизация рабочих процессов.
+        required: true
+      - name: webDesc
+        type: text
+        label: Удобные сайты и доступные инструменты для повседневных задач.
+        required: true
+      - name: learningDesc
+        type: text
+        label: Обмен полезными знаниями и постепенное освоение новых навыков.
+        required: true
+      - name: goals
+        type: text
+        label: Мои цели
+        required: true
+      - name: goalsText
+        type: text
+        label: Создавать понятные цифровые решения, развивать собственные проекты и делиться опытом.
+        required: true
+    - name: en
+      type: object
+      label: English
+      fields:
+      - name: name
+        type: text
+        label: Ислам Нурматов
+        required: true
+      - name: bio
+        type: text
+        label: Разработки и практические идеи
+        required: true
+      - name: bioText
+        type: text
+        label: LLC Nurmatov — мой личный сайт о программных разработках, полезных онлайн-инструментах и п
+        required: true
+      - name: focus
+        type: text
+        label: Направления работы
+        required: true
+      - name: androidDesc
+        type: text
+        label: Мобильные приложения и автоматизация рабочих процессов.
+        required: true
+      - name: webDesc
+        type: text
+        label: Удобные сайты и доступные инструменты для повседневных задач.
+        required: true
+      - name: learningDesc
+        type: text
+        label: Обмен полезными знаниями и постепенное освоение новых навыков.
+        required: true
+      - name: goals
+        type: text
+        label: Мои цели
+        required: true
+      - name: goalsText
+        type: text
+        label: Создавать понятные цифровые решения, развивать собственные проекты и делиться опытом.
+        required: true
+    - name: ky
+      type: object
+      label: Кыргызча
+      fields:
+      - name: name
+        type: text
+        label: Ислам Нурматов
+        required: true
+      - name: bio
+        type: text
+        label: Разработки и практические идеи
+        required: true
+      - name: bioText
+        type: text
+        label: LLC Nurmatov — мой личный сайт о программных разработках, полезных онлайн-инструментах и п
+        required: true
+      - name: focus
+        type: text
+        label: Направления работы
+        required: true
+      - name: androidDesc
+        type: text
+        label: Мобильные приложения и автоматизация рабочих процессов.
+        required: true
+      - name: webDesc
+        type: text
+        label: Удобные сайты и доступные инструменты для повседневных задач.
+        required: true
+      - name: learningDesc
+        type: text
+        label: Обмен полезными знаниями и постепенное освоение новых навыков.
+        required: true
+      - name: goals
+        type: text
+        label: Мои цели
+        required: true
+      - name: goalsText
+        type: text
+        label: Создавать понятные цифровые решения, развивать собственные проекты и делиться опытом.
+        required: true
+    operations:
+      create: false
+      delete: false
+  - name: copy_better
+    label: Лучшая версия себя — тексты
+    type: file
+    path: content/copy/better.json
+    format: json
+    fields:
+    - name: ru
+      type: object
+      label: Русский
+      fields:
+      - name: betterIntro
+        type: text
+        label: Маленькие шаги сегодня — большие перемены завтра.
+        required: true
+      - name: thoughtText
+        type: text
+        label: Не обязательно менять всё сразу. Один осознанный шаг уже создаёт направление.
+        required: true
+      - name: daily2
+        type: text
+        label: Начните с дела, которое займёт несколько минут. Маленькое действие лучше бесконечного ожид
+        required: true
+      - name: daily3
+        type: text
+        label: Отмечайте не только результат, но и усилия, которые вы приложили.
+        required: true
+      - name: daily4
+        type: text
+        label: Новый день — возможность сделать ещё один шаг в выбранном направлении.
+        required: true
+      - name: lifehacksDesc
+        type: text
+        label: Практические решения на каждый день
+        required: true
+      - name: self-developmentDesc
+        type: text
+        label: Знания, дисциплина и привычки
+        required: true
+      - name: spiritualityDesc
+        type: text
+        label: Ценности и внутренний мир
+        required: true
+      - name: psychologyDesc
+        type: text
+        label: Эмоции, мышление и отношения
+        required: true
+    - name: en
+      type: object
+      label: English
+      fields:
+      - name: betterIntro
+        type: text
+        label: Маленькие шаги сегодня — большие перемены завтра.
+        required: true
+      - name: thoughtText
+        type: text
+        label: Не обязательно менять всё сразу. Один осознанный шаг уже создаёт направление.
+        required: true
+      - name: daily2
+        type: text
+        label: Начните с дела, которое займёт несколько минут. Маленькое действие лучше бесконечного ожид
+        required: true
+      - name: daily3
+        type: text
+        label: Отмечайте не только результат, но и усилия, которые вы приложили.
+        required: true
+      - name: daily4
+        type: text
+        label: Новый день — возможность сделать ещё один шаг в выбранном направлении.
+        required: true
+      - name: lifehacksDesc
+        type: text
+        label: Практические решения на каждый день
+        required: true
+      - name: self-developmentDesc
+        type: text
+        label: Знания, дисциплина и привычки
+        required: true
+      - name: spiritualityDesc
+        type: text
+        label: Ценности и внутренний мир
+        required: true
+      - name: psychologyDesc
+        type: text
+        label: Эмоции, мышление и отношения
+        required: true
+    - name: ky
+      type: object
+      label: Кыргызча
+      fields:
+      - name: betterIntro
+        type: text
+        label: Маленькие шаги сегодня — большие перемены завтра.
+        required: true
+      - name: thoughtText
+        type: text
+        label: Не обязательно менять всё сразу. Один осознанный шаг уже создаёт направление.
+        required: true
+      - name: daily2
+        type: text
+        label: Начните с дела, которое займёт несколько минут. Маленькое действие лучше бесконечного ожид
+        required: true
+      - name: daily3
+        type: text
+        label: Отмечайте не только результат, но и усилия, которые вы приложили.
+        required: true
+      - name: daily4
+        type: text
+        label: Новый день — возможность сделать ещё один шаг в выбранном направлении.
+        required: true
+      - name: lifehacksDesc
+        type: text
+        label: Практические решения на каждый день
+        required: true
+      - name: self-developmentDesc
+        type: text
+        label: Знания, дисциплина и привычки
+        required: true
+      - name: spiritualityDesc
+        type: text
+        label: Ценности и внутренний мир
+        required: true
+      - name: psychologyDesc
+        type: text
+        label: Эмоции, мышление и отношения
+        required: true
+    operations:
+      create: false
+      delete: false
+  - name: copy_tools
+    label: Инструменты
+    type: file
+    path: content/copy/tools.json
+    format: json
+    fields:
+    - name: ru
+      type: object
+      label: Русский
+      fields:
+      - name: toolsIntro
+        type: text
+        label: Практические инструменты, которые можно использовать прямо в браузере.
+        required: true
+      - name: gradeDesc2
+        type: text
+        label: Введите количество оценок каждого вида, чтобы рассчитать средний балл и четвертную оценку.
+        required: true
+      - name: gradeLang
+        type: text
+        label: Инструмент сохранён в исходном виде на русском и кыргызском языках. Данные учеников остают
+        required: true
+      - name: percentDesc
+        type: text
+        label: Узнайте процент от числа, сумму с надбавкой и сумму после скидки.
+        required: true
+      - name: convertDesc
+        type: text
+        label: Переводите единицы длины, массы, площади и объёма.
+        required: true
+      - name: budgetDesc
+        type: text
+        label: Посчитайте разницу доходов и расходов за выбранный период. Все суммы вводите в одной валют
+        required: true
+      - name: sleepDesc
+        type: text
+        label: Посчитайте длительность между временем засыпания и пробуждения. Без медицинских оценок и р
+        required: true
+      - name: ohmDesc
+        type: text
+        label: 'Учебный расчёт сопротивления и мощности по напряжению и току. Только теоретический пример '
+        required: true
+      - name: areaDesc
+        type: text
+        label: Узнайте площадь прямоугольника и приблизительное число упаковок плитки или покрытия.
+        required: true
+      - name: yieldDesc
+        type: text
+        label: Рассчитайте урожайность по собранной массе и площади участка.
+        required: true
+      - name: planDesc
+        type: text
+        label: Сравните свободное время с запланированными делами на день.
+        required: true
+    - name: en
+      type: object
+      label: English
+      fields:
+      - name: toolsIntro
+        type: text
+        label: Практические инструменты, которые можно использовать прямо в браузере.
+        required: true
+      - name: gradeDesc2
+        type: text
+        label: Введите количество оценок каждого вида, чтобы рассчитать средний балл и четвертную оценку.
+        required: true
+      - name: gradeLang
+        type: text
+        label: Инструмент сохранён в исходном виде на русском и кыргызском языках. Данные учеников остают
+        required: true
+      - name: percentDesc
+        type: text
+        label: Узнайте процент от числа, сумму с надбавкой и сумму после скидки.
+        required: true
+      - name: convertDesc
+        type: text
+        label: Переводите единицы длины, массы, площади и объёма.
+        required: true
+      - name: budgetDesc
+        type: text
+        label: Посчитайте разницу доходов и расходов за выбранный период. Все суммы вводите в одной валют
+        required: true
+      - name: sleepDesc
+        type: text
+        label: Посчитайте длительность между временем засыпания и пробуждения. Без медицинских оценок и р
+        required: true
+      - name: ohmDesc
+        type: text
+        label: 'Учебный расчёт сопротивления и мощности по напряжению и току. Только теоретический пример '
+        required: true
+      - name: areaDesc
+        type: text
+        label: Узнайте площадь прямоугольника и приблизительное число упаковок плитки или покрытия.
+        required: true
+      - name: yieldDesc
+        type: text
+        label: Рассчитайте урожайность по собранной массе и площади участка.
+        required: true
+      - name: planDesc
+        type: text
+        label: Сравните свободное время с запланированными делами на день.
+        required: true
+    - name: ky
+      type: object
+      label: Кыргызча
+      fields:
+      - name: toolsIntro
+        type: text
+        label: Практические инструменты, которые можно использовать прямо в браузере.
+        required: true
+      - name: gradeDesc2
+        type: text
+        label: Введите количество оценок каждого вида, чтобы рассчитать средний балл и четвертную оценку.
+        required: true
+      - name: gradeLang
+        type: text
+        label: Инструмент сохранён в исходном виде на русском и кыргызском языках. Данные учеников остают
+        required: true
+      - name: percentDesc
+        type: text
+        label: Узнайте процент от числа, сумму с надбавкой и сумму после скидки.
+        required: true
+      - name: convertDesc
+        type: text
+        label: Переводите единицы длины, массы, площади и объёма.
+        required: true
+      - name: budgetDesc
+        type: text
+        label: Посчитайте разницу доходов и расходов за выбранный период. Все суммы вводите в одной валют
+        required: true
+      - name: sleepDesc
+        type: text
+        label: Посчитайте длительность между временем засыпания и пробуждения. Без медицинских оценок и р
+        required: true
+      - name: ohmDesc
+        type: text
+        label: 'Учебный расчёт сопротивления и мощности по напряжению и току. Только теоретический пример '
+        required: true
+      - name: areaDesc
+        type: text
+        label: Узнайте площадь прямоугольника и приблизительное число упаковок плитки или покрытия.
+        required: true
+      - name: yieldDesc
+        type: text
+        label: Рассчитайте урожайность по собранной массе и площади участка.
+        required: true
+      - name: planDesc
+        type: text
+        label: Сравните свободное время с запланированными делами на день.
+        required: true
+    operations:
+      create: false
+      delete: false
+  - name: copy_downloads
+    label: Загрузки — тексты
+    type: file
+    path: content/copy/downloads.json
+    format: json
+    fields:
+    - name: ru
+      type: object
+      label: Русский
+      fields:
+      - name: downloadIntro
+        type: text
+        label: Здесь будут размещаться готовые приложения, инструкции и другие файлы.
+        required: true
+      - name: gradeReq
+        type: text
+        label: Браузер с поддержкой JavaScript. Для списка учеников нужна возможность локального хранения
+        required: true
+      - name: gradeGuide
+        type: text
+        label: Скачайте HTML, откройте в браузере, укажите количество оценок. Печать / PDF доступна в жур
+        required: true
+      - name: fileIssueDesc
+        type: text
+        label: Если файл не открывается, попробуйте другой браузер. О проблемах можно рассказать через ра
+        required: true
+    - name: en
+      type: object
+      label: English
+      fields:
+      - name: downloadIntro
+        type: text
+        label: Здесь будут размещаться готовые приложения, инструкции и другие файлы.
+        required: true
+      - name: gradeReq
+        type: text
+        label: Браузер с поддержкой JavaScript. Для списка учеников нужна возможность локального хранения
+        required: true
+      - name: gradeGuide
+        type: text
+        label: Скачайте HTML, откройте в браузере, укажите количество оценок. Печать / PDF доступна в жур
+        required: true
+      - name: fileIssueDesc
+        type: text
+        label: Если файл не открывается, попробуйте другой браузер. О проблемах можно рассказать через ра
+        required: true
+    - name: ky
+      type: object
+      label: Кыргызча
+      fields:
+      - name: downloadIntro
+        type: text
+        label: Здесь будут размещаться готовые приложения, инструкции и другие файлы.
+        required: true
+      - name: gradeReq
+        type: text
+        label: Браузер с поддержкой JavaScript. Для списка учеников нужна возможность локального хранения
+        required: true
+      - name: gradeGuide
+        type: text
+        label: Скачайте HTML, откройте в браузере, укажите количество оценок. Печать / PDF доступна в жур
+        required: true
+      - name: fileIssueDesc
+        type: text
+        label: Если файл не открывается, попробуйте другой браузер. О проблемах можно рассказать через ра
+        required: true
+    operations:
+      create: false
+      delete: false
+  - name: copy_contacts
+    label: Контакты
+    type: file
+    path: content/copy/contacts.json
+    format: json
+    fields:
+    - name: ru
+      type: object
+      label: Русский
+      fields:
+      - name: contactIntro
+        type: text
+        label: Вопросы о проектах, обратная связь и предложения о сотрудничестве.
+        required: true
+      - name: contactGitDesc
+        type: text
+        label: Открытый репозиторий сайта и история изменений.
+        required: true
+      - name: formPending
+        type: text
+        label: 'Отправка через форму будет подключена позже. Сейчас можно подготовить текст обращения; он '
+        required: true
+    - name: en
+      type: object
+      label: English
+      fields:
+      - name: contactIntro
+        type: text
+        label: Вопросы о проектах, обратная связь и предложения о сотрудничестве.
+        required: true
+      - name: contactGitDesc
+        type: text
+        label: Открытый репозиторий сайта и история изменений.
+        required: true
+      - name: formPending
+        type: text
+        label: 'Отправка через форму будет подключена позже. Сейчас можно подготовить текст обращения; он '
+        required: true
+    - name: ky
+      type: object
+      label: Кыргызча
+      fields:
+      - name: contactIntro
+        type: text
+        label: Вопросы о проектах, обратная связь и предложения о сотрудничестве.
+        required: true
+      - name: contactGitDesc
+        type: text
+        label: Открытый репозиторий сайта и история изменений.
+        required: true
+      - name: formPending
+        type: text
+        label: 'Отправка через форму будет подключена позже. Сейчас можно подготовить текст обращения; он '
+        required: true
+    operations:
+      create: false
+      delete: false
+- name: catalogs
+  label: Материалы
+  type: group
+  items:
+  - name: projects
+    label: Проекты
+    type: file
+    path: content/projects.json
+    format: json
+    fields:
+    - name: id
+      type: string
+      label: Постоянный ID (латиница)
+      required: true
+      pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      description: 'Уникальный ID. Не меняйте после публикации: он входит в ссылку и закладки.'
+    - name: status
+      type: select
+      label: Видимость
+      required: true
+      options:
+        values:
+        - value: draft
+          label: Черновик — публичный репозиторий!
+        - value: sample
+          label: Пример
+        - value: published
+          label: Показывать на сайте
+      default: draft
+    - name: category
+      type: select
+      label: Категория
+      required: true
+      options:
+        values:
+        - value: android
+          label: Android
+        - value: web
+          label: Веб
+      default: android
+    - name: date
+      type: string
+      label: Дата (ГГГГ-ММ-ДД)
+      required: true
+      pattern: ^\d{4}-\d{2}-\d{2}$
+    - name: title
+      type: object
+      label: Заголовок
+      fields:
+      - name: ru
+        type: string
+        label: Русский
+        required: true
+      - name: en
+        type: string
+        label: English
+        required: true
+      - name: ky
+        type: string
+        label: Кыргызча
+        required: true
+    - name: summary
+      type: object
+      label: Краткое описание
+      fields:
+      - name: ru
+        type: text
+        label: Русский
+        required: true
+      - name: en
+        type: text
+        label: English
+        required: true
+      - name: ky
+        type: text
+        label: Кыргызча
+        required: true
+    - name: body
+      type: object
+      label: Материал (Markdown)
+      fields:
+      - name: ru
+        type: rich-text
+        label: Русский
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: en
+        type: rich-text
+        label: English
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: ky
+        type: rich-text
+        label: Кыргызча
+        required: true
+        options:
+          format: markdown
+          media: false
+    - name: cover
+      type: image
+      label: Обложка
+      options:
+        media: images
+    - name: stage
+      type: select
+      label: Состояние
+      required: true
+      options:
+        values:
+        - value: development
+          label: В разработке
+        - value: available
+          label: Доступно
+      default: development
+    - name: featured
+      type: boolean
+      label: Избранный на главной
+      default: false
+    operations:
+      create: false
+      delete: false
+    list: true
+  - name: articles
+    label: Лучшая версия себя — статьи
+    type: file
+    path: content/articles.json
+    format: json
+    fields:
+    - name: id
+      type: string
+      label: Постоянный ID (латиница)
+      required: true
+      pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      description: 'Уникальный ID. Не меняйте после публикации: он входит в ссылку и закладки.'
+    - name: status
+      type: select
+      label: Видимость
+      required: true
+      options:
+        values:
+        - value: draft
+          label: Черновик — публичный репозиторий!
+        - value: sample
+          label: Пример
+        - value: published
+          label: Показывать на сайте
+      default: draft
+    - name: category
+      type: select
+      label: Категория
+      required: true
+      options:
+        values:
+        - value: lifehacks
+          label: Лайфхаки
+        - value: self-development
+          label: Саморазвитие
+        - value: spirituality
+          label: Духовность
+        - value: psychology
+          label: Психология
+      default: lifehacks
+    - name: date
+      type: string
+      label: Дата (ГГГГ-ММ-ДД)
+      required: true
+      pattern: ^\d{4}-\d{2}-\d{2}$
+    - name: title
+      type: object
+      label: Заголовок
+      fields:
+      - name: ru
+        type: string
+        label: Русский
+        required: true
+      - name: en
+        type: string
+        label: English
+        required: true
+      - name: ky
+        type: string
+        label: Кыргызча
+        required: true
+    - name: summary
+      type: object
+      label: Краткое описание
+      fields:
+      - name: ru
+        type: text
+        label: Русский
+        required: true
+      - name: en
+        type: text
+        label: English
+        required: true
+      - name: ky
+        type: text
+        label: Кыргызча
+        required: true
+    - name: body
+      type: object
+      label: Материал (Markdown)
+      fields:
+      - name: ru
+        type: rich-text
+        label: Русский
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: en
+        type: rich-text
+        label: English
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: ky
+        type: rich-text
+        label: Кыргызча
+        required: true
+        options:
+          format: markdown
+          media: false
+    - name: cover
+      type: image
+      label: Обложка
+      options:
+        media: images
+    operations:
+      create: false
+      delete: false
+    list: true
+  - name: news
+    label: Новости
+    type: file
+    path: content/news.json
+    format: json
+    fields:
+    - name: id
+      type: string
+      label: Постоянный ID (латиница)
+      required: true
+      pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      description: 'Уникальный ID. Не меняйте после публикации: он входит в ссылку и закладки.'
+    - name: status
+      type: select
+      label: Видимость
+      required: true
+      options:
+        values:
+        - value: draft
+          label: Черновик — публичный репозиторий!
+        - value: sample
+          label: Пример
+        - value: published
+          label: Показывать на сайте
+      default: draft
+    - name: category
+      type: select
+      label: Категория
+      required: true
+      options:
+        values:
+        - value: updates
+          label: Обновления сайта
+        - value: projects
+          label: Проекты
+      default: updates
+    - name: date
+      type: string
+      label: Дата (ГГГГ-ММ-ДД)
+      required: true
+      pattern: ^\d{4}-\d{2}-\d{2}$
+    - name: title
+      type: object
+      label: Заголовок
+      fields:
+      - name: ru
+        type: string
+        label: Русский
+        required: true
+      - name: en
+        type: string
+        label: English
+        required: true
+      - name: ky
+        type: string
+        label: Кыргызча
+        required: true
+    - name: summary
+      type: object
+      label: Краткое описание
+      fields:
+      - name: ru
+        type: text
+        label: Русский
+        required: true
+      - name: en
+        type: text
+        label: English
+        required: true
+      - name: ky
+        type: text
+        label: Кыргызча
+        required: true
+    - name: body
+      type: object
+      label: Материал (Markdown)
+      fields:
+      - name: ru
+        type: rich-text
+        label: Русский
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: en
+        type: rich-text
+        label: English
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: ky
+        type: rich-text
+        label: Кыргызча
+        required: true
+        options:
+          format: markdown
+          media: false
+    - name: cover
+      type: image
+      label: Обложка
+      options:
+        media: images
+    - name: pinned
+      type: boolean
+      label: Закрепить
+      default: false
+    operations:
+      create: false
+      delete: false
+    list: true
+  - name: downloads
+    label: Загрузки и релизы
+    type: file
+    path: content/downloads.json
+    format: json
+    fields:
+    - name: id
+      type: string
+      label: Постоянный ID (латиница)
+      required: true
+      pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+      description: 'Уникальный ID. Не меняйте после публикации: он входит в ссылку и закладки.'
+    - name: status
+      type: select
+      label: Видимость
+      required: true
+      options:
+        values:
+        - value: draft
+          label: Черновик — публичный репозиторий!
+        - value: sample
+          label: Пример
+        - value: published
+          label: Показывать на сайте
+      default: draft
+    - name: category
+      type: select
+      label: Категория
+      required: true
+      options:
+        values:
+        - value: apps
+          label: Приложения
+        - value: documents
+          label: Документы
+      default: apps
+    - name: date
+      type: string
+      label: Дата (ГГГГ-ММ-ДД)
+      required: true
+      pattern: ^\d{4}-\d{2}-\d{2}$
+    - name: title
+      type: object
+      label: Заголовок
+      fields:
+      - name: ru
+        type: string
+        label: Русский
+        required: true
+      - name: en
+        type: string
+        label: English
+        required: true
+      - name: ky
+        type: string
+        label: Кыргызча
+        required: true
+    - name: summary
+      type: object
+      label: Краткое описание
+      fields:
+      - name: ru
+        type: text
+        label: Русский
+        required: true
+      - name: en
+        type: text
+        label: English
+        required: true
+      - name: ky
+        type: text
+        label: Кыргызча
+        required: true
+    - name: body
+      type: object
+      label: Материал (Markdown)
+      fields:
+      - name: ru
+        type: rich-text
+        label: Русский
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: en
+        type: rich-text
+        label: English
+        required: true
+        options:
+          format: markdown
+          media: false
+      - name: ky
+        type: rich-text
+        label: Кыргызча
+        required: true
+        options:
+          format: markdown
+          media: false
+    - name: cover
+      type: image
+      label: Обложка
+      options:
+        media: images
+    - name: stage
+      type: select
+      label: Состояние
+      required: true
+      options:
+        values:
+        - value: development
+          label: В разработке
+        - value: available
+          label: Доступно
+      default: development
+    - name: version
+      type: string
+      label: Версия
+    - name: releaseUrl
+      type: string
+      label: Ссылка на публичный GitHub Release
+      description: 'Для доступного файла: HTTPS-ссылка на Releases вашего GitHub. Пустое поле не создаёт кнопку скачивания.'
+    operations:
+      create: false
+      delete: false
+    list: true
+- name: translations
+  label: Переводы интерфейса
+  type: group
+  items:
+  - name: lang_ru
+    label: Русский
+    type: file
+    path: lang/ru.json
+    format: json
+    fields:
+    - name: home
+      type: text
+      label: Главная
+      required: true
+    - name: about
+      type: text
+      label: Обо мне
+      required: true
+    - name: projects
+      type: text
+      label: Проекты
+      required: true
+    - name: better
+      type: text
+      label: Лучшая версия себя
+      required: true
+    - name: tools
+      type: text
+      label: Инструменты
+      required: true
+    - name: downloads
+      type: text
+      label: Загрузки
+      required: true
+    - name: news
+      type: text
+      label: Новости
+      required: true
+    - name: contacts
+      type: text
+      label: Контакты
+      required: true
+    - name: menu
+      type: text
+      label: Меню
+      required: true
+    - name: language
+      type: text
+      label: Язык сайта
+      required: true
+    - name: theme
+      type: text
+      label: Тема оформления
+      required: true
+    - name: auto
+      type: text
+      label: Авто
+      required: true
+    - name: dark
+      type: text
+      label: Тёмная
+      required: true
+    - name: light
+      type: text
+      label: Светлая
+      required: true
+    - name: explore
+      type: text
+      label: Смотреть проекты
+      required: true
+    - name: projectsDesc
+      type: text
+      label: Мои разработки и идеи
+      required: true
+    - name: betterDesc
+      type: text
+      label: Знания и развитие личности
+      required: true
+    - name: toolsDesc
+      type: text
+      label: Полезные онлайн-сервисы
+      required: true
+    - name: downloadsDesc
+      type: text
+      label: Приложения и материалы
+      required: true
+    - name: willowDesc
+      type: text
+      label: Android-приложение для замера времени и анализа производственных процессов.
+      required: true
+    - name: willowStatus
+      type: text
+      label: В разработке
+      required: true
+    - name: more
+      type: text
+      label: Подробнее
+      required: true
+    - name: noNews
+      type: text
+      label: Публикаций пока нет.
+      required: true
+    - name: allNews
+      type: text
+      label: Все новости
+      required: true
+    - name: lifehacks
+      type: text
+      label: Лайфхаки
+      required: true
+    - name: self-development
+      type: text
+      label: Саморазвитие
+      required: true
+    - name: spirituality
+      type: text
+      label: Духовность
+      required: true
+    - name: psychology
+      type: text
+      label: Психология
+      required: true
+    - name: pending
+      type: text
+      label: Раздел готовится к наполнению.
+      required: true
+    - name: back
+      type: text
+      label: Назад
+      required: true
+    - name: admin
+      type: text
+      label: Панель администратора
+      required: true
+    - name: adminDesc
+      type: text
+      label: Вход и редактирование контента будут выполняться в Pages CMS после подключения р
+      required: true
+    - name: adminLink
+      type: text
+      label: Открыть Pages CMS
+      required: true
+    - name: aboutDesc
+      type: text
+      label: Персональная страница Ислама Нурматова.
+      required: true
+    - name: contactsDesc
+      type: text
+      label: Контактные данные будут добавлены после согласования.
+      required: true
+    - name: noDownloads
+      type: text
+      label: Готовых файлов для скачивания пока нет.
+      required: true
+    - name: grade
+      type: text
+      label: Калькулятор школьных оценок
+      required: true
+    - name: gradeDesc
+      type: text
+      label: Перенос существующей таблицы запланирован на следующем этапе разработки инструме
+      required: true
+    - name: skip
+      type: text
+      label: Перейти к содержимому
+      required: true
+    - name: notFound
+      type: text
+      label: Страница не найдена
+      required: true
+    - name: search
+      type: text
+      label: Поиск
+      required: true
+    - name: searchHint
+      type: text
+      label: Введите название или ключевое слово
+      required: true
+    - name: category
+      type: text
+      label: Категория
+      required: true
+    - name: all
+      type: text
+      label: Все
+      required: true
+    - name: noResults
+      type: text
+      label: Ничего не найдено. Измените запрос или категорию.
+      required: true
+    - name: android
+      type: text
+      label: Android-разработка
+      required: true
+    - name: web
+      type: text
+      label: Веб-разработка
+      required: true
+    - name: learning
+      type: text
+      label: Обучение и развитие
+      required: true
+    - name: willow
+      type: text
+      label: Willowbrook Time Management
+      required: true
+    - name: siteProject
+      type: text
+      label: LLC Nurmatov 2.0
+      required: true
+    - name: siteProjectDesc
+      type: text
+      label: 'Новая версия личной платформы: проекты, онлайн-инструменты и материалы для разви'
+      required: true
+    - name: available
+      type: text
+      label: Доступно
+      required: true
+    - name: features
+      type: text
+      label: Возможности
+      required: true
+    - name: timers
+      type: text
+      label: Таймеры этапов
+      required: true
+    - name: timersDesc
+      type: text
+      label: Замеры времени по отдельным этапам производственного процесса.
+      required: true
+    - name: directories
+      type: text
+      label: Справочники
+      required: true
+    - name: directoriesDesc
+      type: text
+      label: Работники, продукция и единицы измерения в одном месте.
+      required: true
+    - name: reports
+      type: text
+      label: Отчёты
+      required: true
+    - name: reportsDesc
+      type: text
+      label: Сводки по этапам, партиям и среднему времени, включая PDF-отчёты в плане разрабо
+      required: true
+    - name: release
+      type: text
+      label: Выпуск приложения
+      required: true
+    - name: releaseDesc
+      type: text
+      label: Публичный файл APK пока не размещён. Когда выпуск будет готов, он появится в раз
+      required: true
+    - name: openGrade
+      type: text
+      label: Открыть журнал оценок
+      required: true
+    - name: coming
+      type: text
+      label: Запланировано
+      required: true
+    - name: apps
+      type: text
+      label: Приложения
+      required: true
+    - name: documents
+      type: text
+      label: Документы
+      required: true
+    - name: guides
+      type: text
+      label: Руководства
+      required: true
+    - name: guidesDesc
+      type: text
+      label: Инструкции будут добавляться вместе с готовыми проектами.
+      required: true
+    - name: newsIntro
+      type: text
+      label: Обновления проектов и развитие LLC Nurmatov.
+      required: true
+    - name: siteNews
+      type: text
+      label: 'LLC Nurmatov 2.0: новая архитектура'
+      required: true
+    - name: siteNewsDesc
+      type: text
+      label: Началась программная разработка новой версии сайта с отдельными разделами, адапт
+      required: true
+    - name: siteNewsBody
+      type: text
+      label: В новой структуре будут проекты, личное развитие, инструменты, загрузки, новости
+      required: true
+    - name: siteNewsNext
+      type: text
+      label: 'Следующие этапы — завершение функций, настройка управления контентом и проверка '
+      required: true
+    - name: updates
+      type: text
+      label: Обновления сайта
+      required: true
+    - name: date27
+      type: text
+      label: 27 декабря 2026
+      required: true
+    - name: draft
+      type: text
+      label: Пример материала
+      required: true
+    - name: read
+      type: text
+      label: Читать
+      required: true
+    - name: saved
+      type: text
+      label: Сохранённое
+      required: true
+    - name: bookmark
+      type: text
+      label: В закладки
+      required: true
+    - name: bookmarked
+      type: text
+      label: В закладках
+      required: true
+    - name: share
+      type: text
+      label: Копировать ссылку
+      required: true
+    - name: copied
+      type: text
+      label: Ссылка скопирована
+      required: true
+    - name: copyFail
+      type: text
+      label: Скопируйте ссылку из адресной строки.
+      required: true
+    - name: textSize
+      type: text
+      label: Размер текста
+      required: true
+    - name: normal
+      type: text
+      label: Обычный
+      required: true
+    - name: large
+      type: text
+      label: Крупный
+      required: true
+    - name: noSaved
+      type: text
+      label: Пока нет сохранённых материалов.
+      required: true
+    - name: contactGit
+      type: text
+      label: GitHub
+      required: true
+    - name: openGit
+      type: text
+      label: Открыть GitHub
+      required: true
+    - name: formTitle
+      type: text
+      label: Обратная связь
+      required: true
+    - name: yourName
+      type: text
+      label: Ваше имя
+      required: true
+    - name: email
+      type: text
+      label: Электронная почта
+      required: true
+    - name: message
+      type: text
+      label: Сообщение
+      required: true
+    - name: preview
+      type: text
+      label: Предпросмотр сообщения
+      required: true
+    - name: previewNotice
+      type: text
+      label: Предпросмотр — сообщение не отправлено.
+      required: true
+    - name: adminIntro
+      type: text
+      label: Переход к управлению сайтом через внешние сервисы. Эта страница не является защи
+      required: true
+    - name: cms
+      type: text
+      label: Контент в Pages CMS
+      required: true
+    - name: cmsDesc
+      type: text
+      label: Редактирование материалов будет доступно после настройки CMS и авторизации GitHu
+      required: true
+    - name: repo
+      type: text
+      label: Файлы и версии
+      required: true
+    - name: repoDesc
+      type: text
+      label: Исходный код, история обновлений и ветки в GitHub.
+      required: true
+    - name: stats
+      type: text
+      label: Статистика посещений
+      required: true
+    - name: statsDesc
+      type: text
+      label: Пока не подключена. Реальные данные появятся после настройки аналитики.
+      required: true
+    - name: backups
+      type: text
+      label: Резервные копии
+      required: true
+    - name: backupsDesc
+      type: text
+      label: История изменений хранится в GitHub. Автоматическое резервное копирование ещё пр
+      required: true
+    - name: thought
+      type: text
+      label: Мысль дня
+      required: true
+    - name: articles
+      type: text
+      label: Материалы
+      required: true
+    - name: article0
+      type: text
+      label: Список из трёх дел
+      required: true
+    - name: article0Desc
+      type: text
+      label: Простой способ выбрать главное, не перегружая день.
+      required: true
+    - name: article0p0
+      type: text
+      label: Вместо длинного списка запишите три самых важных дела на день. Первое должно быт
+      required: true
+    - name: article0p1
+      type: text
+      label: Вечером проверьте, что удалось сделать. Остальное перенесите или исключите, если
+      required: true
+    - name: article1
+      type: text
+      label: Один шаг каждый день
+      required: true
+    - name: article1Desc
+      type: text
+      label: Развитие привычек через простые и повторяемые действия.
+      required: true
+    - name: article1p0
+      type: text
+      label: Выберите навык, который хотите развивать. Определите маленькое действие, которое
+      required: true
+    - name: article1p1
+      type: text
+      label: Отмечайте выполнение, но не требуйте от себя идеальной серии. Если пропустили де
+      required: true
+    - name: article2
+      type: text
+      label: Жить в согласии с ценностями
+      required: true
+    - name: article2Desc
+      type: text
+      label: Небольшая пауза для размышления о том, что действительно важно.
+      required: true
+    - name: article2p0
+      type: text
+      label: Найдите несколько спокойных минут и назовите три ценности, которые важны для вас
+      required: true
+    - name: article2p1
+      type: text
+      label: Подумайте, какое конкретное действие сегодня выразит одну из этих ценностей. Даж
+      required: true
+    - name: article3
+      type: text
+      label: Пауза перед ответом
+      required: true
+    - name: article3Desc
+      type: text
+      label: Как сделать разговор более осознанным и уважительным.
+      required: true
+    - name: article3p0
+      type: text
+      label: Когда разговор становится напряжённым, можно сделать короткую паузу вместо немед
+      required: true
+    - name: article3p1
+      type: text
+      label: Попробуйте описать своё ощущение без обвинения собеседника. Затем задайте открыт
+      required: true
+    - name: education
+      type: text
+      label: Образование
+      required: true
+    - name: calculators
+      type: text
+      label: Калькуляторы
+      required: true
+    - name: converters
+      type: text
+      label: Конвертеры
+      required: true
+    - name: finance
+      type: text
+      label: Финансы
+      required: true
+    - name: health
+      type: text
+      label: Здоровье
+      required: true
+    - name: engineering
+      type: text
+      label: Инженерия
+      required: true
+    - name: construction
+      type: text
+      label: Строительство
+      required: true
+    - name: agriculture
+      type: text
+      label: Сельское хозяйство
+      required: true
+    - name: planning
+      type: text
+      label: Планирование
+      required: true
+    - name: favorite
+      type: text
+      label: В избранное
+      required: true
+    - name: favoriteOn
+      type: text
+      label: В избранном
+      required: true
+    - name: favoritesOnly
+      type: text
+      label: Только избранное
+      required: true
+    - name: toolPrivacy
+      type: text
+      label: Расчёты выполняются на устройстве, без отправки на сервер. История сохраняется т
+      required: true
+    - name: result
+      type: text
+      label: Результат
+      required: true
+    - name: formula
+      type: text
+      label: Как рассчитывается
+      required: true
+    - name: history
+      type: text
+      label: История расчётов
+      required: true
+    - name: historyEmpty
+      type: text
+      label: Сохранённых расчётов пока нет.
+      required: true
+    - name: clearHistory
+      type: text
+      label: Очистить историю
+      required: true
+    - name: clearConfirm
+      type: text
+      label: Удалить историю этого инструмента с устройства?
+      required: true
+    - name: saveResult
+      type: text
+      label: Сохранить результат
+      required: true
+    - name: copyResult
+      type: text
+      label: Копировать результат
+      required: true
+    - name: printResult
+      type: text
+      label: Печать / PDF
+      required: true
+    - name: resetCalc
+      type: text
+      label: Сбросить
+      required: true
+    - name: savedResult
+      type: text
+      label: Результат сохранён на устройстве.
+      required: true
+    - name: storageFail
+      type: text
+      label: Не удалось сохранить данные в браузере.
+      required: true
+    - name: resultCopied
+      type: text
+      label: Результат скопирован.
+      required: true
+    - name: resultCopyFail
+      type: text
+      label: Выделите результат и скопируйте вручную.
+      required: true
+    - name: invalidValues
+      type: text
+      label: Введите допустимые значения во все поля.
+      required: true
+    - name: restore
+      type: text
+      label: Восстановить
+      required: true
+    - name: percentTool
+      type: text
+      label: Калькулятор процентов
+      required: true
+    - name: amount
+      type: text
+      label: Исходное число
+      required: true
+    - name: percentRate
+      type: text
+      label: Процент (%)
+      required: true
+    - name: percentPart
+      type: text
+      label: Процент от числа
+      required: true
+    - name: markup
+      type: text
+      label: С надбавкой
+      required: true
+    - name: discounted
+      type: text
+      label: После скидки
+      required: true
+    - name: percentFormula
+      type: text
+      label: Часть = число × процент / 100. Надбавка прибавляет эту часть, скидка вычитает её
+      required: true
+    - name: convertTool
+      type: text
+      label: Конвертер единиц
+      required: true
+    - name: convertAmount
+      type: text
+      label: Значение
+      required: true
+    - name: fromUnit
+      type: text
+      label: Из единицы
+      required: true
+    - name: toUnit
+      type: text
+      label: В единицу
+      required: true
+    - name: converted
+      type: text
+      label: Преобразованное значение
+      required: true
+    - name: convertFormula
+      type: text
+      label: Значение × коэффициент исходной единицы / коэффициент целевой единицы. Единицы д
+      required: true
+    - name: unitM
+      type: text
+      label: м
+      required: true
+    - name: unitKM
+      type: text
+      label: км
+      required: true
+    - name: unitCM
+      type: text
+      label: см
+      required: true
+    - name: unitMM
+      type: text
+      label: мм
+      required: true
+    - name: unitKG
+      type: text
+      label: кг
+      required: true
+    - name: unitG
+      type: text
+      label: г
+      required: true
+    - name: unitT
+      type: text
+      label: т
+      required: true
+    - name: unitM2
+      type: text
+      label: м²
+      required: true
+    - name: unitHA
+      type: text
+      label: га
+      required: true
+    - name: unitSot
+      type: text
+      label: сотка
+      required: true
+    - name: unitL
+      type: text
+      label: л
+      required: true
+    - name: unitML
+      type: text
+      label: мл
+      required: true
+    - name: unitM3
+      type: text
+      label: м³
+      required: true
+    - name: unitHour
+      type: text
+      label: ч
+      required: true
+    - name: unitMin
+      type: text
+      label: мин
+      required: true
+    - name: unitPct
+      type: text
+      label: '%'
+      required: true
+    - name: unitV
+      type: text
+      label: В
+      required: true
+    - name: unitA
+      type: text
+      label: А
+      required: true
+    - name: unitOhm
+      type: text
+      label: Ом
+      required: true
+    - name: unitW
+      type: text
+      label: Вт
+      required: true
+    - name: unitPiece
+      type: text
+      label: шт.
+      required: true
+    - name: unitKgHa
+      type: text
+      label: кг/га
+      required: true
+    - name: unitTonHa
+      type: text
+      label: т/га
+      required: true
+    - name: budgetTool
+      type: text
+      label: Калькулятор бюджета
+      required: true
+    - name: income
+      type: text
+      label: Доходы
+      required: true
+    - name: fixedExpenses
+      type: text
+      label: Обязательные расходы
+      required: true
+    - name: otherExpenses
+      type: text
+      label: Другие расходы
+      required: true
+    - name: totalExpenses
+      type: text
+      label: Всего расходов
+      required: true
+    - name: balance
+      type: text
+      label: Остаток / дефицит
+      required: true
+    - name: budgetFormula
+      type: text
+      label: Расходы = обязательные + остальные. Остаток = доходы − расходы. Отрицательный ре
+      required: true
+    - name: sleepTool
+      type: text
+      label: Продолжительность сна
+      required: true
+    - name: sleepStart
+      type: text
+      label: Время засыпания
+      required: true
+    - name: sleepEnd
+      type: text
+      label: Время пробуждения
+      required: true
+    - name: durationMin
+      type: text
+      label: Продолжительность
+      required: true
+    - name: sleepFormula
+      type: text
+      label: Время пробуждения минус время засыпания. Если пробуждение раньше по часам, учиты
+      required: true
+    - name: ohmTool
+      type: text
+      label: Закон Ома
+      required: true
+    - name: voltage
+      type: text
+      label: Напряжение (В)
+      required: true
+    - name: current
+      type: text
+      label: Ток (А)
+      required: true
+    - name: resistance
+      type: text
+      label: Сопротивление
+      required: true
+    - name: power
+      type: text
+      label: Мощность
+      required: true
+    - name: ohmFormula
+      type: text
+      label: R = U / I, P = U × I. Ввод ограничен 12 В и 1 А для учебных примеров. Не использ
+      required: true
+    - name: areaTool
+      type: text
+      label: Площадь и расход материала
+      required: true
+    - name: lengthM
+      type: text
+      label: Длина (м)
+      required: true
+    - name: widthM
+      type: text
+      label: Ширина (м)
+      required: true
+    - name: coverage
+      type: text
+      label: Покрытие одной упаковки (м²)
+      required: true
+    - name: reserve
+      type: text
+      label: Запас (%)
+      required: true
+    - name: area
+      type: text
+      label: Чистая площадь
+      required: true
+    - name: areaReserve
+      type: text
+      label: Площадь с запасом
+      required: true
+    - name: packs
+      type: text
+      label: Целых упаковок
+      required: true
+    - name: areaFormula
+      type: text
+      label: S = длина × ширина. С учётом запаса S × (1 + запас / 100). Количество упаковок о
+      required: true
+    - name: yieldTool
+      type: text
+      label: Калькулятор урожайности
+      required: true
+    - name: plot
+      type: text
+      label: Площадь участка
+      required: true
+    - name: plotUnit
+      type: text
+      label: Единица площади
+      required: true
+    - name: harvestKg
+      type: text
+      label: Масса урожая (кг)
+      required: true
+    - name: yieldKg
+      type: text
+      label: Урожайность
+      required: true
+    - name: yieldT
+      type: text
+      label: Урожайность в тоннах
+      required: true
+    - name: yieldFormula
+      type: text
+      label: 'Переводим площадь в гектары: 1 га = 100 соток = 10 000 м². Урожайность = масса у'
+      required: true
+    - name: planTool
+      type: text
+      label: Планировщик времени
+      required: true
+    - name: availableMin
+      type: text
+      label: Доступно времени (мин)
+      required: true
+    - name: taskMin1
+      type: text
+      label: Основное дело (мин)
+      required: true
+    - name: taskMin2
+      type: text
+      label: Второе дело (мин)
+      required: true
+    - name: taskMin3
+      type: text
+      label: Прочие дела (мин)
+      required: true
+    - name: plannedMin
+      type: text
+      label: Запланировано
+      required: true
+    - name: freeMin
+      type: text
+      label: Остаток / нехватка
+      required: true
+    - name: planFormula
+      type: text
+      label: Суммируем время трёх групп дел. Остаток = доступные минуты − сумма. Отрицательны
+      required: true
+    - name: sort
+      type: text
+      label: Сортировка
+      required: true
+    - name: newest
+      type: text
+      label: Сначала новые
+      required: true
+    - name: oldest
+      type: text
+      label: Сначала старые
+      required: true
+    - name: az
+      type: text
+      label: По названию
+      required: true
+    - name: pinned
+      type: text
+      label: Закреплено
+      required: true
+    - name: archive
+      type: text
+      label: Архив
+      required: true
+    - name: localViews
+      type: text
+      label: Просмотры на этом устройстве
+      required: true
+    - name: localDownloads
+      type: text
+      label: Нажатия на скачивание на этом устройстве
+      required: true
+    - name: localCountsNote
+      type: text
+      label: Счётчики локальные, не общая статистика сайта.
+      required: true
+    - name: readTime
+      type: text
+      label: Время чтения, мин
+      required: true
+    - name: readingProgress
+      type: text
+      label: Прогресс чтения
+      required: true
+    - name: related
+      type: text
+      label: Читайте также
+      required: true
+    - name: shareNative
+      type: text
+      label: Поделиться
+      required: true
+    - name: fileGrade
+      type: text
+      label: Школьный журнал — автономный HTML
+      required: true
+    - name: fileGradeDesc
+      type: text
+      label: Скачайте исходный журнал, откройте HTML в браузере. Работает без установки, на р
+      required: true
+    - name: downloadFile
+      type: text
+      label: Скачать файл
+      required: true
+    - name: version
+      type: text
+      label: Версия
+      required: true
+    - name: fileSize
+      type: text
+      label: Размер
+      required: true
+    - name: requirements
+      type: text
+      label: Требования
+      required: true
+    - name: downloadGuide
+      type: text
+      label: Порядок использования
+      required: true
+    - name: checksum
+      type: text
+      label: Контрольная сумма SHA-256
+      required: true
+    - name: verifyFile
+      type: text
+      label: Проверить свой файл
+      required: true
+    - name: hashMatch
+      type: text
+      label: Контрольная сумма совпадает.
+      required: true
+    - name: hashMismatch
+      type: text
+      label: Контрольная сумма не совпадает.
+      required: true
+    - name: hashError
+      type: text
+      label: Не удалось проверить файл в этом браузере.
+      required: true
+    - name: hashTooBig
+      type: text
+      label: Файл слишком большой для проверки (макс. 10 МБ).
+      required: true
+    - name: fileIssue
+      type: text
+      label: Сообщить о проблеме
+      required: true
+    - name: installApp
+      type: text
+      label: Установить сайт
+      required: true
+    - name: offlineReady
+      type: text
+      label: Страницы и инструменты сохранены для офлайн-доступа.
+      required: true
+    - name: offlineNotice
+      type: text
+      label: Без интернета доступны ранее сохранённые страницы и инструменты.
+      required: true
+    - name: offlineTitle
+      type: text
+      label: Нет соединения
+      required: true
+    - name: offlineIntro
+      type: text
+      label: Эта страница не сохранена офлайн. Вернитесь на главную или к инструментам.
+      required: true
+    - name: durationHours
+      type: text
+      label: Продолжительность в часах
+      required: true
+    - name: qrTitle
+      type: text
+      label: QR-код страницы
+      required: true
+    - name: qrNote
+      type: text
+      label: QR-код ведёт на постоянный адрес страницы после публикации новой версии.
+      required: true
+    - name: qrAlt
+      type: text
+      label: QR-код страницы загрузки
+      required: true
+    - name: cmsAdminTitle
+      type: text
+      label: Управление сайтом
+      required: true
+    - name: cmsAdminLead
+      type: text
+      label: Редактируйте публичный контент, материалы и настройки через Pages CMS. Для запис
+      required: true
+    - name: cmsOpen
+      type: text
+      label: Войти через GitHub / Pages CMS
+      required: true
+    - name: cmsBranch
+      type: text
+      label: 'Рабочая ветка: development-v2. До запуска выбирайте только её. Изменения в main '
+      required: true
+    - name: cmsPublic
+      type: text
+      label: 'Репозиторий публичный: не сохраняйте в нём пароли, личные документы или закрытые'
+      required: true
+    - name: cmsMedia
+      type: text
+      label: Медиафайлы
+      required: true
+    - name: cmsMediaDesc
+      type: text
+      label: Загрузка публичных изображений для статей и проектов.
+      required: true
+    - name: cmsTranslate
+      type: text
+      label: Языки и переводы
+      required: true
+    - name: cmsTranslateDesc
+      type: text
+      label: Тексты сайта на русском, английском и кыргызском.
+      required: true
+    - name: cmsSettings
+      type: text
+      label: Настройки
+      required: true
+    - name: cmsSettingsDesc
+      type: text
+      label: Язык и тема по умолчанию, только безопасные публичные параметры.
+      required: true
+    - name: cmsReleases
+      type: text
+      label: Релизы и файлы
+      required: true
+    - name: cmsReleasesDesc
+      type: text
+      label: Готовые APK, архивы и документы через GitHub Releases.
+      required: true
+    - name: cmsHistory
+      type: text
+      label: История и восстановление
+      required: true
+    - name: cmsHistoryDesc
+      type: text
+      label: История коммитов тестовой ветки. Отдельные резервные копии будут подключены позж
+      required: true
+    - name: cmsUnavailable
+      type: text
+      label: Материал недоступен
+      required: true
+    - name: cmsUnavailableDesc
+      type: text
+      label: Запись не найдена, снята с публикации или находится в черновиках.
+      required: true
+    - name: cmsLoading
+      type: text
+      label: Загрузка материалов…
+      required: true
+    - name: cmsLoadFail
+      type: text
+      label: Не удалось загрузить материалы. Проверьте соединение и обновите страницу.
+      required: true
+    - name: cmsNoItems
+      type: text
+      label: Пока нет опубликованных материалов.
+      required: true
+    - name: cmsPublished
+      type: text
+      label: Опубликовано
+      required: true
+    - name: cmsLink
+      type: text
+      label: Открыть материал
+      required: true
+    - name: cmsReleaseOpen
+      type: text
+      label: Открыть релиз
+      required: true
+    - name: cmsAdminOnly
+      type: text
+      label: Это открытая страница входа, а не отдельная система паролей. Защита редактирован
+      required: true
+    - name: cmsNoAnalytics
+      type: text
+      label: Статистика ещё не подключена.
+      required: true
+    - name: cmsMediaImage
+      type: text
+      label: Обложка
+      required: true
+    operations:
+      create: false
+      delete: false
+  - name: lang_en
+    label: English
+    type: file
+    path: lang/en.json
+    format: json
+    fields:
+    - name: home
+      type: text
+      label: Главная
+      required: true
+    - name: about
+      type: text
+      label: Обо мне
+      required: true
+    - name: projects
+      type: text
+      label: Проекты
+      required: true
+    - name: better
+      type: text
+      label: Лучшая версия себя
+      required: true
+    - name: tools
+      type: text
+      label: Инструменты
+      required: true
+    - name: downloads
+      type: text
+      label: Загрузки
+      required: true
+    - name: news
+      type: text
+      label: Новости
+      required: true
+    - name: contacts
+      type: text
+      label: Контакты
+      required: true
+    - name: menu
+      type: text
+      label: Меню
+      required: true
+    - name: language
+      type: text
+      label: Язык сайта
+      required: true
+    - name: theme
+      type: text
+      label: Тема оформления
+      required: true
+    - name: auto
+      type: text
+      label: Авто
+      required: true
+    - name: dark
+      type: text
+      label: Тёмная
+      required: true
+    - name: light
+      type: text
+      label: Светлая
+      required: true
+    - name: explore
+      type: text
+      label: Смотреть проекты
+      required: true
+    - name: projectsDesc
+      type: text
+      label: Мои разработки и идеи
+      required: true
+    - name: betterDesc
+      type: text
+      label: Знания и развитие личности
+      required: true
+    - name: toolsDesc
+      type: text
+      label: Полезные онлайн-сервисы
+      required: true
+    - name: downloadsDesc
+      type: text
+      label: Приложения и материалы
+      required: true
+    - name: willowDesc
+      type: text
+      label: Android-приложение для замера времени и анализа производственных процессов.
+      required: true
+    - name: willowStatus
+      type: text
+      label: В разработке
+      required: true
+    - name: more
+      type: text
+      label: Подробнее
+      required: true
+    - name: noNews
+      type: text
+      label: Публикаций пока нет.
+      required: true
+    - name: allNews
+      type: text
+      label: Все новости
+      required: true
+    - name: lifehacks
+      type: text
+      label: Лайфхаки
+      required: true
+    - name: self-development
+      type: text
+      label: Саморазвитие
+      required: true
+    - name: spirituality
+      type: text
+      label: Духовность
+      required: true
+    - name: psychology
+      type: text
+      label: Психология
+      required: true
+    - name: pending
+      type: text
+      label: Раздел готовится к наполнению.
+      required: true
+    - name: back
+      type: text
+      label: Назад
+      required: true
+    - name: admin
+      type: text
+      label: Панель администратора
+      required: true
+    - name: adminDesc
+      type: text
+      label: Вход и редактирование контента будут выполняться в Pages CMS после подключения р
+      required: true
+    - name: adminLink
+      type: text
+      label: Открыть Pages CMS
+      required: true
+    - name: aboutDesc
+      type: text
+      label: Персональная страница Ислама Нурматова.
+      required: true
+    - name: contactsDesc
+      type: text
+      label: Контактные данные будут добавлены после согласования.
+      required: true
+    - name: noDownloads
+      type: text
+      label: Готовых файлов для скачивания пока нет.
+      required: true
+    - name: grade
+      type: text
+      label: Калькулятор школьных оценок
+      required: true
+    - name: gradeDesc
+      type: text
+      label: Перенос существующей таблицы запланирован на следующем этапе разработки инструме
+      required: true
+    - name: skip
+      type: text
+      label: Перейти к содержимому
+      required: true
+    - name: notFound
+      type: text
+      label: Страница не найдена
+      required: true
+    - name: search
+      type: text
+      label: Поиск
+      required: true
+    - name: searchHint
+      type: text
+      label: Введите название или ключевое слово
+      required: true
+    - name: category
+      type: text
+      label: Категория
+      required: true
+    - name: all
+      type: text
+      label: Все
+      required: true
+    - name: noResults
+      type: text
+      label: Ничего не найдено. Измените запрос или категорию.
+      required: true
+    - name: android
+      type: text
+      label: Android-разработка
+      required: true
+    - name: web
+      type: text
+      label: Веб-разработка
+      required: true
+    - name: learning
+      type: text
+      label: Обучение и развитие
+      required: true
+    - name: willow
+      type: text
+      label: Willowbrook Time Management
+      required: true
+    - name: siteProject
+      type: text
+      label: LLC Nurmatov 2.0
+      required: true
+    - name: siteProjectDesc
+      type: text
+      label: 'Новая версия личной платформы: проекты, онлайн-инструменты и материалы для разви'
+      required: true
+    - name: available
+      type: text
+      label: Доступно
+      required: true
+    - name: features
+      type: text
+      label: Возможности
+      required: true
+    - name: timers
+      type: text
+      label: Таймеры этапов
+      required: true
+    - name: timersDesc
+      type: text
+      label: Замеры времени по отдельным этапам производственного процесса.
+      required: true
+    - name: directories
+      type: text
+      label: Справочники
+      required: true
+    - name: directoriesDesc
+      type: text
+      label: Работники, продукция и единицы измерения в одном месте.
+      required: true
+    - name: reports
+      type: text
+      label: Отчёты
+      required: true
+    - name: reportsDesc
+      type: text
+      label: Сводки по этапам, партиям и среднему времени, включая PDF-отчёты в плане разрабо
+      required: true
+    - name: release
+      type: text
+      label: Выпуск приложения
+      required: true
+    - name: releaseDesc
+      type: text
+      label: Публичный файл APK пока не размещён. Когда выпуск будет готов, он появится в раз
+      required: true
+    - name: openGrade
+      type: text
+      label: Открыть журнал оценок
+      required: true
+    - name: coming
+      type: text
+      label: Запланировано
+      required: true
+    - name: apps
+      type: text
+      label: Приложения
+      required: true
+    - name: documents
+      type: text
+      label: Документы
+      required: true
+    - name: guides
+      type: text
+      label: Руководства
+      required: true
+    - name: guidesDesc
+      type: text
+      label: Инструкции будут добавляться вместе с готовыми проектами.
+      required: true
+    - name: newsIntro
+      type: text
+      label: Обновления проектов и развитие LLC Nurmatov.
+      required: true
+    - name: siteNews
+      type: text
+      label: 'LLC Nurmatov 2.0: новая архитектура'
+      required: true
+    - name: siteNewsDesc
+      type: text
+      label: Началась программная разработка новой версии сайта с отдельными разделами, адапт
+      required: true
+    - name: siteNewsBody
+      type: text
+      label: В новой структуре будут проекты, личное развитие, инструменты, загрузки, новости
+      required: true
+    - name: siteNewsNext
+      type: text
+      label: 'Следующие этапы — завершение функций, настройка управления контентом и проверка '
+      required: true
+    - name: updates
+      type: text
+      label: Обновления сайта
+      required: true
+    - name: date27
+      type: text
+      label: 27 декабря 2026
+      required: true
+    - name: draft
+      type: text
+      label: Пример материала
+      required: true
+    - name: read
+      type: text
+      label: Читать
+      required: true
+    - name: saved
+      type: text
+      label: Сохранённое
+      required: true
+    - name: bookmark
+      type: text
+      label: В закладки
+      required: true
+    - name: bookmarked
+      type: text
+      label: В закладках
+      required: true
+    - name: share
+      type: text
+      label: Копировать ссылку
+      required: true
+    - name: copied
+      type: text
+      label: Ссылка скопирована
+      required: true
+    - name: copyFail
+      type: text
+      label: Скопируйте ссылку из адресной строки.
+      required: true
+    - name: textSize
+      type: text
+      label: Размер текста
+      required: true
+    - name: normal
+      type: text
+      label: Обычный
+      required: true
+    - name: large
+      type: text
+      label: Крупный
+      required: true
+    - name: noSaved
+      type: text
+      label: Пока нет сохранённых материалов.
+      required: true
+    - name: contactGit
+      type: text
+      label: GitHub
+      required: true
+    - name: openGit
+      type: text
+      label: Открыть GitHub
+      required: true
+    - name: formTitle
+      type: text
+      label: Обратная связь
+      required: true
+    - name: yourName
+      type: text
+      label: Ваше имя
+      required: true
+    - name: email
+      type: text
+      label: Электронная почта
+      required: true
+    - name: message
+      type: text
+      label: Сообщение
+      required: true
+    - name: preview
+      type: text
+      label: Предпросмотр сообщения
+      required: true
+    - name: previewNotice
+      type: text
+      label: Предпросмотр — сообщение не отправлено.
+      required: true
+    - name: adminIntro
+      type: text
+      label: Переход к управлению сайтом через внешние сервисы. Эта страница не является защи
+      required: true
+    - name: cms
+      type: text
+      label: Контент в Pages CMS
+      required: true
+    - name: cmsDesc
+      type: text
+      label: Редактирование материалов будет доступно после настройки CMS и авторизации GitHu
+      required: true
+    - name: repo
+      type: text
+      label: Файлы и версии
+      required: true
+    - name: repoDesc
+      type: text
+      label: Исходный код, история обновлений и ветки в GitHub.
+      required: true
+    - name: stats
+      type: text
+      label: Статистика посещений
+      required: true
+    - name: statsDesc
+      type: text
+      label: Пока не подключена. Реальные данные появятся после настройки аналитики.
+      required: true
+    - name: backups
+      type: text
+      label: Резервные копии
+      required: true
+    - name: backupsDesc
+      type: text
+      label: История изменений хранится в GitHub. Автоматическое резервное копирование ещё пр
+      required: true
+    - name: thought
+      type: text
+      label: Мысль дня
+      required: true
+    - name: articles
+      type: text
+      label: Материалы
+      required: true
+    - name: article0
+      type: text
+      label: Список из трёх дел
+      required: true
+    - name: article0Desc
+      type: text
+      label: Простой способ выбрать главное, не перегружая день.
+      required: true
+    - name: article0p0
+      type: text
+      label: Вместо длинного списка запишите три самых важных дела на день. Первое должно быт
+      required: true
+    - name: article0p1
+      type: text
+      label: Вечером проверьте, что удалось сделать. Остальное перенесите или исключите, если
+      required: true
+    - name: article1
+      type: text
+      label: Один шаг каждый день
+      required: true
+    - name: article1Desc
+      type: text
+      label: Развитие привычек через простые и повторяемые действия.
+      required: true
+    - name: article1p0
+      type: text
+      label: Выберите навык, который хотите развивать. Определите маленькое действие, которое
+      required: true
+    - name: article1p1
+      type: text
+      label: Отмечайте выполнение, но не требуйте от себя идеальной серии. Если пропустили де
+      required: true
+    - name: article2
+      type: text
+      label: Жить в согласии с ценностями
+      required: true
+    - name: article2Desc
+      type: text
+      label: Небольшая пауза для размышления о том, что действительно важно.
+      required: true
+    - name: article2p0
+      type: text
+      label: Найдите несколько спокойных минут и назовите три ценности, которые важны для вас
+      required: true
+    - name: article2p1
+      type: text
+      label: Подумайте, какое конкретное действие сегодня выразит одну из этих ценностей. Даж
+      required: true
+    - name: article3
+      type: text
+      label: Пауза перед ответом
+      required: true
+    - name: article3Desc
+      type: text
+      label: Как сделать разговор более осознанным и уважительным.
+      required: true
+    - name: article3p0
+      type: text
+      label: Когда разговор становится напряжённым, можно сделать короткую паузу вместо немед
+      required: true
+    - name: article3p1
+      type: text
+      label: Попробуйте описать своё ощущение без обвинения собеседника. Затем задайте открыт
+      required: true
+    - name: education
+      type: text
+      label: Образование
+      required: true
+    - name: calculators
+      type: text
+      label: Калькуляторы
+      required: true
+    - name: converters
+      type: text
+      label: Конвертеры
+      required: true
+    - name: finance
+      type: text
+      label: Финансы
+      required: true
+    - name: health
+      type: text
+      label: Здоровье
+      required: true
+    - name: engineering
+      type: text
+      label: Инженерия
+      required: true
+    - name: construction
+      type: text
+      label: Строительство
+      required: true
+    - name: agriculture
+      type: text
+      label: Сельское хозяйство
+      required: true
+    - name: planning
+      type: text
+      label: Планирование
+      required: true
+    - name: favorite
+      type: text
+      label: В избранное
+      required: true
+    - name: favoriteOn
+      type: text
+      label: В избранном
+      required: true
+    - name: favoritesOnly
+      type: text
+      label: Только избранное
+      required: true
+    - name: toolPrivacy
+      type: text
+      label: Расчёты выполняются на устройстве, без отправки на сервер. История сохраняется т
+      required: true
+    - name: result
+      type: text
+      label: Результат
+      required: true
+    - name: formula
+      type: text
+      label: Как рассчитывается
+      required: true
+    - name: history
+      type: text
+      label: История расчётов
+      required: true
+    - name: historyEmpty
+      type: text
+      label: Сохранённых расчётов пока нет.
+      required: true
+    - name: clearHistory
+      type: text
+      label: Очистить историю
+      required: true
+    - name: clearConfirm
+      type: text
+      label: Удалить историю этого инструмента с устройства?
+      required: true
+    - name: saveResult
+      type: text
+      label: Сохранить результат
+      required: true
+    - name: copyResult
+      type: text
+      label: Копировать результат
+      required: true
+    - name: printResult
+      type: text
+      label: Печать / PDF
+      required: true
+    - name: resetCalc
+      type: text
+      label: Сбросить
+      required: true
+    - name: savedResult
+      type: text
+      label: Результат сохранён на устройстве.
+      required: true
+    - name: storageFail
+      type: text
+      label: Не удалось сохранить данные в браузере.
+      required: true
+    - name: resultCopied
+      type: text
+      label: Результат скопирован.
+      required: true
+    - name: resultCopyFail
+      type: text
+      label: Выделите результат и скопируйте вручную.
+      required: true
+    - name: invalidValues
+      type: text
+      label: Введите допустимые значения во все поля.
+      required: true
+    - name: restore
+      type: text
+      label: Восстановить
+      required: true
+    - name: percentTool
+      type: text
+      label: Калькулятор процентов
+      required: true
+    - name: amount
+      type: text
+      label: Исходное число
+      required: true
+    - name: percentRate
+      type: text
+      label: Процент (%)
+      required: true
+    - name: percentPart
+      type: text
+      label: Процент от числа
+      required: true
+    - name: markup
+      type: text
+      label: С надбавкой
+      required: true
+    - name: discounted
+      type: text
+      label: После скидки
+      required: true
+    - name: percentFormula
+      type: text
+      label: Часть = число × процент / 100. Надбавка прибавляет эту часть, скидка вычитает её
+      required: true
+    - name: convertTool
+      type: text
+      label: Конвертер единиц
+      required: true
+    - name: convertAmount
+      type: text
+      label: Значение
+      required: true
+    - name: fromUnit
+      type: text
+      label: Из единицы
+      required: true
+    - name: toUnit
+      type: text
+      label: В единицу
+      required: true
+    - name: converted
+      type: text
+      label: Преобразованное значение
+      required: true
+    - name: convertFormula
+      type: text
+      label: Значение × коэффициент исходной единицы / коэффициент целевой единицы. Единицы д
+      required: true
+    - name: unitM
+      type: text
+      label: м
+      required: true
+    - name: unitKM
+      type: text
+      label: км
+      required: true
+    - name: unitCM
+      type: text
+      label: см
+      required: true
+    - name: unitMM
+      type: text
+      label: мм
+      required: true
+    - name: unitKG
+      type: text
+      label: кг
+      required: true
+    - name: unitG
+      type: text
+      label: г
+      required: true
+    - name: unitT
+      type: text
+      label: т
+      required: true
+    - name: unitM2
+      type: text
+      label: м²
+      required: true
+    - name: unitHA
+      type: text
+      label: га
+      required: true
+    - name: unitSot
+      type: text
+      label: сотка
+      required: true
+    - name: unitL
+      type: text
+      label: л
+      required: true
+    - name: unitML
+      type: text
+      label: мл
+      required: true
+    - name: unitM3
+      type: text
+      label: м³
+      required: true
+    - name: unitHour
+      type: text
+      label: ч
+      required: true
+    - name: unitMin
+      type: text
+      label: мин
+      required: true
+    - name: unitPct
+      type: text
+      label: '%'
+      required: true
+    - name: unitV
+      type: text
+      label: В
+      required: true
+    - name: unitA
+      type: text
+      label: А
+      required: true
+    - name: unitOhm
+      type: text
+      label: Ом
+      required: true
+    - name: unitW
+      type: text
+      label: Вт
+      required: true
+    - name: unitPiece
+      type: text
+      label: шт.
+      required: true
+    - name: unitKgHa
+      type: text
+      label: кг/га
+      required: true
+    - name: unitTonHa
+      type: text
+      label: т/га
+      required: true
+    - name: budgetTool
+      type: text
+      label: Калькулятор бюджета
+      required: true
+    - name: income
+      type: text
+      label: Доходы
+      required: true
+    - name: fixedExpenses
+      type: text
+      label: Обязательные расходы
+      required: true
+    - name: otherExpenses
+      type: text
+      label: Другие расходы
+      required: true
+    - name: totalExpenses
+      type: text
+      label: Всего расходов
+      required: true
+    - name: balance
+      type: text
+      label: Остаток / дефицит
+      required: true
+    - name: budgetFormula
+      type: text
+      label: Расходы = обязательные + остальные. Остаток = доходы − расходы. Отрицательный ре
+      required: true
+    - name: sleepTool
+      type: text
+      label: Продолжительность сна
+      required: true
+    - name: sleepStart
+      type: text
+      label: Время засыпания
+      required: true
+    - name: sleepEnd
+      type: text
+      label: Время пробуждения
+      required: true
+    - name: durationMin
+      type: text
+      label: Продолжительность
+      required: true
+    - name: sleepFormula
+      type: text
+      label: Время пробуждения минус время засыпания. Если пробуждение раньше по часам, учиты
+      required: true
+    - name: ohmTool
+      type: text
+      label: Закон Ома
+      required: true
+    - name: voltage
+      type: text
+      label: Напряжение (В)
+      required: true
+    - name: current
+      type: text
+      label: Ток (А)
+      required: true
+    - name: resistance
+      type: text
+      label: Сопротивление
+      required: true
+    - name: power
+      type: text
+      label: Мощность
+      required: true
+    - name: ohmFormula
+      type: text
+      label: R = U / I, P = U × I. Ввод ограничен 12 В и 1 А для учебных примеров. Не использ
+      required: true
+    - name: areaTool
+      type: text
+      label: Площадь и расход материала
+      required: true
+    - name: lengthM
+      type: text
+      label: Длина (м)
+      required: true
+    - name: widthM
+      type: text
+      label: Ширина (м)
+      required: true
+    - name: coverage
+      type: text
+      label: Покрытие одной упаковки (м²)
+      required: true
+    - name: reserve
+      type: text
+      label: Запас (%)
+      required: true
+    - name: area
+      type: text
+      label: Чистая площадь
+      required: true
+    - name: areaReserve
+      type: text
+      label: Площадь с запасом
+      required: true
+    - name: packs
+      type: text
+      label: Целых упаковок
+      required: true
+    - name: areaFormula
+      type: text
+      label: S = длина × ширина. С учётом запаса S × (1 + запас / 100). Количество упаковок о
+      required: true
+    - name: yieldTool
+      type: text
+      label: Калькулятор урожайности
+      required: true
+    - name: plot
+      type: text
+      label: Площадь участка
+      required: true
+    - name: plotUnit
+      type: text
+      label: Единица площади
+      required: true
+    - name: harvestKg
+      type: text
+      label: Масса урожая (кг)
+      required: true
+    - name: yieldKg
+      type: text
+      label: Урожайность
+      required: true
+    - name: yieldT
+      type: text
+      label: Урожайность в тоннах
+      required: true
+    - name: yieldFormula
+      type: text
+      label: 'Переводим площадь в гектары: 1 га = 100 соток = 10 000 м². Урожайность = масса у'
+      required: true
+    - name: planTool
+      type: text
+      label: Планировщик времени
+      required: true
+    - name: availableMin
+      type: text
+      label: Доступно времени (мин)
+      required: true
+    - name: taskMin1
+      type: text
+      label: Основное дело (мин)
+      required: true
+    - name: taskMin2
+      type: text
+      label: Второе дело (мин)
+      required: true
+    - name: taskMin3
+      type: text
+      label: Прочие дела (мин)
+      required: true
+    - name: plannedMin
+      type: text
+      label: Запланировано
+      required: true
+    - name: freeMin
+      type: text
+      label: Остаток / нехватка
+      required: true
+    - name: planFormula
+      type: text
+      label: Суммируем время трёх групп дел. Остаток = доступные минуты − сумма. Отрицательны
+      required: true
+    - name: sort
+      type: text
+      label: Сортировка
+      required: true
+    - name: newest
+      type: text
+      label: Сначала новые
+      required: true
+    - name: oldest
+      type: text
+      label: Сначала старые
+      required: true
+    - name: az
+      type: text
+      label: По названию
+      required: true
+    - name: pinned
+      type: text
+      label: Закреплено
+      required: true
+    - name: archive
+      type: text
+      label: Архив
+      required: true
+    - name: localViews
+      type: text
+      label: Просмотры на этом устройстве
+      required: true
+    - name: localDownloads
+      type: text
+      label: Нажатия на скачивание на этом устройстве
+      required: true
+    - name: localCountsNote
+      type: text
+      label: Счётчики локальные, не общая статистика сайта.
+      required: true
+    - name: readTime
+      type: text
+      label: Время чтения, мин
+      required: true
+    - name: readingProgress
+      type: text
+      label: Прогресс чтения
+      required: true
+    - name: related
+      type: text
+      label: Читайте также
+      required: true
+    - name: shareNative
+      type: text
+      label: Поделиться
+      required: true
+    - name: fileGrade
+      type: text
+      label: Школьный журнал — автономный HTML
+      required: true
+    - name: fileGradeDesc
+      type: text
+      label: Скачайте исходный журнал, откройте HTML в браузере. Работает без установки, на р
+      required: true
+    - name: downloadFile
+      type: text
+      label: Скачать файл
+      required: true
+    - name: version
+      type: text
+      label: Версия
+      required: true
+    - name: fileSize
+      type: text
+      label: Размер
+      required: true
+    - name: requirements
+      type: text
+      label: Требования
+      required: true
+    - name: downloadGuide
+      type: text
+      label: Порядок использования
+      required: true
+    - name: checksum
+      type: text
+      label: Контрольная сумма SHA-256
+      required: true
+    - name: verifyFile
+      type: text
+      label: Проверить свой файл
+      required: true
+    - name: hashMatch
+      type: text
+      label: Контрольная сумма совпадает.
+      required: true
+    - name: hashMismatch
+      type: text
+      label: Контрольная сумма не совпадает.
+      required: true
+    - name: hashError
+      type: text
+      label: Не удалось проверить файл в этом браузере.
+      required: true
+    - name: hashTooBig
+      type: text
+      label: Файл слишком большой для проверки (макс. 10 МБ).
+      required: true
+    - name: fileIssue
+      type: text
+      label: Сообщить о проблеме
+      required: true
+    - name: installApp
+      type: text
+      label: Установить сайт
+      required: true
+    - name: offlineReady
+      type: text
+      label: Страницы и инструменты сохранены для офлайн-доступа.
+      required: true
+    - name: offlineNotice
+      type: text
+      label: Без интернета доступны ранее сохранённые страницы и инструменты.
+      required: true
+    - name: offlineTitle
+      type: text
+      label: Нет соединения
+      required: true
+    - name: offlineIntro
+      type: text
+      label: Эта страница не сохранена офлайн. Вернитесь на главную или к инструментам.
+      required: true
+    - name: durationHours
+      type: text
+      label: Продолжительность в часах
+      required: true
+    - name: qrTitle
+      type: text
+      label: QR-код страницы
+      required: true
+    - name: qrNote
+      type: text
+      label: QR-код ведёт на постоянный адрес страницы после публикации новой версии.
+      required: true
+    - name: qrAlt
+      type: text
+      label: QR-код страницы загрузки
+      required: true
+    - name: cmsAdminTitle
+      type: text
+      label: Управление сайтом
+      required: true
+    - name: cmsAdminLead
+      type: text
+      label: Редактируйте публичный контент, материалы и настройки через Pages CMS. Для запис
+      required: true
+    - name: cmsOpen
+      type: text
+      label: Войти через GitHub / Pages CMS
+      required: true
+    - name: cmsBranch
+      type: text
+      label: 'Рабочая ветка: development-v2. До запуска выбирайте только её. Изменения в main '
+      required: true
+    - name: cmsPublic
+      type: text
+      label: 'Репозиторий публичный: не сохраняйте в нём пароли, личные документы или закрытые'
+      required: true
+    - name: cmsMedia
+      type: text
+      label: Медиафайлы
+      required: true
+    - name: cmsMediaDesc
+      type: text
+      label: Загрузка публичных изображений для статей и проектов.
+      required: true
+    - name: cmsTranslate
+      type: text
+      label: Языки и переводы
+      required: true
+    - name: cmsTranslateDesc
+      type: text
+      label: Тексты сайта на русском, английском и кыргызском.
+      required: true
+    - name: cmsSettings
+      type: text
+      label: Настройки
+      required: true
+    - name: cmsSettingsDesc
+      type: text
+      label: Язык и тема по умолчанию, только безопасные публичные параметры.
+      required: true
+    - name: cmsReleases
+      type: text
+      label: Релизы и файлы
+      required: true
+    - name: cmsReleasesDesc
+      type: text
+      label: Готовые APK, архивы и документы через GitHub Releases.
+      required: true
+    - name: cmsHistory
+      type: text
+      label: История и восстановление
+      required: true
+    - name: cmsHistoryDesc
+      type: text
+      label: История коммитов тестовой ветки. Отдельные резервные копии будут подключены позж
+      required: true
+    - name: cmsUnavailable
+      type: text
+      label: Материал недоступен
+      required: true
+    - name: cmsUnavailableDesc
+      type: text
+      label: Запись не найдена, снята с публикации или находится в черновиках.
+      required: true
+    - name: cmsLoading
+      type: text
+      label: Загрузка материалов…
+      required: true
+    - name: cmsLoadFail
+      type: text
+      label: Не удалось загрузить материалы. Проверьте соединение и обновите страницу.
+      required: true
+    - name: cmsNoItems
+      type: text
+      label: Пока нет опубликованных материалов.
+      required: true
+    - name: cmsPublished
+      type: text
+      label: Опубликовано
+      required: true
+    - name: cmsLink
+      type: text
+      label: Открыть материал
+      required: true
+    - name: cmsReleaseOpen
+      type: text
+      label: Открыть релиз
+      required: true
+    - name: cmsAdminOnly
+      type: text
+      label: Это открытая страница входа, а не отдельная система паролей. Защита редактирован
+      required: true
+    - name: cmsNoAnalytics
+      type: text
+      label: Статистика ещё не подключена.
+      required: true
+    - name: cmsMediaImage
+      type: text
+      label: Обложка
+      required: true
+    operations:
+      create: false
+      delete: false
+  - name: lang_ky
+    label: Кыргызча
+    type: file
+    path: lang/ky.json
+    format: json
+    fields:
+    - name: home
+      type: text
+      label: Главная
+      required: true
+    - name: about
+      type: text
+      label: Обо мне
+      required: true
+    - name: projects
+      type: text
+      label: Проекты
+      required: true
+    - name: better
+      type: text
+      label: Лучшая версия себя
+      required: true
+    - name: tools
+      type: text
+      label: Инструменты
+      required: true
+    - name: downloads
+      type: text
+      label: Загрузки
+      required: true
+    - name: news
+      type: text
+      label: Новости
+      required: true
+    - name: contacts
+      type: text
+      label: Контакты
+      required: true
+    - name: menu
+      type: text
+      label: Меню
+      required: true
+    - name: language
+      type: text
+      label: Язык сайта
+      required: true
+    - name: theme
+      type: text
+      label: Тема оформления
+      required: true
+    - name: auto
+      type: text
+      label: Авто
+      required: true
+    - name: dark
+      type: text
+      label: Тёмная
+      required: true
+    - name: light
+      type: text
+      label: Светлая
+      required: true
+    - name: explore
+      type: text
+      label: Смотреть проекты
+      required: true
+    - name: projectsDesc
+      type: text
+      label: Мои разработки и идеи
+      required: true
+    - name: betterDesc
+      type: text
+      label: Знания и развитие личности
+      required: true
+    - name: toolsDesc
+      type: text
+      label: Полезные онлайн-сервисы
+      required: true
+    - name: downloadsDesc
+      type: text
+      label: Приложения и материалы
+      required: true
+    - name: willowDesc
+      type: text
+      label: Android-приложение для замера времени и анализа производственных процессов.
+      required: true
+    - name: willowStatus
+      type: text
+      label: В разработке
+      required: true
+    - name: more
+      type: text
+      label: Подробнее
+      required: true
+    - name: noNews
+      type: text
+      label: Публикаций пока нет.
+      required: true
+    - name: allNews
+      type: text
+      label: Все новости
+      required: true
+    - name: lifehacks
+      type: text
+      label: Лайфхаки
+      required: true
+    - name: self-development
+      type: text
+      label: Саморазвитие
+      required: true
+    - name: spirituality
+      type: text
+      label: Духовность
+      required: true
+    - name: psychology
+      type: text
+      label: Психология
+      required: true
+    - name: pending
+      type: text
+      label: Раздел готовится к наполнению.
+      required: true
+    - name: back
+      type: text
+      label: Назад
+      required: true
+    - name: admin
+      type: text
+      label: Панель администратора
+      required: true
+    - name: adminDesc
+      type: text
+      label: Вход и редактирование контента будут выполняться в Pages CMS после подключения р
+      required: true
+    - name: adminLink
+      type: text
+      label: Открыть Pages CMS
+      required: true
+    - name: aboutDesc
+      type: text
+      label: Персональная страница Ислама Нурматова.
+      required: true
+    - name: contactsDesc
+      type: text
+      label: Контактные данные будут добавлены после согласования.
+      required: true
+    - name: noDownloads
+      type: text
+      label: Готовых файлов для скачивания пока нет.
+      required: true
+    - name: grade
+      type: text
+      label: Калькулятор школьных оценок
+      required: true
+    - name: gradeDesc
+      type: text
+      label: Перенос существующей таблицы запланирован на следующем этапе разработки инструме
+      required: true
+    - name: skip
+      type: text
+      label: Перейти к содержимому
+      required: true
+    - name: notFound
+      type: text
+      label: Страница не найдена
+      required: true
+    - name: search
+      type: text
+      label: Поиск
+      required: true
+    - name: searchHint
+      type: text
+      label: Введите название или ключевое слово
+      required: true
+    - name: category
+      type: text
+      label: Категория
+      required: true
+    - name: all
+      type: text
+      label: Все
+      required: true
+    - name: noResults
+      type: text
+      label: Ничего не найдено. Измените запрос или категорию.
+      required: true
+    - name: android
+      type: text
+      label: Android-разработка
+      required: true
+    - name: web
+      type: text
+      label: Веб-разработка
+      required: true
+    - name: learning
+      type: text
+      label: Обучение и развитие
+      required: true
+    - name: willow
+      type: text
+      label: Willowbrook Time Management
+      required: true
+    - name: siteProject
+      type: text
+      label: LLC Nurmatov 2.0
+      required: true
+    - name: siteProjectDesc
+      type: text
+      label: 'Новая версия личной платформы: проекты, онлайн-инструменты и материалы для разви'
+      required: true
+    - name: available
+      type: text
+      label: Доступно
+      required: true
+    - name: features
+      type: text
+      label: Возможности
+      required: true
+    - name: timers
+      type: text
+      label: Таймеры этапов
+      required: true
+    - name: timersDesc
+      type: text
+      label: Замеры времени по отдельным этапам производственного процесса.
+      required: true
+    - name: directories
+      type: text
+      label: Справочники
+      required: true
+    - name: directoriesDesc
+      type: text
+      label: Работники, продукция и единицы измерения в одном месте.
+      required: true
+    - name: reports
+      type: text
+      label: Отчёты
+      required: true
+    - name: reportsDesc
+      type: text
+      label: Сводки по этапам, партиям и среднему времени, включая PDF-отчёты в плане разрабо
+      required: true
+    - name: release
+      type: text
+      label: Выпуск приложения
+      required: true
+    - name: releaseDesc
+      type: text
+      label: Публичный файл APK пока не размещён. Когда выпуск будет готов, он появится в раз
+      required: true
+    - name: openGrade
+      type: text
+      label: Открыть журнал оценок
+      required: true
+    - name: coming
+      type: text
+      label: Запланировано
+      required: true
+    - name: apps
+      type: text
+      label: Приложения
+      required: true
+    - name: documents
+      type: text
+      label: Документы
+      required: true
+    - name: guides
+      type: text
+      label: Руководства
+      required: true
+    - name: guidesDesc
+      type: text
+      label: Инструкции будут добавляться вместе с готовыми проектами.
+      required: true
+    - name: newsIntro
+      type: text
+      label: Обновления проектов и развитие LLC Nurmatov.
+      required: true
+    - name: siteNews
+      type: text
+      label: 'LLC Nurmatov 2.0: новая архитектура'
+      required: true
+    - name: siteNewsDesc
+      type: text
+      label: Началась программная разработка новой версии сайта с отдельными разделами, адапт
+      required: true
+    - name: siteNewsBody
+      type: text
+      label: В новой структуре будут проекты, личное развитие, инструменты, загрузки, новости
+      required: true
+    - name: siteNewsNext
+      type: text
+      label: 'Следующие этапы — завершение функций, настройка управления контентом и проверка '
+      required: true
+    - name: updates
+      type: text
+      label: Обновления сайта
+      required: true
+    - name: date27
+      type: text
+      label: 27 декабря 2026
+      required: true
+    - name: draft
+      type: text
+      label: Пример материала
+      required: true
+    - name: read
+      type: text
+      label: Читать
+      required: true
+    - name: saved
+      type: text
+      label: Сохранённое
+      required: true
+    - name: bookmark
+      type: text
+      label: В закладки
+      required: true
+    - name: bookmarked
+      type: text
+      label: В закладках
+      required: true
+    - name: share
+      type: text
+      label: Копировать ссылку
+      required: true
+    - name: copied
+      type: text
+      label: Ссылка скопирована
+      required: true
+    - name: copyFail
+      type: text
+      label: Скопируйте ссылку из адресной строки.
+      required: true
+    - name: textSize
+      type: text
+      label: Размер текста
+      required: true
+    - name: normal
+      type: text
+      label: Обычный
+      required: true
+    - name: large
+      type: text
+      label: Крупный
+      required: true
+    - name: noSaved
+      type: text
+      label: Пока нет сохранённых материалов.
+      required: true
+    - name: contactGit
+      type: text
+      label: GitHub
+      required: true
+    - name: openGit
+      type: text
+      label: Открыть GitHub
+      required: true
+    - name: formTitle
+      type: text
+      label: Обратная связь
+      required: true
+    - name: yourName
+      type: text
+      label: Ваше имя
+      required: true
+    - name: email
+      type: text
+      label: Электронная почта
+      required: true
+    - name: message
+      type: text
+      label: Сообщение
+      required: true
+    - name: preview
+      type: text
+      label: Предпросмотр сообщения
+      required: true
+    - name: previewNotice
+      type: text
+      label: Предпросмотр — сообщение не отправлено.
+      required: true
+    - name: adminIntro
+      type: text
+      label: Переход к управлению сайтом через внешние сервисы. Эта страница не является защи
+      required: true
+    - name: cms
+      type: text
+      label: Контент в Pages CMS
+      required: true
+    - name: cmsDesc
+      type: text
+      label: Редактирование материалов будет доступно после настройки CMS и авторизации GitHu
+      required: true
+    - name: repo
+      type: text
+      label: Файлы и версии
+      required: true
+    - name: repoDesc
+      type: text
+      label: Исходный код, история обновлений и ветки в GitHub.
+      required: true
+    - name: stats
+      type: text
+      label: Статистика посещений
+      required: true
+    - name: statsDesc
+      type: text
+      label: Пока не подключена. Реальные данные появятся после настройки аналитики.
+      required: true
+    - name: backups
+      type: text
+      label: Резервные копии
+      required: true
+    - name: backupsDesc
+      type: text
+      label: История изменений хранится в GitHub. Автоматическое резервное копирование ещё пр
+      required: true
+    - name: thought
+      type: text
+      label: Мысль дня
+      required: true
+    - name: articles
+      type: text
+      label: Материалы
+      required: true
+    - name: article0
+      type: text
+      label: Список из трёх дел
+      required: true
+    - name: article0Desc
+      type: text
+      label: Простой способ выбрать главное, не перегружая день.
+      required: true
+    - name: article0p0
+      type: text
+      label: Вместо длинного списка запишите три самых важных дела на день. Первое должно быт
+      required: true
+    - name: article0p1
+      type: text
+      label: Вечером проверьте, что удалось сделать. Остальное перенесите или исключите, если
+      required: true
+    - name: article1
+      type: text
+      label: Один шаг каждый день
+      required: true
+    - name: article1Desc
+      type: text
+      label: Развитие привычек через простые и повторяемые действия.
+      required: true
+    - name: article1p0
+      type: text
+      label: Выберите навык, который хотите развивать. Определите маленькое действие, которое
+      required: true
+    - name: article1p1
+      type: text
+      label: Отмечайте выполнение, но не требуйте от себя идеальной серии. Если пропустили де
+      required: true
+    - name: article2
+      type: text
+      label: Жить в согласии с ценностями
+      required: true
+    - name: article2Desc
+      type: text
+      label: Небольшая пауза для размышления о том, что действительно важно.
+      required: true
+    - name: article2p0
+      type: text
+      label: Найдите несколько спокойных минут и назовите три ценности, которые важны для вас
+      required: true
+    - name: article2p1
+      type: text
+      label: Подумайте, какое конкретное действие сегодня выразит одну из этих ценностей. Даж
+      required: true
+    - name: article3
+      type: text
+      label: Пауза перед ответом
+      required: true
+    - name: article3Desc
+      type: text
+      label: Как сделать разговор более осознанным и уважительным.
+      required: true
+    - name: article3p0
+      type: text
+      label: Когда разговор становится напряжённым, можно сделать короткую паузу вместо немед
+      required: true
+    - name: article3p1
+      type: text
+      label: Попробуйте описать своё ощущение без обвинения собеседника. Затем задайте открыт
+      required: true
+    - name: education
+      type: text
+      label: Образование
+      required: true
+    - name: calculators
+      type: text
+      label: Калькуляторы
+      required: true
+    - name: converters
+      type: text
+      label: Конвертеры
+      required: true
+    - name: finance
+      type: text
+      label: Финансы
+      required: true
+    - name: health
+      type: text
+      label: Здоровье
+      required: true
+    - name: engineering
+      type: text
+      label: Инженерия
+      required: true
+    - name: construction
+      type: text
+      label: Строительство
+      required: true
+    - name: agriculture
+      type: text
+      label: Сельское хозяйство
+      required: true
+    - name: planning
+      type: text
+      label: Планирование
+      required: true
+    - name: favorite
+      type: text
+      label: В избранное
+      required: true
+    - name: favoriteOn
+      type: text
+      label: В избранном
+      required: true
+    - name: favoritesOnly
+      type: text
+      label: Только избранное
+      required: true
+    - name: toolPrivacy
+      type: text
+      label: Расчёты выполняются на устройстве, без отправки на сервер. История сохраняется т
+      required: true
+    - name: result
+      type: text
+      label: Результат
+      required: true
+    - name: formula
+      type: text
+      label: Как рассчитывается
+      required: true
+    - name: history
+      type: text
+      label: История расчётов
+      required: true
+    - name: historyEmpty
+      type: text
+      label: Сохранённых расчётов пока нет.
+      required: true
+    - name: clearHistory
+      type: text
+      label: Очистить историю
+      required: true
+    - name: clearConfirm
+      type: text
+      label: Удалить историю этого инструмента с устройства?
+      required: true
+    - name: saveResult
+      type: text
+      label: Сохранить результат
+      required: true
+    - name: copyResult
+      type: text
+      label: Копировать результат
+      required: true
+    - name: printResult
+      type: text
+      label: Печать / PDF
+      required: true
+    - name: resetCalc
+      type: text
+      label: Сбросить
+      required: true
+    - name: savedResult
+      type: text
+      label: Результат сохранён на устройстве.
+      required: true
+    - name: storageFail
+      type: text
+      label: Не удалось сохранить данные в браузере.
+      required: true
+    - name: resultCopied
+      type: text
+      label: Результат скопирован.
+      required: true
+    - name: resultCopyFail
+      type: text
+      label: Выделите результат и скопируйте вручную.
+      required: true
+    - name: invalidValues
+      type: text
+      label: Введите допустимые значения во все поля.
+      required: true
+    - name: restore
+      type: text
+      label: Восстановить
+      required: true
+    - name: percentTool
+      type: text
+      label: Калькулятор процентов
+      required: true
+    - name: amount
+      type: text
+      label: Исходное число
+      required: true
+    - name: percentRate
+      type: text
+      label: Процент (%)
+      required: true
+    - name: percentPart
+      type: text
+      label: Процент от числа
+      required: true
+    - name: markup
+      type: text
+      label: С надбавкой
+      required: true
+    - name: discounted
+      type: text
+      label: После скидки
+      required: true
+    - name: percentFormula
+      type: text
+      label: Часть = число × процент / 100. Надбавка прибавляет эту часть, скидка вычитает её
+      required: true
+    - name: convertTool
+      type: text
+      label: Конвертер единиц
+      required: true
+    - name: convertAmount
+      type: text
+      label: Значение
+      required: true
+    - name: fromUnit
+      type: text
+      label: Из единицы
+      required: true
+    - name: toUnit
+      type: text
+      label: В единицу
+      required: true
+    - name: converted
+      type: text
+      label: Преобразованное значение
+      required: true
+    - name: convertFormula
+      type: text
+      label: Значение × коэффициент исходной единицы / коэффициент целевой единицы. Единицы д
+      required: true
+    - name: unitM
+      type: text
+      label: м
+      required: true
+    - name: unitKM
+      type: text
+      label: км
+      required: true
+    - name: unitCM
+      type: text
+      label: см
+      required: true
+    - name: unitMM
+      type: text
+      label: мм
+      required: true
+    - name: unitKG
+      type: text
+      label: кг
+      required: true
+    - name: unitG
+      type: text
+      label: г
+      required: true
+    - name: unitT
+      type: text
+      label: т
+      required: true
+    - name: unitM2
+      type: text
+      label: м²
+      required: true
+    - name: unitHA
+      type: text
+      label: га
+      required: true
+    - name: unitSot
+      type: text
+      label: сотка
+      required: true
+    - name: unitL
+      type: text
+      label: л
+      required: true
+    - name: unitML
+      type: text
+      label: мл
+      required: true
+    - name: unitM3
+      type: text
+      label: м³
+      required: true
+    - name: unitHour
+      type: text
+      label: ч
+      required: true
+    - name: unitMin
+      type: text
+      label: мин
+      required: true
+    - name: unitPct
+      type: text
+      label: '%'
+      required: true
+    - name: unitV
+      type: text
+      label: В
+      required: true
+    - name: unitA
+      type: text
+      label: А
+      required: true
+    - name: unitOhm
+      type: text
+      label: Ом
+      required: true
+    - name: unitW
+      type: text
+      label: Вт
+      required: true
+    - name: unitPiece
+      type: text
+      label: шт.
+      required: true
+    - name: unitKgHa
+      type: text
+      label: кг/га
+      required: true
+    - name: unitTonHa
+      type: text
+      label: т/га
+      required: true
+    - name: budgetTool
+      type: text
+      label: Калькулятор бюджета
+      required: true
+    - name: income
+      type: text
+      label: Доходы
+      required: true
+    - name: fixedExpenses
+      type: text
+      label: Обязательные расходы
+      required: true
+    - name: otherExpenses
+      type: text
+      label: Другие расходы
+      required: true
+    - name: totalExpenses
+      type: text
+      label: Всего расходов
+      required: true
+    - name: balance
+      type: text
+      label: Остаток / дефицит
+      required: true
+    - name: budgetFormula
+      type: text
+      label: Расходы = обязательные + остальные. Остаток = доходы − расходы. Отрицательный ре
+      required: true
+    - name: sleepTool
+      type: text
+      label: Продолжительность сна
+      required: true
+    - name: sleepStart
+      type: text
+      label: Время засыпания
+      required: true
+    - name: sleepEnd
+      type: text
+      label: Время пробуждения
+      required: true
+    - name: durationMin
+      type: text
+      label: Продолжительность
+      required: true
+    - name: sleepFormula
+      type: text
+      label: Время пробуждения минус время засыпания. Если пробуждение раньше по часам, учиты
+      required: true
+    - name: ohmTool
+      type: text
+      label: Закон Ома
+      required: true
+    - name: voltage
+      type: text
+      label: Напряжение (В)
+      required: true
+    - name: current
+      type: text
+      label: Ток (А)
+      required: true
+    - name: resistance
+      type: text
+      label: Сопротивление
+      required: true
+    - name: power
+      type: text
+      label: Мощность
+      required: true
+    - name: ohmFormula
+      type: text
+      label: R = U / I, P = U × I. Ввод ограничен 12 В и 1 А для учебных примеров. Не использ
+      required: true
+    - name: areaTool
+      type: text
+      label: Площадь и расход материала
+      required: true
+    - name: lengthM
+      type: text
+      label: Длина (м)
+      required: true
+    - name: widthM
+      type: text
+      label: Ширина (м)
+      required: true
+    - name: coverage
+      type: text
+      label: Покрытие одной упаковки (м²)
+      required: true
+    - name: reserve
+      type: text
+      label: Запас (%)
+      required: true
+    - name: area
+      type: text
+      label: Чистая площадь
+      required: true
+    - name: areaReserve
+      type: text
+      label: Площадь с запасом
+      required: true
+    - name: packs
+      type: text
+      label: Целых упаковок
+      required: true
+    - name: areaFormula
+      type: text
+      label: S = длина × ширина. С учётом запаса S × (1 + запас / 100). Количество упаковок о
+      required: true
+    - name: yieldTool
+      type: text
+      label: Калькулятор урожайности
+      required: true
+    - name: plot
+      type: text
+      label: Площадь участка
+      required: true
+    - name: plotUnit
+      type: text
+      label: Единица площади
+      required: true
+    - name: harvestKg
+      type: text
+      label: Масса урожая (кг)
+      required: true
+    - name: yieldKg
+      type: text
+      label: Урожайность
+      required: true
+    - name: yieldT
+      type: text
+      label: Урожайность в тоннах
+      required: true
+    - name: yieldFormula
+      type: text
+      label: 'Переводим площадь в гектары: 1 га = 100 соток = 10 000 м². Урожайность = масса у'
+      required: true
+    - name: planTool
+      type: text
+      label: Планировщик времени
+      required: true
+    - name: availableMin
+      type: text
+      label: Доступно времени (мин)
+      required: true
+    - name: taskMin1
+      type: text
+      label: Основное дело (мин)
+      required: true
+    - name: taskMin2
+      type: text
+      label: Второе дело (мин)
+      required: true
+    - name: taskMin3
+      type: text
+      label: Прочие дела (мин)
+      required: true
+    - name: plannedMin
+      type: text
+      label: Запланировано
+      required: true
+    - name: freeMin
+      type: text
+      label: Остаток / нехватка
+      required: true
+    - name: planFormula
+      type: text
+      label: Суммируем время трёх групп дел. Остаток = доступные минуты − сумма. Отрицательны
+      required: true
+    - name: sort
+      type: text
+      label: Сортировка
+      required: true
+    - name: newest
+      type: text
+      label: Сначала новые
+      required: true
+    - name: oldest
+      type: text
+      label: Сначала старые
+      required: true
+    - name: az
+      type: text
+      label: По названию
+      required: true
+    - name: pinned
+      type: text
+      label: Закреплено
+      required: true
+    - name: archive
+      type: text
+      label: Архив
+      required: true
+    - name: localViews
+      type: text
+      label: Просмотры на этом устройстве
+      required: true
+    - name: localDownloads
+      type: text
+      label: Нажатия на скачивание на этом устройстве
+      required: true
+    - name: localCountsNote
+      type: text
+      label: Счётчики локальные, не общая статистика сайта.
+      required: true
+    - name: readTime
+      type: text
+      label: Время чтения, мин
+      required: true
+    - name: readingProgress
+      type: text
+      label: Прогресс чтения
+      required: true
+    - name: related
+      type: text
+      label: Читайте также
+      required: true
+    - name: shareNative
+      type: text
+      label: Поделиться
+      required: true
+    - name: fileGrade
+      type: text
+      label: Школьный журнал — автономный HTML
+      required: true
+    - name: fileGradeDesc
+      type: text
+      label: Скачайте исходный журнал, откройте HTML в браузере. Работает без установки, на р
+      required: true
+    - name: downloadFile
+      type: text
+      label: Скачать файл
+      required: true
+    - name: version
+      type: text
+      label: Версия
+      required: true
+    - name: fileSize
+      type: text
+      label: Размер
+      required: true
+    - name: requirements
+      type: text
+      label: Требования
+      required: true
+    - name: downloadGuide
+      type: text
+      label: Порядок использования
+      required: true
+    - name: checksum
+      type: text
+      label: Контрольная сумма SHA-256
+      required: true
+    - name: verifyFile
+      type: text
+      label: Проверить свой файл
+      required: true
+    - name: hashMatch
+      type: text
+      label: Контрольная сумма совпадает.
+      required: true
+    - name: hashMismatch
+      type: text
+      label: Контрольная сумма не совпадает.
+      required: true
+    - name: hashError
+      type: text
+      label: Не удалось проверить файл в этом браузере.
+      required: true
+    - name: hashTooBig
+      type: text
+      label: Файл слишком большой для проверки (макс. 10 МБ).
+      required: true
+    - name: fileIssue
+      type: text
+      label: Сообщить о проблеме
+      required: true
+    - name: installApp
+      type: text
+      label: Установить сайт
+      required: true
+    - name: offlineReady
+      type: text
+      label: Страницы и инструменты сохранены для офлайн-доступа.
+      required: true
+    - name: offlineNotice
+      type: text
+      label: Без интернета доступны ранее сохранённые страницы и инструменты.
+      required: true
+    - name: offlineTitle
+      type: text
+      label: Нет соединения
+      required: true
+    - name: offlineIntro
+      type: text
+      label: Эта страница не сохранена офлайн. Вернитесь на главную или к инструментам.
+      required: true
+    - name: durationHours
+      type: text
+      label: Продолжительность в часах
+      required: true
+    - name: qrTitle
+      type: text
+      label: QR-код страницы
+      required: true
+    - name: qrNote
+      type: text
+      label: QR-код ведёт на постоянный адрес страницы после публикации новой версии.
+      required: true
+    - name: qrAlt
+      type: text
+      label: QR-код страницы загрузки
+      required: true
+    - name: cmsAdminTitle
+      type: text
+      label: Управление сайтом
+      required: true
+    - name: cmsAdminLead
+      type: text
+      label: Редактируйте публичный контент, материалы и настройки через Pages CMS. Для запис
+      required: true
+    - name: cmsOpen
+      type: text
+      label: Войти через GitHub / Pages CMS
+      required: true
+    - name: cmsBranch
+      type: text
+      label: 'Рабочая ветка: development-v2. До запуска выбирайте только её. Изменения в main '
+      required: true
+    - name: cmsPublic
+      type: text
+      label: 'Репозиторий публичный: не сохраняйте в нём пароли, личные документы или закрытые'
+      required: true
+    - name: cmsMedia
+      type: text
+      label: Медиафайлы
+      required: true
+    - name: cmsMediaDesc
+      type: text
+      label: Загрузка публичных изображений для статей и проектов.
+      required: true
+    - name: cmsTranslate
+      type: text
+      label: Языки и переводы
+      required: true
+    - name: cmsTranslateDesc
+      type: text
+      label: Тексты сайта на русском, английском и кыргызском.
+      required: true
+    - name: cmsSettings
+      type: text
+      label: Настройки
+      required: true
+    - name: cmsSettingsDesc
+      type: text
+      label: Язык и тема по умолчанию, только безопасные публичные параметры.
+      required: true
+    - name: cmsReleases
+      type: text
+      label: Релизы и файлы
+      required: true
+    - name: cmsReleasesDesc
+      type: text
+      label: Готовые APK, архивы и документы через GitHub Releases.
+      required: true
+    - name: cmsHistory
+      type: text
+      label: История и восстановление
+      required: true
+    - name: cmsHistoryDesc
+      type: text
+      label: История коммитов тестовой ветки. Отдельные резервные копии будут подключены позж
+      required: true
+    - name: cmsUnavailable
+      type: text
+      label: Материал недоступен
+      required: true
+    - name: cmsUnavailableDesc
+      type: text
+      label: Запись не найдена, снята с публикации или находится в черновиках.
+      required: true
+    - name: cmsLoading
+      type: text
+      label: Загрузка материалов…
+      required: true
+    - name: cmsLoadFail
+      type: text
+      label: Не удалось загрузить материалы. Проверьте соединение и обновите страницу.
+      required: true
+    - name: cmsNoItems
+      type: text
+      label: Пока нет опубликованных материалов.
+      required: true
+    - name: cmsPublished
+      type: text
+      label: Опубликовано
+      required: true
+    - name: cmsLink
+      type: text
+      label: Открыть материал
+      required: true
+    - name: cmsReleaseOpen
+      type: text
+      label: Открыть релиз
+      required: true
+    - name: cmsAdminOnly
+      type: text
+      label: Это открытая страница входа, а не отдельная система паролей. Защита редактирован
+      required: true
+    - name: cmsNoAnalytics
+      type: text
+      label: Статистика ещё не подключена.
+      required: true
+    - name: cmsMediaImage
+      type: text
+      label: Обложка
+      required: true
+    operations:
+      create: false
+      delete: false
+- name: settings
+  label: Настройки сайта
+  type: file
+  path: content/settings.json
+  format: json
+  fields:
+  - name: language
+    type: select
+    label: Язык по умолчанию
+    required: true
+    options:
+      values:
+      - value: auto
+        label: Автоматически
+      - value: ru
+        label: Русский
+      - value: en
+        label: English
+      - value: ky
+        label: Кыргызча
+    default: auto
+  - name: theme
+    type: select
+    label: Тема по умолчанию
+    required: true
+    options:
+      values:
+      - value: auto
+        label: Автоматически
+      - value: dark
+        label: Тёмная
+      - value: light
+        label: Светлая
+    default: auto
+  operations:
+    create: false
+    delete: false
+settings:
+  content:
+    merge: true
+  cache: true

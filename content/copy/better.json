@@ -1,0 +1,35 @@
+{
+  "ru": {
+    "betterIntro": "Маленькие шаги сегодня — большие перемены завтра.",
+    "thoughtText": "Не обязательно менять всё сразу. Один осознанный шаг уже создаёт направление.",
+    "daily2": "Начните с дела, которое займёт несколько минут. Маленькое действие лучше бесконечного ожидания.",
+    "daily3": "Отмечайте не только результат, но и усилия, которые вы приложили.",
+    "daily4": "Новый день — возможность сделать ещё один шаг в выбранном направлении.",
+    "lifehacksDesc": "Практические решения на каждый день",
+    "self-developmentDesc": "Знания, дисциплина и привычки",
+    "spiritualityDesc": "Ценности и внутренний мир",
+    "psychologyDesc": "Эмоции, мышление и отношения"
+  },
+  "en": {
+    "betterIntro": "Small steps today — big changes tomorrow.",
+    "thoughtText": "You do not have to change everything at once. One intentional step already creates direction.",
+    "daily2": "Start with something that takes a few minutes. A small action is better than endless waiting.",
+    "daily3": "Notice not only results but also the effort you made.",
+    "daily4": "A new day is a chance to take another step in your chosen direction.",
+    "lifehacksDesc": "Practical everyday solutions",
+    "self-developmentDesc": "Knowledge, discipline and habits",
+    "spiritualityDesc": "Values and inner peace",
+    "psychologyDesc": "Emotions, mindset and relationships"
+  },
+  "ky": {
+    "betterIntro": "Бүгүнкү кичинекей кадамдар — эртеңки чоң өзгөрүүлөр.",
+    "thoughtText": "Баарын бир учурда өзгөртүү шарт эмес. Бир аң-сезимдүү кадам да багытты аныктайт.",
+    "daily2": "Бир нече мүнөттүк иштен баштаңыз. Кичинекей аракет чексиз күтүүдөн жакшы.",
+    "daily3": "Жыйынтыкты гана эмес, жумшаган аракетиңизди да байкаңыз.",
+    "daily4": "Жаңы күн — тандаган багытта дагы бир кадам жасоо мүмкүнчүлүгү.",
+    "lifehacksDesc": "Күнүмдүк пайдалуу чечимдер",
+    "self-developmentDesc": "Билим, тартип жана адаттар",
+    "spiritualityDesc": "Баалуулуктар жана ички дүйнө",
+    "psychologyDesc": "Сезимдер, ой жүгүртүү жана мамилелер"
+  }
+}

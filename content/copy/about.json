@@ -1,0 +1,35 @@
+{
+  "ru": {
+    "name": "Ислам Нурматов",
+    "bio": "Разработки и практические идеи",
+    "bioText": "LLC Nurmatov — мой личный сайт о программных разработках, полезных онлайн-инструментах и постоянном развитии. Здесь я собираю проекты и материалы, которые помогают решать реальные задачи.",
+    "focus": "Направления работы",
+    "androidDesc": "Мобильные приложения и автоматизация рабочих процессов.",
+    "webDesc": "Удобные сайты и доступные инструменты для повседневных задач.",
+    "learningDesc": "Обмен полезными знаниями и постепенное освоение новых навыков.",
+    "goals": "Мои цели",
+    "goalsText": "Создавать понятные цифровые решения, развивать собственные проекты и делиться опытом."
+  },
+  "en": {
+    "name": "Islam Nurmatov",
+    "bio": "Development and practical ideas",
+    "bioText": "LLC Nurmatov is my personal site for software projects, useful online tools and continuous learning. Here I collect projects and resources that help solve real problems.",
+    "focus": "Areas of focus",
+    "androidDesc": "Mobile apps and workflow automation.",
+    "webDesc": "Accessible websites and tools for everyday tasks.",
+    "learningDesc": "Sharing useful knowledge and steadily learning new skills.",
+    "goals": "My goals",
+    "goalsText": "Build accessible digital solutions, develop my own projects and share what I learn."
+  },
+  "ky": {
+    "name": "Ислам Нурматов",
+    "bio": "Иштеп чыгуулар жана практикалык идеялар",
+    "bioText": "LLC Nurmatov — программалык долбоорлор, пайдалуу онлайн куралдар жана үзгүлтүксүз өнүгүү тууралуу жеке сайтым. Бул жерге чыныгы маселелерди чечүүгө жардам берген долбоорлорду жана материалдарды чогултам.",
+    "focus": "Иш багыттары",
+    "androidDesc": "Мобилдик тиркемелер жана иш процесстерин автоматташтыруу.",
+    "webDesc": "Күнүмдүк иштер үчүн ыңгайлуу сайттар жана куралдар.",
+    "learningDesc": "Пайдалуу билимдерди бөлүшүү жана жаңы көндүмдөрдү акырындап үйрөнүү.",
+    "goals": "Максаттарым",
+    "goalsText": "Түшүнүктүү санариптик чечимдерди түзүү, өз долбоорлорумду өнүктүрүү жана тажрыйба менен бөлүшүү."
+  }
+}

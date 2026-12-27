@@ -11,21 +11,24 @@ const daily=one('[data-daily-thought]');
 if(daily){const choices=['thoughtText','daily2','daily3','daily4'];const refresh=()=>{const now=new Date(),day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);const key=choices[(day%choices.length+choices.length)%choices.length];daily.dataset.i18n=key;daily.textContent=d(key)};refresh();document.addEventListener('ln:language',refresh)}
 const reader=one('[data-reader]'),time=one('[data-read-time]'),progress=one('[data-read-progress]');
 if(reader&&time&&progress){
- const updateTime=()=>{const words=reader.textContent.trim().split(/\s+/).filter(Boolean).length;time.textContent=number(Math.max(1,Math.ceil(words/180)))};
+ const updateTime=()=>{const active=one('[data-cms-lang][lang="'+document.documentElement.lang+'"]',reader)||reader;const words=active.textContent.trim().split(/\s+/).filter(Boolean).length;time.textContent=number(Math.max(1,Math.ceil(words/180)))};
  const updateProgress=()=>{const bounds=reader.getBoundingClientRect();const available=Math.max(1,bounds.height);const read=Math.max(0,Math.min(100,100*(window.innerHeight-bounds.top)/available));progress.value=read};
- updateTime();updateProgress();document.addEventListener('ln:language',()=>{updateTime();requestAnimationFrame(updateProgress)});window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);one('[data-reading-size]')?.addEventListener('change',()=>requestAnimationFrame(updateProgress));
+ updateTime();updateProgress();document.addEventListener('ln:cms-content',()=>{updateTime();requestAnimationFrame(updateProgress)});document.addEventListener('ln:language',()=>{updateTime();requestAnimationFrame(updateProgress)});window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);one('[data-reading-size]')?.addEventListener('change',()=>requestAnimationFrame(updateProgress));
 }
 all('[data-native-share]').forEach(btn=>{
  if(typeof navigator.share!=='function')return;
  btn.hidden=false;btn.addEventListener('click',async()=>{try{await navigator.share({title:document.title,url:location.href})}catch{/* cancellation does not need a failure message; copy remains available */}});
 });
 const view=one('[data-view-id]');
-if(view){const n=bump('ln-local-view-'+view.dataset.viewId),e=one('[data-view-count]',view);const update=()=>e.textContent=number(n);update();document.addEventListener('ln:language',update)}
-all('[data-download-id]').forEach(link=>{
+if(view){let counted='',n=0;const e=one('[data-view-count]',view);const update=()=>{const id=view.dataset.viewId;if(!id)return;if(counted!==id){n=bump('ln-local-view-'+id);counted=id}e.textContent=number(n)};update();document.addEventListener('ln:language',update);document.addEventListener('ln:cms-content',update)}
+const initializedDownloads=new WeakSet();
+function initDownloads(){all('[data-download-id]').forEach(link=>{
+ if(initializedDownloads.has(link))return;initializedDownloads.add(link);
  const key='ln-local-download-'+link.dataset.downloadId,output=one('[data-download-count]');
  const update=()=>{if(output)output.textContent=number(count(key))};
  update();link.addEventListener('click',()=>{bump(key);update()});document.addEventListener('ln:language',update)
-});
+})}
+initDownloads();document.addEventListener('ln:cms-content',initDownloads);
 const fileInput=one('[data-verify-file]'),hashFeedback=one('[data-hash-feedback]');
 if(fileInput&&hashFeedback){
  let attempt=0;const status=key=>{hashFeedback.dataset.hashKey=key;hashFeedback.textContent=d(key)};

@@ -1,0 +1,41 @@
+{
+  "ru": {
+    "toolsIntro": "Практические инструменты, которые можно использовать прямо в браузере.",
+    "gradeDesc2": "Введите количество оценок каждого вида, чтобы рассчитать средний балл и четвертную оценку.",
+    "gradeLang": "Инструмент сохранён в исходном виде на русском и кыргызском языках. Данные учеников остаются в браузере.",
+    "percentDesc": "Узнайте процент от числа, сумму с надбавкой и сумму после скидки.",
+    "convertDesc": "Переводите единицы длины, массы, площади и объёма.",
+    "budgetDesc": "Посчитайте разницу доходов и расходов за выбранный период. Все суммы вводите в одной валюте.",
+    "sleepDesc": "Посчитайте длительность между временем засыпания и пробуждения. Без медицинских оценок и рекомендаций.",
+    "ohmDesc": "Учебный расчёт сопротивления и мощности по напряжению и току. Только теоретический пример низкого напряжения.",
+    "areaDesc": "Узнайте площадь прямоугольника и приблизительное число упаковок плитки или покрытия.",
+    "yieldDesc": "Рассчитайте урожайность по собранной массе и площади участка.",
+    "planDesc": "Сравните свободное время с запланированными делами на день."
+  },
+  "en": {
+    "toolsIntro": "Practical tools you can use directly in your browser.",
+    "gradeDesc2": "Enter the number of each grade to calculate the average and term grade.",
+    "gradeLang": "The original tool is preserved in Russian and Kyrgyz. Student records stay in the browser.",
+    "percentDesc": "Find a percentage of a number, a markup and a discounted amount.",
+    "convertDesc": "Convert units of length, mass, area and volume.",
+    "budgetDesc": "Calculate the difference between income and expenses over a period. Use the same currency for all amounts.",
+    "sleepDesc": "Calculate elapsed time between falling asleep and waking, without medical ratings or recommendations.",
+    "ohmDesc": "Educational calculation of resistance and power from voltage and current. Low-voltage theoretical examples only.",
+    "areaDesc": "Estimate a rectangle’s area and the number of tile or flooring packs.",
+    "yieldDesc": "Calculate crop yield from harvested weight and plot area.",
+    "planDesc": "Compare time available with your planned tasks for the day."
+  },
+  "ky": {
+    "toolsIntro": "Түздөн-түз браузерде колдонууга боло турган практикалык куралдар.",
+    "gradeDesc2": "Ар бир баанын санын киргизип, орточо баллды жана чейректик бааны эсептеңиз.",
+    "gradeLang": "Курал орусча жана кыргызча түп нускасында сакталды. Окуучулардын маалыматтары браузерде калат.",
+    "percentDesc": "Сандын пайызын, үстөк кошулган жана арзандатылган суммаларды эсептеңиз.",
+    "convertDesc": "Узундук, масса, аянт жана көлөм бирдиктерин которуңуз.",
+    "budgetDesc": "Бир мезгилдеги киреше менен чыгашанын айырмасын эсептеңиз. Суммаларды бир эле валютада жазыңыз.",
+    "sleepDesc": "Уктоо жана ойгонуу убактысынын ортосундагы узактыкты эсептеңиз. Медициналык баалоосуз жана кеңешсиз.",
+    "ohmDesc": "Чыңалуу жана ток боюнча каршылык менен кубаттуулукту окуу үчүн эсептөө. Төмөн чыңалуунун теориялык мисалы гана.",
+    "areaDesc": "Тик бурчтуктун аянтын жана плитка же жабуу таңгактарынын болжолдуу санын эсептеңиз.",
+    "yieldDesc": "Жыйналган түшүмдүн массасы жана жер аянты боюнча түшүмдүүлүктү эсептеңиз.",
+    "planDesc": "Бош убакытты күнгө пландалган иштер менен салыштырыңыз."
+  }
+}

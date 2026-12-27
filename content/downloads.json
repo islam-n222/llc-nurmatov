@@ -1,0 +1,52 @@
+[
+  {
+    "id": "grade-journal",
+    "category": "apps",
+    "status": "published",
+    "date": "2026-12-22",
+    "title": {
+      "ru": "Школьный журнал — автономный HTML",
+      "en": "Grade journal — standalone HTML",
+      "ky": "Баалар журналы — өз алдынча HTML"
+    },
+    "summary": {
+      "ru": "Скачайте исходный журнал, откройте HTML в браузере. Работает без установки, на русском и кыргызском.",
+      "en": "Download the original journal and open the HTML in a browser. Works without installation, in Russian and Kyrgyz.",
+      "ky": "Түп нуска журналды жүктөп, HTML файлын браузерде ачыңыз. Орнотуусуз, орусча жана кыргызча иштейт."
+    },
+    "body": {
+      "ru": "Браузер с поддержкой JavaScript. Для списка учеников нужна возможность локального хранения.\n\nСкачайте HTML, откройте в браузере, укажите количество оценок. Печать / PDF доступна в журнале. Для хранения данных сохраняйте резервную копию отчёта.",
+      "en": "A browser with JavaScript support. Student records require browser local storage.\n\nDownload HTML, open it in a browser, and enter grade counts. Print / PDF is available in the journal. Keep a report backup for your records.",
+      "ky": "JavaScript колдогон браузер. Окуучулардын тизмеси үчүн жергиликтүү сактоо керек.\n\nHTML жүктөп, браузерде ачып, баалардын санын киргизиңиз. Журналда басып чыгаруу / PDF бар. Отчёттун камдык көчүрмөсүн сактаңыз."
+    },
+    "cover": "",
+    "stage": "available",
+    "version": "2026.12.22",
+    "releaseUrl": ""
+  },
+  {
+    "id": "willowbrook",
+    "category": "apps",
+    "status": "published",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "Willowbrook Time Management",
+      "en": "Willowbrook Time Management",
+      "ky": "Willowbrook Time Management"
+    },
+    "summary": {
+      "ru": "Публичный файл APK пока не размещён. Когда выпуск будет готов, он появится в разделе загрузок.",
+      "en": "A public APK has not been posted yet. When a release is ready, it will appear in Downloads.",
+      "ky": "Ачык APK файлы азырынча жайгаштырыла элек. Чыгарылыш даяр болгондо Жүктөөлөр бөлүмүнө кошулат."
+    },
+    "body": {
+      "ru": "Публичный файл APK пока не размещён. Когда выпуск будет готов, он появится в разделе загрузок.",
+      "en": "A public APK has not been posted yet. When a release is ready, it will appear in Downloads.",
+      "ky": "Ачык APK файлы азырынча жайгаштырыла элек. Чыгарылыш даяр болгондо Жүктөөлөр бөлүмүнө кошулат."
+    },
+    "cover": "",
+    "stage": "development",
+    "version": "",
+    "releaseUrl": ""
+  }
+]

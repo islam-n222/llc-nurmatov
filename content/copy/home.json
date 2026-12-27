@@ -1,0 +1,29 @@
+{
+  "ru": {
+    "welcome": "Добро пожаловать",
+    "tagline": "Технологии. Развитие. Возможности.",
+    "intro": "Пространство для проектов, полезных инструментов и личного развития.",
+    "directions": "Основные направления",
+    "featured": "Избранный проект",
+    "latest": "Последние новости",
+    "online": "Онлайн-инструменты"
+  },
+  "en": {
+    "welcome": "Welcome",
+    "tagline": "Technology. Growth. Opportunities.",
+    "intro": "A space for projects, useful tools and personal growth.",
+    "directions": "Explore the platform",
+    "featured": "Featured project",
+    "latest": "Latest news",
+    "online": "Online tools"
+  },
+  "ky": {
+    "welcome": "Кош келиңиз",
+    "tagline": "Технология. Өнүгүү. Мүмкүнчүлүктөр.",
+    "intro": "Долбоорлор, пайдалуу куралдар жана жеке өнүгүү үчүн мейкиндик.",
+    "directions": "Негизги багыттар",
+    "featured": "Тандалган долбоор",
+    "latest": "Акыркы жаңылыктар",
+    "online": "Онлайн куралдар"
+  }
+}

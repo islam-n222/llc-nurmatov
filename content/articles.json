@@ -1,0 +1,90 @@
+[
+  {
+    "id": "small-list",
+    "category": "lifehacks",
+    "status": "sample",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "Список из трёх дел",
+      "en": "A three-task list",
+      "ky": "Үч иштен турган тизме"
+    },
+    "summary": {
+      "ru": "Простой способ выбрать главное, не перегружая день.",
+      "en": "A simple way to choose priorities without overloading your day.",
+      "ky": "Күнүңүздү ашыкча жүктөбөй негизги иштерди тандоонун жөнөкөй жолу."
+    },
+    "body": {
+      "ru": "Вместо длинного списка запишите три самых важных дела на день. Первое должно быть тем, что действительно продвинет вас к цели.\n\nВечером проверьте, что удалось сделать. Остальное перенесите или исключите, если оно уже не важно.",
+      "en": "Instead of a long list, write down the three most important tasks for the day. Make the first one something that genuinely advances your goal.\n\nIn the evening, review what you completed. Move the rest to another day or remove it if it no longer matters.",
+      "ky": "Узун тизменин ордуна күндүн эң маанилүү үч ишин жазыңыз. Биринчиси максатыңызга чындап жакындаткан иш болсун.\n\nКечинде аткарылган иштерди карап чыгыңыз. Калганын башка күнгө жылдырыңыз же маанилүү болбой калса алып салыңыз."
+    },
+    "cover": ""
+  },
+  {
+    "id": "daily-step",
+    "category": "self-development",
+    "status": "sample",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "Один шаг каждый день",
+      "en": "One step every day",
+      "ky": "Күн сайын бир кадам"
+    },
+    "summary": {
+      "ru": "Развитие привычек через простые и повторяемые действия.",
+      "en": "Build habits with simple, repeatable actions.",
+      "ky": "Жөнөкөй кайталануучу аракеттер аркылуу адаттарды өнүктүрүү."
+    },
+    "body": {
+      "ru": "Выберите навык, который хотите развивать. Определите маленькое действие, которое можно повторять регулярно: например, прочитать страницу или выучить одно новое слово.\n\nОтмечайте выполнение, но не требуйте от себя идеальной серии. Если пропустили день, вернитесь к привычке в следующий удобный момент.",
+      "en": "Choose a skill you want to develop. Define a small action you can repeat regularly, such as reading a page or learning one new word.\n\nTrack completion without demanding a perfect streak. If you miss a day, return to the habit at the next convenient opportunity.",
+      "ky": "Өнүктүргүңүз келген көндүмдү тандаңыз. Дайыма кайталай ала турган кичинекей аракетти белгилеңиз: мисалы, бир барак окуу же бир жаңы сөз үйрөнүү.\n\nАткарылганын белгилеңиз, бирок кемчиликсиз катарды талап кылбаңыз. Бир күн өткөрүп жиберсеңиз, кийинки ыңгайлуу учурда адатка кайтыңыз."
+    },
+    "cover": ""
+  },
+  {
+    "id": "values",
+    "category": "spirituality",
+    "status": "sample",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "Жить в согласии с ценностями",
+      "en": "Living by your values",
+      "ky": "Баалуулуктарга ылайык жашоо"
+    },
+    "summary": {
+      "ru": "Небольшая пауза для размышления о том, что действительно важно.",
+      "en": "A short pause to reflect on what really matters.",
+      "ky": "Чындап маанилүү нерселер тууралуу ой жүгүртүү үчүн кыска тыныгуу."
+    },
+    "body": {
+      "ru": "Найдите несколько спокойных минут и назовите три ценности, которые важны для вас: честность, доброта, ответственность или другие.\n\nПодумайте, какое конкретное действие сегодня выразит одну из этих ценностей. Даже небольшой добрый поступок может быть значимым для вас и окружающих.",
+      "en": "Take a few quiet minutes to name three values that matter to you: honesty, kindness, responsibility or others.\n\nConsider one concrete action today that expresses one of those values. Even a small act of kindness can matter to you and those around you.",
+      "ky": "Бир нече тынч мүнөт бөлүп, сиз үчүн маанилүү үч баалуулукту атаңыз: чынчылдык, боорукердик, жоопкерчилик же башкалар.\n\nБүгүн ушул баалуулуктардын бирин чагылдыра турган конкреттүү аракетти ойлонуңуз. Кичинекей жакшылык да сиз жана айланаңыздагылар үчүн маанилүү болушу мүмкүн."
+    },
+    "cover": ""
+  },
+  {
+    "id": "pause",
+    "category": "psychology",
+    "status": "sample",
+    "date": "2026-12-27",
+    "title": {
+      "ru": "Пауза перед ответом",
+      "en": "Pause before responding",
+      "ky": "Жооп берерден мурун тыныгуу"
+    },
+    "summary": {
+      "ru": "Как сделать разговор более осознанным и уважительным.",
+      "en": "Make conversations more intentional and respectful.",
+      "ky": "Сүйлөшүүнү аң-сезимдүү жана сый-урматтуу кылуу."
+    },
+    "body": {
+      "ru": "Когда разговор становится напряжённым, можно сделать короткую паузу вместо немедленного ответа. Она даёт время заметить эмоции и выбрать слова.\n\nПопробуйте описать своё ощущение без обвинения собеседника. Затем задайте открытый вопрос, чтобы лучше понять его точку зрения.",
+      "en": "When a conversation becomes tense, consider a brief pause instead of responding immediately. It gives you time to notice your feelings and choose your words.\n\nTry describing how you feel without blaming the other person. Then ask an open question to better understand their point of view.",
+      "ky": "Сүйлөшүү чыңалганда дароо жооп бербей, кыска тыныгуу жасасаңыз болот. Бул сезимдерди байкап, сөздөрдү тандоого убакыт берет.\n\nБашка адамды күнөөлөбөй, сезимиңизди айтып көрүңүз. Андан кийин анын көз карашын жакшыраак түшүнүү үчүн ачык суроо бериңиз."
+    },
+    "cover": ""
+  }
+]
