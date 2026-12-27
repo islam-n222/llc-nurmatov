@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import mimetypes
+import os
 from pathlib import Path
 import shutil
 import threading
@@ -11,7 +12,7 @@ from urllib.parse import urlsplit
 from playwright.sync_api import sync_playwright, expect
 
 ROOT = Path(__file__).resolve().parents[1]
-OUTPUT = ROOT.parent / "browser-previews"
+OUTPUT = Path(os.environ.get("RUNNER_TEMP", str(ROOT.parent))) / "browser-previews"
 OUTPUT.mkdir(exist_ok=True)
 PROD = "https://islam-n222.github.io/llc-nurmatov/"
 PAGES = sorted(p.relative_to(ROOT).as_posix() for p in ROOT.rglob("*.html") if ".git" not in p.parts)
