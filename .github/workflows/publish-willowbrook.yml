@@ -1,0 +1,47 @@
+name: Publish Willowbrook Time Management 1.0 (2)
+on:
+  push:
+    branches: ['releases/willowbrook-1.0-2']
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'islam-n222/llc-nurmatov' && github.ref == 'refs/heads/releases/willowbrook-1.0-2'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            release-parts
+      - name: Check the signed Android installer and publish the exact file
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: Willowbrook-Time-Management-1.0-2.apk
+          TAG: willowbrook-1.0-2
+          EXPECTED: '1e016978e308a20aad85507c5785b3c1ad08d06d39dae8059b61b12c36a40dfd'
+        run: |
+          set -euo pipefail
+          cat release-parts/01.part release-parts/02.part > "$RUNNER_TEMP/$FILE"
+          cd "$RUNNER_TEMP"
+          echo "$EXPECTED  $FILE" | sha256sum --check
+          test "$(stat -c%s "$FILE")" = "23461231"
+          gh release create "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
+            --title 'Willowbrook Time Management 1.0 (2) · Android' \
+            --notes "Signed APK for Android 14 or later. English and Russian interface. Tracks batches, time per stage and breaks, with PDF reports.
+
+          Подписанный APK для Android 14 и новее. Интерфейс на русском и английском. Учёт партий, времени этапов и перерывов, отчёты в PDF.
+
+          SHA-256 $EXPECTED"
+      - name: Verify the published APK
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/check"
+          cd "$RUNNER_TEMP/check"
+          gh release download 'willowbrook-1.0-2' --repo "$GITHUB_REPOSITORY" -p 'Willowbrook-Time-Management-1.0-2.apk'
+          echo '1e016978e308a20aad85507c5785b3c1ad08d06d39dae8059b61b12c36a40dfd  Willowbrook-Time-Management-1.0-2.apk' | sha256sum --check
