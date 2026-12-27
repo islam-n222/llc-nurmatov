@@ -5,19 +5,19 @@
     "status": "published",
     "date": "2026-12-27",
     "title": {
-      "ru": "LLC Nurmatov 2.0: новая архитектура",
-      "en": "LLC Nurmatov 2.0: a new architecture",
-      "ky": "LLC Nurmatov 2.0: жаңы архитектура"
+      "ru": "LLC Nurmatov 2.0: запуск новой версии",
+      "en": "LLC Nurmatov 2.0: the new website",
+      "ky": "LLC Nurmatov 2.0: жаңы сайт"
     },
     "summary": {
-      "ru": "Началась программная разработка новой версии сайта с отдельными разделами, адаптацией и тремя языками.",
-      "en": "Development has begun on the new site, with separate sections, adaptive layouts and three languages.",
-      "ky": "Өзүнчө бөлүмдөрү, ыңгайлаштырылган көрүнүшү жана үч тили бар жаңы сайт иштелип чыгууда."
+      "ru": "Личная платформа обновлена: три языка, проекты, полезные инструменты и материалы для развития.",
+      "en": "The personal platform has been redesigned with three languages, projects, useful tools and personal growth resources.",
+      "ky": "Жеке платформа жаңырды: үч тил, долбоорлор, пайдалуу куралдар жана өнүгүү материалдары."
     },
     "body": {
-      "ru": "В новой структуре будут проекты, личное развитие, инструменты, загрузки, новости и контакты. Разработка ведётся отдельно от действующего сайта, чтобы не мешать его работе.\n\nСледующие этапы — завершение функций, настройка управления контентом и проверка перед публикацией.",
-      "en": "The new structure includes projects, personal growth, tools, downloads, news and contacts. Development takes place separately from the live site to avoid disrupting it.\n\nNext steps include completing functionality, setting up content management and testing before publication.",
-      "ky": "Жаңы түзүмгө долбоорлор, жеке өнүгүү, куралдар, жүктөөлөр, жаңылыктар жана байланыш кирет. Иштеп чыгуу учурдагы сайтка тоскоол болбош үчүн өзүнчө жүрөт.\n\nКийинки этаптар — функцияларды бүтүрүү, контентти башкарууну жөндөө жана жарыялоодон мурун текшерүү."
+      "ru": "Новая версия объединяет проекты, раздел «Лучшая версия себя», онлайн-инструменты, загрузки, новости и контакты.\n\nСайт адаптирован для разных экранов, поддерживает светлую и тёмную темы, русский, английский и кыргызский языки. Основные страницы и инструменты доступны офлайн после первоначальной загрузки.",
+      "en": "The new version brings together projects, Better You, online tools, downloads, news and contacts.\n\nThe site adapts to different screens and supports light and dark themes, Russian, English and Kyrgyz. Key pages and tools are available offline after the initial load.",
+      "ky": "Жаңы версия долбоорлорду, «Өзүңдүн мыкты версияң» бөлүмүн, онлайн куралдарды, жүктөөлөрдү, жаңылыктарды жана байланышты бириктирет.\n\nСайт ар кандай экрандарга ыңгайлашат, жарык жана караңгы темаларды, орус, англис жана кыргыз тилдерин колдойт. Негизги барактар жана куралдар алгачкы жүктөөдөн кийин интернетсиз да жеткиликтүү."
     },
     "cover": "",
     "pinned": true
